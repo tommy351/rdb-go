@@ -90,3 +90,39 @@ type ModuleOpcodeError struct {
 func (r ModuleOpcodeError) Error() string {
 	return fmt.Sprintf("illegal rdbModuleOpcode %d, expect:%d", r.Actual, r.Expected)
 }
+
+// ListPackError is returned when a listpack is corrupted.
+type ListPackError struct {
+	Offset int
+	Reason string
+}
+
+func (l ListPackError) Error() string {
+	return fmt.Sprintf("invalid listpack at offset %d: %s", l.Offset, l.Reason)
+}
+
+type ListPackLengthError struct {
+	Length      int
+	ValueLength int
+}
+
+func (l ListPackLengthError) Error() string {
+	return fmt.Sprintf("invalid listpack length %d, expected to be divisible by %d", l.Length, l.ValueLength)
+}
+
+type QuickListContainerError struct {
+	Container int
+}
+
+func (q QuickListContainerError) Error() string {
+	return fmt.Sprintf("invalid quicklist container %d", q.Container)
+}
+
+// LengthOverflowError is returned when a length is too large to be an int.
+type LengthOverflowError struct {
+	Length uint64
+}
+
+func (l LengthOverflowError) Error() string {
+	return fmt.Sprintf("length %d is too large", l.Length)
+}

@@ -19,6 +19,14 @@ go get github.com/tommy351/rdb-go/cmd/rdb
 rdb path/to/dump.rdb
 ```
 
+## Supported Versions
+
+RDB versions 1 to 12 are supported, which are used by Redis up to 8.4.
+
+- Streams and most modules are not decoded. `Parser.Next` returns `UnsupportedDataTypeError` for them, and the next key can be read by calling `Next` again. They can also be skipped with `Parser.KeyFilter`.
+- Only the keys of RedisBloom bloom filters and cuckoo filters are returned.
+- Functions, cluster slot info and module auxiliary data are skipped.
+
 ## Usage
 
 Use `Parser` to iterate over a RDB dump file.
