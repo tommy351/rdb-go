@@ -2,7 +2,9 @@ package rdb
 
 import (
 	"encoding/binary"
+	"errors"
 	"fmt"
+	"io"
 	"math"
 	"strconv"
 	"time"
@@ -106,7 +108,13 @@ func readMillisecondsTime(r byteReader) (*time.Time, error) {
 		return nil, fmt.Errorf("readMillisecondsTime error: %w", err)
 	}
 
-	return timePtr(time.Unix(0, int64(value)*int64(time.Millisecond)).UTC()), nil
+	return millisecondsTime(int64(value)), nil
+}
+
+// millisecondsTime converts a Unix time in milliseconds. Seconds and nanoseconds
+// are separated because nanoseconds since epoch overflow after year 2262.
+func millisecondsTime(ms int64) *time.Time {
+	return timePtr(time.Unix(ms/1000, ms%1000*int64(time.Millisecond)).UTC())
 }
 
 func readSecondsTime(r byteReader) (*time.Time, error) {
@@ -132,13 +140,28 @@ func readStringByLength(r byteReader, length int) (string, error) {
 }
 
 func readLengthWithEncoding(r byteReader) (int, bool, error) {
+	value, encoded, err := readLength64WithEncoding(r)
+	if err != nil {
+		return 0, false, err
+	}
+
+	length := int(value)
+
+	if length < 0 || uint64(length) != value {
+		return 0, false, LengthOverflowError{Length: value}
+	}
+
+	return length, encoded, nil
+}
+
+func readLength64WithEncoding(r byteReader) (uint64, bool, error) {
 	first, err := readByte(r)
 	if err != nil {
 		return 0, false, fmt.Errorf("readLengthWithEncoding error: %w", err)
 	}
 
 	enc := (first & 0xc0) >> 6
-	data := int(first & 0x3f)
+	data := uint64(first & 0x3f)
 
 	switch enc {
 	case len6Bit:
@@ -147,10 +170,10 @@ func readLengthWithEncoding(r byteReader) (int, bool, error) {
 	case len14Bit:
 		next, err := readByte(r)
 		if err != nil {
-			return 0, false, nil
+			return 0, false, err
 		}
 
-		return (data << 8) | int(next), false, nil
+		return (data << 8) | uint64(next), false, nil
 
 	case lenEncVal:
 		return data, true, nil
@@ -163,7 +186,7 @@ func readLengthWithEncoding(r byteReader) (int, bool, error) {
 			return 0, false, err
 		}
 
-		return int(value), false, nil
+		return uint64(value), false, nil
 
 	case len64Bit:
 		value, err := readUint64BE(r)
@@ -171,7 +194,7 @@ func readLengthWithEncoding(r byteReader) (int, bool, error) {
 			return 0, false, err
 		}
 
-		return int(value), false, nil
+		return value, false, nil
 	}
 
 	return 0, false, LengthEncodingError{Encoding: enc}
@@ -181,6 +204,14 @@ func readLength(r byteReader) (int, error) {
 	length, _, err := readLengthWithEncoding(r)
 
 	return length, err
+}
+
+// readLength64 reads a length-encoded integer which is not used as a length and
+// may use all 64 bits, such as a module ID.
+func readLength64(r byteReader) (uint64, error) {
+	value, _, err := readLength64WithEncoding(r)
+
+	return value, err
 }
 
 func readStringEncoding(r byteReader) ([]byte, error) {
@@ -301,9 +332,24 @@ func read24BitSignedNumber(r byteReader) (int, error) {
 }
 
 func skipBytes(r byteReader, length int) error {
-	// TODO
-	if _, err := r.ReadBytes(length); err != nil {
-		return fmt.Errorf("failed to skip %d bytes: %w", length, err)
+	// Read in chunks so the buffer of the reader can be reused
+	for skipped := 0; skipped < length; {
+		n := length - skipped
+		if n > maxBufferSize {
+			n = maxBufferSize
+		}
+
+		if _, err := r.ReadBytes(n); err != nil {
+			// The data is truncated. Don't return io.EOF because Parser handles it
+			// as the end of a dump file.
+			if skipped > 0 && errors.Is(err, io.EOF) {
+				err = io.ErrUnexpectedEOF
+			}
+
+			return fmt.Errorf("failed to skip %d bytes: %w", length, err)
+		}
+
+		skipped += n
 	}
 
 	return nil
@@ -359,56 +405,4 @@ func skipFloat(r byteReader) error {
 	}
 
 	return nil
-}
-
-func checkRdbModuleOpCode(r byteReader, expected int) error {
-	val, err := readLength(r)
-	if err != nil {
-		return err
-	}
-
-	if val != expected {
-		return ModuleOpcodeError{Actual: val, Expected: expected}
-	}
-
-	return nil
-}
-
-func redisModuleReadUnsigned(r byteReader) (int, error) {
-	if err := checkRdbModuleOpCode(r, rdbModuleOpcodeUInt); err != nil {
-		return 0, err
-	}
-
-	val, err := readLength(r)
-	if err != nil {
-		return 0, err
-	}
-
-	return val, nil
-}
-
-func redisModuleReadDouble(r byteReader) (uint64, error) {
-	if err := checkRdbModuleOpCode(r, rdbModuleOpcodeDouble); err != nil {
-		return 0, err
-	}
-
-	scoreBytes, err := readUint64(r)
-	if err != nil {
-		return 0, err
-	}
-
-	return scoreBytes, nil
-}
-
-func redisModuleReadStringBuffer(r byteReader) (string, error) {
-	if err := checkRdbModuleOpCode(r, rdbModuleOpcodeString); err != nil {
-		return "", err
-	}
-
-	value, err := readString(r)
-	if err != nil {
-		return "", err
-	}
-
-	return value, nil
 }

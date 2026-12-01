@@ -49,21 +49,7 @@ var _ = Describe("Parser", func() {
 			setupFixture(&file, name)
 
 			It("should match the golden file", func() {
-				var result []interface{}
-				parser := NewParser(file)
-
-				for {
-					data, err := parser.Next()
-
-					if errors.Is(err, io.EOF) {
-						break
-					}
-
-					Expect(err).NotTo(HaveOccurred())
-					result = append(result, data)
-				}
-
-				Expect(result).To(matchGoldenFile())
+				Expect(readAll(NewParser(file))).To(matchGoldenFile())
 			})
 		})
 	}
@@ -103,6 +89,16 @@ var _ = Describe("Parser", func() {
 	testDumpFile("zipmap_that_doesnt_compress")
 	testDumpFile("zipmap_with_big_values")
 
+	// Redis 7+
+	testDumpFile("redis_70_collections")
+	testDumpFile("redis_70_function")
+	testDumpFile("redis_72_collections")
+	testDumpFile("redis_74_collections")
+	testDumpFile("redis_74_hash_expiry")
+	testDumpFile("redis_84_collections")
+	testDumpFile("redis_84_hash_expiry")
+	testDumpFile("redis_84_cluster")
+
 	// RedisBloom
 	testDumpFile("bloom_filter")
 	testDumpFile("cuckoo_filter")
@@ -131,11 +127,11 @@ var _ = Describe("Parser", func() {
 		})
 	})
 
-	When("version > 9", func() {
+	When("version > 12", func() {
 		It("should return UnsupportedVersionError", func() {
-			parser := NewParser(bytes.NewBufferString("REDIS0010"))
+			parser := NewParser(bytes.NewBufferString("REDIS0013"))
 			_, err := parser.Next()
-			Expect(err).To(Equal(UnsupportedVersionError{Version: 10}))
+			Expect(err).To(Equal(UnsupportedVersionError{Version: 13}))
 		})
 	})
 
