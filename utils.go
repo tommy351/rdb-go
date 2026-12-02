@@ -111,10 +111,54 @@ func readMillisecondsTime(r byteReader) (*time.Time, error) {
 	return millisecondsTime(int64(value)), nil
 }
 
-// millisecondsTime converts a Unix time in milliseconds. Seconds and nanoseconds
+// unixMilliseconds converts a Unix time in milliseconds. Seconds and nanoseconds
 // are separated because nanoseconds since epoch overflow after year 2262.
+func unixMilliseconds(ms int64) time.Time {
+	return time.Unix(ms/1000, ms%1000*int64(time.Millisecond)).UTC()
+}
+
 func millisecondsTime(ms int64) *time.Time {
-	return timePtr(time.Unix(ms/1000, ms%1000*int64(time.Millisecond)).UTC())
+	return timePtr(unixMilliseconds(ms))
+}
+
+// readExpiryBase reads the minimum expiry in a collection, and returns the value
+// which should be added to expiries of its entries.
+func readExpiryBase(r byteReader) (int64, error) {
+	minExpiry, err := readInt64(r)
+	if err != nil {
+		return 0, fmt.Errorf("failed to read min expiry: %w", err)
+	}
+
+	// Expiries are relative to the minimum expiry, and are increased by 1
+	// because 0 means no expiry.
+	return minExpiry - 1, nil
+}
+
+// readRelativeExpiry reads the expiry of an entry in a collection. It returns
+// nil if the entry does not have an expiry.
+func readRelativeExpiry(r byteReader, base int64) (*time.Time, error) {
+	expiry, err := readLength64(r)
+	if err != nil || expiry == 0 {
+		return nil, err
+	}
+
+	return millisecondsTime(int64(expiry) + base), nil
+}
+
+// addExpiry adds the expiry of a collection entry to a map. The map is only
+// created when there is an expiry.
+func addExpiry(m map[string]time.Time, key string, expiry *time.Time) map[string]time.Time {
+	if expiry == nil {
+		return m
+	}
+
+	if m == nil {
+		m = make(map[string]time.Time)
+	}
+
+	m[key] = *expiry
+
+	return m
 }
 
 func readSecondsTime(r byteReader) (*time.Time, error) {

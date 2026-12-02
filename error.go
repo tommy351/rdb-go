@@ -126,3 +126,46 @@ type LengthOverflowError struct {
 func (l LengthOverflowError) Error() string {
 	return fmt.Sprintf("length %d is too large", l.Length)
 }
+
+// HashTemplateError is returned when a hash template is invalid, or when it
+// can't be used by a hash.
+type HashTemplateError struct {
+	ID     uint64
+	Reason string
+}
+
+func (h HashTemplateError) Error() string {
+	return fmt.Sprintf("invalid hash template %d: %s", h.ID, h.Reason)
+}
+
+type HashTemplateFormatError struct {
+	Format int
+}
+
+func (h HashTemplateFormatError) Error() string {
+	return fmt.Sprintf("invalid hash template format %d", h.Format)
+}
+
+type ArrayInsertIndexFlagError struct {
+	Flag int
+}
+
+func (a ArrayInsertIndexFlagError) Error() string {
+	return fmt.Sprintf("invalid array insert index flag %d", a.Flag)
+}
+
+type ArrayValueTypeError struct {
+	Type int
+}
+
+func (a ArrayValueTypeError) Error() string {
+	return fmt.Sprintf("invalid array value type %d", a.Type)
+}
+
+type StreamIDLengthError struct {
+	Length int
+}
+
+func (s StreamIDLengthError) Error() string {
+	return fmt.Sprintf("invalid stream ID length %d", s.Length)
+}

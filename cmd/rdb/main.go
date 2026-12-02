@@ -122,6 +122,20 @@ func printParserData(reader io.Reader, printer Printer) error {
 			err = printer.HashEntry(v)
 		case *rdb.HashData:
 			err = printer.HashData(v)
+		case *rdb.StreamHead:
+			err = printer.StreamHead(v)
+		case *rdb.StreamEntry:
+			err = printer.StreamEntry(v)
+		case *rdb.StreamData:
+			err = printer.StreamData(v)
+		case *rdb.ArrayHead:
+			err = printer.ArrayHead(v)
+		case *rdb.ArrayEntry:
+			err = printer.ArrayEntry(v)
+		case *rdb.ArrayData:
+			err = printer.ArrayData(v)
+		case *rdb.BitmapData:
+			err = printer.Bitmap(v)
 		}
 
 		if err != nil {

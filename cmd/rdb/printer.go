@@ -23,4 +23,14 @@ type Printer interface {
 	HashHead(head *rdb.HashHead) error
 	HashEntry(head *rdb.HashEntry) error
 	HashData(data *rdb.HashData) error
+
+	StreamHead(head *rdb.StreamHead) error
+	StreamEntry(entry *rdb.StreamEntry) error
+	StreamData(data *rdb.StreamData) error
+
+	ArrayHead(head *rdb.ArrayHead) error
+	ArrayEntry(entry *rdb.ArrayEntry) error
+	ArrayData(data *rdb.ArrayData) error
+
+	Bitmap(data *rdb.BitmapData) error
 }

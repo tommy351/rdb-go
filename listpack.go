@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"strconv"
+	"time"
 )
 
 const (
@@ -113,7 +114,13 @@ func (l *listPackReader) entrySize() (int, int, error) {
 // advance moves to the next entry.
 func (l *listPackReader) advance(headerSize, dataSize int) error {
 	size := headerSize + dataSize
-	size += listPackBackLenSize(size)
+	backLenSize := listPackBackLenSize(size)
+
+	if l.isCompactBackLen(size) {
+		backLenSize--
+	}
+
+	size += backLenSize
 
 	// At least one byte must be left for the end marker.
 	if size >= len(l.data)-l.offset {
@@ -125,38 +132,128 @@ func (l *listPackReader) advance(headerSize, dataSize int) error {
 	return nil
 }
 
+// isCompactBackLen returns true if the backlen of the current entry is one byte
+// shorter than usual. Redis 8.8 and 8.10 (RDB 14 and 15) write it when the size
+// of the entry is at the boundaries in listPackBackLenSize. The first byte is
+// 0x7f in this case, and it is always 0 in other versions, so checking the
+// version is not required.
+func (l *listPackReader) isCompactBackLen(size int) bool {
+	switch size {
+	case 16383, 2097151, 268435455:
+		return size < len(l.data)-l.offset && l.data[l.offset+size] == 0x7f
+	}
+
+	return false
+}
+
+// Done returns true when all entries are read.
+func (l *listPackReader) Done() bool {
+	return l.data[l.offset] == listPackEnd
+}
+
+// ReadInt reads the next entry as an integer, which may be stored as a string.
+func (l *listPackReader) ReadInt() (int64, error) {
+	offset := l.offset
+
+	data, value, err := l.readEntry()
+	if err != nil || data == nil {
+		return value, err
+	}
+
+	value, err = strconv.ParseInt(string(data), 10, 64)
+	if err != nil {
+		return 0, ListPackError{Offset: offset, Reason: "entry is not an integer"}
+	}
+
+	return value, nil
+}
+
+// ReadExpiry reads the next entry as an absolute expiry in milliseconds. It
+// returns nil if the entry is 0, which means there is no expiry.
+func (l *listPackReader) ReadExpiry() (*time.Time, error) {
+	expiry, err := l.ReadInt()
+	if err != nil || expiry == 0 {
+		return nil, err
+	}
+
+	return millisecondsTime(expiry), nil
+}
+
 // ReadString reads the next entry. Integers are formatted as decimal strings.
 func (l *listPackReader) ReadString() (string, error) {
-	if l.data[l.offset] == listPackEnd {
-		return "", ListPackError{Offset: l.offset, Reason: "unexpected end"}
+	data, value, err := l.readEntry()
+	if err != nil {
+		return "", err
+	}
+
+	if data == nil {
+		return strconv.FormatInt(value, 10), nil
+	}
+
+	return string(data), nil
+}
+
+// ReadStrings reads the next n entries. n must not be greater than the number of
+// entries because it is used for allocating memory.
+func (l *listPackReader) ReadStrings(n int) ([]string, error) {
+	result := make([]string, n)
+
+	for i := range result {
+		value, err := l.ReadString()
+		if err != nil {
+			return nil, err
+		}
+
+		result[i] = value
+	}
+
+	return result, nil
+}
+
+// Skip skips the next n entries.
+func (l *listPackReader) Skip(n int) error {
+	for i := 0; i < n; i++ {
+		if _, _, err := l.readEntry(); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+// readEntry reads the next entry. The returned slice is nil if the entry is an
+// integer, and it is never nil if the entry is a string.
+func (l *listPackReader) readEntry() ([]byte, int64, error) {
+	if l.Done() {
+		return nil, 0, ListPackError{Offset: l.offset, Reason: "unexpected end"}
 	}
 
 	headerSize, dataSize, err := l.entrySize()
 	if err != nil {
-		return "", err
+		return nil, 0, err
 	}
 
 	buf := l.data[l.offset:]
 
 	if err := l.advance(headerSize, dataSize); err != nil {
-		return "", err
+		return nil, 0, err
 	}
 
 	first := buf[0]
 
 	switch {
 	case first&0x80 == 0:
-		return strconv.Itoa(int(first)), nil
+		return nil, int64(first), nil
 	case first&0xe0 == 0xc0:
 		// Move the sign bit to the highest bit and shift it back to extend it.
 		value := int16(uint16(first&0x1f)<<11|uint16(buf[1])<<3) >> 3
 
-		return strconv.FormatInt(int64(value), 10), nil
+		return nil, int64(value), nil
 	case first >= 0xf1:
-		return strconv.FormatInt(readListPackInt(buf[1:headerSize]), 10), nil
+		return nil, readListPackInt(buf[1:headerSize]), nil
 	}
 
-	return string(buf[headerSize : headerSize+dataSize]), nil
+	return buf[headerSize : headerSize+dataSize], 0, nil
 }
 
 // readListPackInt decodes a little-endian signed integer.
@@ -188,6 +285,22 @@ func listPackBackLenSize(size int) int {
 	}
 
 	return 5
+}
+
+// readListPackData reads a string containing a listpack. The result must be used
+// before reading more data from r, because the buffer may be reused.
+func readListPackData(r byteReader) (*listPackReader, error) {
+	data, err := readStringEncoding(r)
+	if err != nil {
+		return nil, fmt.Errorf("failed to read listpack buffer: %w", err)
+	}
+
+	buf, err := newListPackReader(data)
+	if err != nil {
+		return nil, fmt.Errorf("failed to read listpack: %w", err)
+	}
+
+	return buf, nil
 }
 
 type listPackValueReader interface {
@@ -260,14 +373,9 @@ func (l *listPackIterator) Next() (interface{}, error) {
 }
 
 func (l *listPackIterator) readHead() (interface{}, error) {
-	data, err := readStringEncoding(l.Reader)
+	buf, err := readListPackData(l.Reader)
 	if err != nil {
-		return nil, fmt.Errorf("failed to read listpack buffer: %w", err)
-	}
-
-	buf, err := newListPackReader(data)
-	if err != nil {
-		return nil, fmt.Errorf("failed to read listpack: %w", err)
+		return nil, err
 	}
 
 	if buf.length%l.ValueLength != 0 {
@@ -348,21 +456,27 @@ func (h hashListPackValueReader) ReadValue(r *listPackReader) (interface{}, erro
 	}
 
 	if h.WithExpiry {
-		s, err := r.ReadString()
-		if err != nil {
+		if result.FieldExpiry, err = r.ReadExpiry(); err != nil {
 			return nil, fmt.Errorf("failed to read hash field expiry from listpack: %w", err)
-		}
-
-		expiry, err := strconv.ParseInt(s, 10, 64)
-		if err != nil {
-			return nil, fmt.Errorf("failed to parse hash field expiry: %w", err)
-		}
-
-		// 0 means that the field does not have an expiry
-		if expiry != 0 {
-			result.FieldExpiry = millisecondsTime(expiry)
 		}
 	}
 
 	return result, nil
+}
+
+// setExpiryListPackValueReader reads set members followed by their expiry.
+type setExpiryListPackValueReader struct{}
+
+func (setExpiryListPackValueReader) ReadValue(r *listPackReader) (interface{}, error) {
+	value, err := r.ReadString()
+	if err != nil {
+		return nil, fmt.Errorf("failed to read set member from listpack: %w", err)
+	}
+
+	expiry, err := r.ReadExpiry()
+	if err != nil {
+		return nil, fmt.Errorf("failed to read set member expiry from listpack: %w", err)
+	}
+
+	return setMember{Value: value, Expiry: expiry}, nil
 }

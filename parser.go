@@ -16,6 +16,9 @@ const (
 	len64Bit  = 0x81
 	lenEncVal = 3
 
+	opCodeNoEvict      = 241
+	opCodeHashTemplate = 242
+	opCodeKeyMetadata  = 243
 	opCodeSlotInfo     = 244
 	opCodeFunction2    = 245
 	opCodeModuleAux    = 247
@@ -53,10 +56,26 @@ const (
 	typeHashListPackExPreGA = 23 // Redis 7.4 RC
 	typeHashMetadata        = 24
 	typeHashListPackEx      = 25
+	typeStreamListPacks4    = 26
+	typeStreamListPacks5    = 27
+	typeArray               = 28
 
-	// The last data type in maxVersion. Bytes between this and the first known
-	// opcode are either unsupported data types or unsupported opcodes.
-	maxDataType = typeHashListPackEx
+	// Field names of these hashes are stored in a template. Types without the
+	// "Ref" suffix contain the template.
+	typeHashTemplateListPack    = 29
+	typeHashTemplateListPackRef = 30
+	typeHashTemplateArray       = 31
+	typeHashTemplateArrayRef    = 32
+
+	typeBitmap        = 33
+	typeSetListPackEx = 34
+	typeSetMetadata   = 35
+
+	// The type ID of GCRA depends on the version. Old IDs are used by other types
+	// in newer versions, so they are always converted to typeGCRA.
+	typeGCRA      = 36
+	typeGCRARDB14 = 29
+	typeGCRARDB15 = 33
 
 	encInt8  = 0
 	encInt16 = 1
@@ -64,7 +83,7 @@ const (
 	encLZF   = 3
 
 	minVersion = 1
-	maxVersion = 12
+	maxVersion = 17
 
 	rdbModuleOpcodeEOF    = 0
 	rdbModuleOpcodeSInt   = 1
@@ -91,6 +110,8 @@ type Parser struct {
 
 	reader      byteReader
 	initialized bool
+	version     int
+	templates   hashTemplates
 	db          int
 	expiry      *time.Time
 	dataType    *byte
@@ -103,6 +124,8 @@ func NewParser(r io.Reader) *Parser {
 	return &Parser{
 		reader: newBufferReader(r),
 		db:     -1,
+
+		templates: hashTemplates{},
 	}
 }
 
@@ -116,10 +139,13 @@ func NewParser(r io.Reader) *Parser {
 //	*SetHead, *SetEntry, *SetData
 //	*SortedSetHead, *SortedSetEntry, *SortedSetData
 //	*HashHead, *HashEntry, *HashData
+//	*StreamHead, *StreamEntry, *StreamData
+//	*ArrayHead, *ArrayEntry, *ArrayData
+//	*BitmapData
 //	*BloomFilter, *CuckooFilter
 //
 // Next returns an UnsupportedDataTypeError when the data can't be decoded. If
-// the data is a stream or a module (except modules from Redis 4.0 RC), it is
+// the data is a module (except modules from Redis 4.0 RC) or a GCRA, it is
 // skipped and Next can be called again to read the next key.
 //
 // Next returns a io.EOF error when a EOF token is read.
@@ -186,10 +212,39 @@ func (p *Parser) verifyVersion() error {
 		return UnsupportedVersionError{Version: version}
 	}
 
+	p.version = version
+
 	return nil
 }
 
-// nolint: gocognit
+// resolveDataType returns the data type of a type ID in the dump file. It returns
+// false if the ID is not a data type in the version of the dump file. The ID may
+// be an unsupported opcode in this case.
+func (p *Parser) resolveDataType(id byte) (byte, bool) {
+	// The last ID and the ID of GCRA, which is 0 if it is not supported
+	var last, gcra byte
+
+	switch {
+	case p.version >= 17:
+		last, gcra = typeGCRA, typeGCRA
+	case p.version >= 15:
+		last, gcra = typeGCRARDB15, typeGCRARDB15
+	case p.version >= 14:
+		last, gcra = typeGCRARDB14, typeGCRARDB14
+	case p.version >= 13:
+		last = typeStreamListPacks4
+	default:
+		last = typeHashListPackEx
+	}
+
+	if gcra != 0 && id == gcra {
+		return typeGCRA, true
+	}
+
+	return id, id <= last
+}
+
+// nolint: gocognit,gocyclo
 func (p *Parser) nextLoop() (interface{}, error) {
 	if p.dataType != nil {
 		data, err := p.readData()
@@ -200,12 +255,12 @@ func (p *Parser) nextLoop() (interface{}, error) {
 		return data, nil
 	}
 
-	dataType, err := readByte(p.reader)
+	typeID, err := readByte(p.reader)
 	if err != nil {
 		return nil, fmt.Errorf("failed to read data type: %w", err)
 	}
 
-	switch dataType {
+	switch typeID {
 	case opCodeExpireTimeMS:
 		if p.expiry, err = readMillisecondsTime(p.reader); err != nil {
 			return nil, fmt.Errorf("failed to read expire time ms: %w", err)
@@ -270,6 +325,24 @@ func (p *Parser) nextLoop() (interface{}, error) {
 			Expire: expireSize,
 		}, nil
 
+	case opCodeNoEvict:
+		// This opcode does not have any data
+		return nil, errContinueLoop
+
+	case opCodeHashTemplate:
+		if err := p.templates.read(p.reader); err != nil {
+			return nil, err
+		}
+
+		return nil, errContinueLoop
+
+	case opCodeKeyMetadata:
+		if err := skipKeyMetadata(p.reader); err != nil {
+			return nil, fmt.Errorf("failed to skip key metadata: %w", err)
+		}
+
+		return nil, errContinueLoop
+
 	case opCodeSlotInfo:
 		// slot ID, slot size, expires slot size
 		if err := skipLengths(p.reader, 3); err != nil {
@@ -304,8 +377,9 @@ func (p *Parser) nextLoop() (interface{}, error) {
 
 	// Opcodes are not followed by a key, so this must be checked before reading
 	// the key.
-	if dataType > maxDataType {
-		return nil, UnsupportedDataTypeError{DataType: dataType}
+	dataType, ok := p.resolveDataType(typeID)
+	if !ok {
+		return nil, UnsupportedDataTypeError{DataType: typeID}
 	}
 
 	if p.key, err = readString(p.reader); err != nil {
@@ -317,7 +391,7 @@ func (p *Parser) nextLoop() (interface{}, error) {
 	return nil, errContinueLoop
 }
 
-// nolint: gocyclo
+// nolint: gocognit,gocyclo
 func (p *Parser) readData() (interface{}, error) {
 	// KeyFilter must not be called again after a collection is partially read,
 	// because skipData only works at the beginning of the data.
@@ -533,14 +607,11 @@ func (p *Parser) readData() (interface{}, error) {
 		var expiryBase int64
 
 		if *p.dataType == typeHashMetadata {
-			minExpiry, err := readInt64(p.reader)
-			if err != nil {
-				return nil, fmt.Errorf("failed to read hash min expiry: %w", err)
-			}
+			var err error
 
-			// Expiries are relative to the minimum expiry, and are increased by 1
-			// because 0 means no expiry.
-			expiryBase = minExpiry - 1
+			if expiryBase, err = readExpiryBase(p.reader); err != nil {
+				return nil, err
+			}
 		}
 
 		p.iterator = &seqIterator{
@@ -551,6 +622,92 @@ func (p *Parser) readData() (interface{}, error) {
 		}
 
 		return nil, errContinueLoop
+
+	case typeHashTemplateListPack, typeHashTemplateListPackRef,
+		typeHashTemplateArray, typeHashTemplateArrayRef:
+		valueReader, err := newHashTemplateValueReader(p.reader, *p.dataType, p.templates)
+		if err != nil {
+			return nil, err
+		}
+
+		length := len(valueReader.Fields)
+		p.iterator = &seqIterator{
+			DataKey:     key,
+			Reader:      p.reader,
+			ValueReader: valueReader,
+			Mapper:      hashMapper{},
+			FixedLength: &length,
+		}
+
+		return nil, errContinueLoop
+
+	case typeSetListPackEx:
+		// The minimum expiry is not needed because expiries in the listpack are
+		// absolute.
+		if err := skipBytes(p.reader, 8); err != nil {
+			return nil, fmt.Errorf("failed to skip set min expiry: %w", err)
+		}
+
+		p.iterator = &listPackIterator{
+			DataKey:     key,
+			Reader:      p.reader,
+			ValueReader: setExpiryListPackValueReader{},
+			Mapper:      setMapper{},
+			ValueLength: 2,
+		}
+
+		return nil, errContinueLoop
+
+	case typeSetMetadata:
+		expiryBase, err := readExpiryBase(p.reader)
+		if err != nil {
+			return nil, err
+		}
+
+		p.iterator = &seqIterator{
+			DataKey:     key,
+			Reader:      p.reader,
+			ValueReader: setMetadataValueReader{ExpiryBase: expiryBase},
+			Mapper:      setMapper{},
+		}
+
+		return nil, errContinueLoop
+
+	case typeStreamListPacks, typeStreamListPacks2, typeStreamListPacks3,
+		typeStreamListPacks4, typeStreamListPacks5:
+		p.iterator = &streamIterator{
+			DataKey:  key,
+			Reader:   p.reader,
+			DataType: *p.dataType,
+		}
+
+		return nil, errContinueLoop
+
+	case typeArray:
+		length, insertIndex, err := readArrayHeader(p.reader)
+		if err != nil {
+			return nil, err
+		}
+
+		p.iterator = &seqIterator{
+			DataKey:     key,
+			Reader:      p.reader,
+			ValueReader: arrayValueReader{},
+			Mapper:      arrayMapper{InsertIndex: insertIndex},
+			FixedLength: &length,
+		}
+
+		return nil, errContinueLoop
+
+	case typeBitmap:
+		data, err := readBitmap(p.reader, key)
+		if err != nil {
+			return nil, err
+		}
+
+		p.dataType = nil
+
+		return data, nil
 
 	case typeModule2:
 		moduleID, err := readLength64(p.reader)
@@ -642,7 +799,7 @@ func (p *Parser) skipData() error {
 	case typeListQuickList2:
 		return skipQuickList2(p.reader)
 
-	case typeHashListPackEx:
+	case typeHashListPackEx, typeSetListPackEx:
 		// min expiry
 		if err := skipBytes(p.reader, 8); err != nil {
 			return err
@@ -656,10 +813,32 @@ func (p *Parser) skipData() error {
 			return err
 		}
 
-		return skipHashMetadata(p.reader)
+		return skipMetadata(p.reader, 2)
 
 	case typeHashMetadataPreGA:
-		return skipHashMetadata(p.reader)
+		return skipMetadata(p.reader, 2)
+
+	case typeSetMetadata:
+		// min expiry
+		if err := skipBytes(p.reader, 8); err != nil {
+			return err
+		}
+
+		return skipMetadata(p.reader, 1)
+
+	case typeHashTemplateListPack, typeHashTemplateListPackRef,
+		typeHashTemplateArray, typeHashTemplateArrayRef:
+		return skipTemplateHash(p.reader, *p.dataType, p.templates)
+
+	case typeArray:
+		return skipArray(p.reader)
+
+	case typeBitmap:
+		return skipBitmap(p.reader)
+
+	case typeGCRA:
+		// theoretical arrival time
+		return skipLengths(p.reader, 1)
 
 	case typeModule2:
 		// module ID
@@ -669,7 +848,8 @@ func (p *Parser) skipData() error {
 
 		return skipModuleValue(p.reader)
 
-	case typeStreamListPacks, typeStreamListPacks2, typeStreamListPacks3:
+	case typeStreamListPacks, typeStreamListPacks2, typeStreamListPacks3,
+		typeStreamListPacks4, typeStreamListPacks5:
 		return skipStream(p.reader, *p.dataType)
 
 	default:

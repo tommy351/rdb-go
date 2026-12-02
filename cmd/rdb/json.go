@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"strconv"
 
 	"github.com/tommy351/rdb-go"
 	"github.com/tommy351/rdb-go/internal/convert"
@@ -212,4 +213,49 @@ func (j *JSONPrinter) HashEntry(entry *rdb.HashEntry) error {
 
 func (j *JSONPrinter) HashData(data *rdb.HashData) error {
 	return j.printObjectEnd()
+}
+
+func (j *JSONPrinter) StreamHead(head *rdb.StreamHead) error {
+	return j.printArrayHead(&head.DataKey)
+}
+
+// StreamEntry prints an entry in the same structure as XRANGE, because field
+// names may be duplicated: [id, [name, value, ...]].
+func (j *JSONPrinter) StreamEntry(entry *rdb.StreamEntry) error {
+	fields := make([]string, 0, len(entry.Fields)*2)
+
+	for _, field := range entry.Fields {
+		fields = append(fields, field.Name, field.Value)
+	}
+
+	return j.printArrayEntry([]interface{}{entry.ID.String(), fields})
+}
+
+func (j *JSONPrinter) StreamData(data *rdb.StreamData) error {
+	return j.printArrayEnd()
+}
+
+// ArrayHead prints the array as an object because it may be sparse.
+func (j *JSONPrinter) ArrayHead(head *rdb.ArrayHead) error {
+	return j.printObjectHead(&head.DataKey)
+}
+
+func (j *JSONPrinter) ArrayEntry(entry *rdb.ArrayEntry) error {
+	return j.printObjectEntry(strconv.FormatUint(entry.ArrayValue.Index, 10), entry.Value)
+}
+
+func (j *JSONPrinter) ArrayData(data *rdb.ArrayData) error {
+	return j.printObjectEnd()
+}
+
+// Bitmap prints the length of the bitmap and the base64-encoded roaring bitmap.
+func (j *JSONPrinter) Bitmap(data *rdb.BitmapData) error {
+	if err := j.printKey(&data.DataKey); err != nil {
+		return err
+	}
+
+	return j.printValue(map[string]interface{}{
+		"length":  data.Length,
+		"roaring": data.Roaring,
+	})
 }

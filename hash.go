@@ -72,7 +72,7 @@ type hashMetadataValueReader struct {
 }
 
 func (h hashMetadataValueReader) ReadValue(r byteReader) (interface{}, error) {
-	expiry, err := readLength64(r)
+	expiry, err := readRelativeExpiry(r, h.ExpiryBase)
 	if err != nil {
 		return nil, fmt.Errorf("failed to read hash field expiry: %w", err)
 	}
@@ -82,10 +82,7 @@ func (h hashMetadataValueReader) ReadValue(r byteReader) (interface{}, error) {
 		return nil, err
 	}
 
-	// 0 means that the field does not have an expiry
-	if expiry != 0 {
-		result.FieldExpiry = millisecondsTime(int64(expiry) + h.ExpiryBase)
-	}
+	result.FieldExpiry = expiry
 
 	return result, nil
 }
@@ -116,14 +113,7 @@ func (hashMapper) MapSlice(slice *collectionSlice) (interface{}, error) {
 	for _, v := range slice.Value {
 		v := v.(HashValue)
 		data.Value[v.Index] = v.Value
-
-		if v.FieldExpiry != nil {
-			if data.FieldExpiry == nil {
-				data.FieldExpiry = make(map[string]time.Time)
-			}
-
-			data.FieldExpiry[v.Index] = *v.FieldExpiry
-		}
+		data.FieldExpiry = addExpiry(data.FieldExpiry, v.Index, v.FieldExpiry)
 	}
 
 	return data, nil

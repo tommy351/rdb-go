@@ -19,16 +19,20 @@ import (
 
 // Redis versions are pinned because they decide the RDB version and encodings.
 const (
-	redis62 = "redis:6.2.14-alpine" // RDB 9
-	redis70 = "redis:7.0.15-alpine" // RDB 10
-	redis72 = "redis:7.2.4-alpine"  // RDB 11
-	redis74 = "redis:7.4.0-alpine"  // RDB 12
-	redis84 = "redis:8.4.0-alpine"  // RDB 12
+	redis62  = "redis:6.2.14-alpine" // RDB 9
+	redis70  = "redis:7.0.15-alpine" // RDB 10
+	redis72  = "redis:7.2.4-alpine"  // RDB 11
+	redis74  = "redis:7.4.0-alpine"  // RDB 12
+	redis84  = "redis:8.4.0-alpine"  // RDB 12
+	redis86  = "redis:8.6.0-alpine"  // RDB 13
+	redis88  = "redis:8.8.0-alpine"  // RDB 14
+	redis810 = "redis:8.10.0-alpine" // RDB 15
+	redis812 = "redis:8.12.0-alpine" // RDB 17
 )
 
-// 2100-01-01T00:00:00Z. A fixed time in the far future is used so fields never
+// 2100-01-01T00:00:00Z. A fixed time in the far future is used so entries never
 // expire and the output is always the same.
-const fieldExpiry int64 = 4102444800000
+const entryExpiry int64 = 4102444800000
 
 func main() {
 	withRedis(redis62, makeBasicFixtures)
@@ -70,6 +74,36 @@ func main() {
 			return nil
 		})
 	}, "--cluster-enabled", "yes")
+
+	withRedis(redis86, func(containerID string, client *redis.Client) {
+		makeCollectionFixture(containerID, client, "redis_86_collections")
+		makeIdempotentStreamFixture(containerID, client, "redis_86_stream", false)
+	})
+
+	withRedis(redis88, func(containerID string, client *redis.Client) {
+		makeCollectionFixture(containerID, client, "redis_88_collections")
+		makeIdempotentStreamFixture(containerID, client, "redis_88_stream", true)
+		makeArrayFixture(containerID, client, "redis_88_array")
+		makeBackLenFixture(containerID, client, "redis_88_backlen")
+	})
+
+	withRedis(redis810, func(containerID string, client *redis.Client) {
+		makeCollectionFixture(containerID, client, "redis_810_collections")
+		makeHashTemplateFixture(containerID, client, "redis_810_hash_template")
+		makeBackLenFixture(containerID, client, "redis_810_backlen")
+	})
+
+	withRedis(redis812, func(containerID string, client *redis.Client) {
+		makeCollectionFixture(containerID, client, "redis_812_collections")
+		makeHashExpiryFixture(containerID, client, "redis_812_hash_expiry")
+		makeIdempotentStreamFixture(containerID, client, "redis_812_stream", true)
+		makeArrayFixture(containerID, client, "redis_812_array")
+		makeHashTemplateFixture(containerID, client, "redis_812_hash_template")
+		makeBackLenFixture(containerID, client, "redis_812_backlen")
+		makeSetExpiryFixture(containerID, client, "redis_812_set_expiry")
+		makeBitmapFixture(containerID, client, "redis_812_bitmap")
+		makeNoEvictFixture(containerID, client, "redis_812_no_evict")
+	})
 }
 
 func withRedis(image string, fn func(string, *redis.Client), args ...string) {
@@ -214,13 +248,127 @@ func makeFunctionFixture(containerID string, client *redis.Client, name string) 
 func makeHashExpiryFixture(containerID string, client *redis.Client, name string) {
 	makeRDB(containerID, client, name, func(pipe redis.Pipeliner) error {
 		pipe.HSet("listpack", "a", "1", "b", "2", "c", "3")
-		pipe.Do("hpexpireat", "listpack", fieldExpiry, "fields", 1, "a")
-		pipe.Do("hpexpireat", "listpack", fieldExpiry+1234, "fields", 1, "b")
+		pipe.Do("hpexpireat", "listpack", entryExpiry, "fields", 1, "a")
+		pipe.Do("hpexpireat", "listpack", entryExpiry+1234, "fields", 1, "b")
 
 		// Use a value longer than hash-max-listpack-value to force a hash table
 		pipe.HSet("hashtable", "a", "1", "b", "2", "c", strings.Repeat("x", 100))
-		pipe.Do("hpexpireat", "hashtable", fieldExpiry, "fields", 1, "a")
-		pipe.Do("hpexpireat", "hashtable", fieldExpiry+1234, "fields", 1, "b")
+		pipe.Do("hpexpireat", "hashtable", entryExpiry, "fields", 1, "a")
+		pipe.Do("hpexpireat", "hashtable", entryExpiry+1234, "fields", 1, "b")
+		addSentinel(pipe)
+
+		return nil
+	})
+}
+
+// makeIdempotentStreamFixture makes a stream with idempotent producers. Entries
+// are released by XNACK when nack is true, which is added in Redis 8.8.
+func makeIdempotentStreamFixture(containerID string, client *redis.Client, name string, nack bool) {
+	makeRDB(containerID, client, name, func(pipe redis.Pipeliner) error {
+		// The biggest duration is used so messages don't expire when saving
+		pipe.Do("xadd", "stream", "1-1", "a", "1", "b", "2")
+		pipe.Do("xcfgset", "stream", "idmp-duration", 86400, "idmp-maxsize", 100)
+		pipe.Do("xadd", "stream", "idmp", "producer1", "message1", "*", "a", "3", "b", "4")
+		pipe.Do("xadd", "stream", "idmp", "producer1", "message1", "*", "a", "3", "b", "4")
+		pipe.Do("xadd", "stream", "idmp", "producer2", "message2", "*", "c", "5", "c", "6")
+		pipe.Do("xgroup", "create", "stream", "group", "0")
+		pipe.Do("xgroup", "createconsumer", "stream", "group", "idle")
+		pipe.Do("xreadgroup", "group", "group", "consumer", "streams", "stream", ">")
+
+		if nack {
+			pipe.Do("xnack", "stream", "group", "fail", "ids", 1, "1-1")
+		}
+
+		addSentinel(pipe)
+
+		return nil
+	})
+}
+
+func makeArrayFixture(containerID string, client *redis.Client, name string) {
+	makeRDB(containerID, client, name, func(pipe redis.Pipeliner) error {
+		pipe.Do("arset", "values", 0, "a", "1", "-1", "1.5", "-2.0", "-0.0", "0.000001", "1e5",
+			"100000000000000000000.0", "9223372036854775807", "-9223372036854775808", "",
+			strings.Repeat("x", 100))
+		pipe.Do("armset", "sparse", 5, "a", 100000, "b", uint64(math.MaxUint64-1), "c")
+		pipe.Do("arinsert", "insert", "a", "b", "c")
+		addSentinel(pipe)
+
+		return nil
+	})
+}
+
+func makeHashTemplateFixture(containerID string, client *redis.Client, name string) {
+	withConfig(client, "hash-min-template-entries", "2", func() {
+		makeRDB(containerID, client, name, func(pipe redis.Pipeliner) error {
+			pipe.HSet("listpack1", "a", "1", "b", "x")
+			pipe.HSet("listpack2", "b", "y", "a", "2")
+			pipe.HSet("listpack3", "c", "3", "d", "4", "10", "5")
+			// Use a value longer than hash-max-listpack-value to force an array
+			pipe.HSet("array", "a", "1", "b", strings.Repeat("x", 100))
+			// Hashes smaller than hash-min-template-entries don't use a template
+			pipe.HSet("regular", "a", "1")
+			addSentinel(pipe)
+
+			return nil
+		})
+	})
+}
+
+// makeBackLenFixture makes listpack entries whose size is 16383 bytes, including
+// 5 bytes of the encoding header. Redis 8.8 and 8.10 encode their backlen in a
+// different way.
+func makeBackLenFixture(containerID string, client *redis.Client, name string) {
+	withConfig(client, "hash-max-listpack-value", "20000", func() {
+		makeRDB(containerID, client, name, func(pipe redis.Pipeliner) error {
+			for _, n := range []int{16382, 16383, 16384} {
+				pipe.HSet(fmt.Sprintf("hash%d", n), "a", strings.Repeat("x", n-5), "b", "1")
+			}
+
+			pipe.Do("xadd", "stream", "1-1", "a", strings.Repeat("x", 16383-5), "b", "1")
+			addSentinel(pipe)
+
+			return nil
+		})
+	})
+}
+
+func makeSetExpiryFixture(containerID string, client *redis.Client, name string) {
+	makeRDB(containerID, client, name, func(pipe redis.Pipeliner) error {
+		// Use a member longer than set-max-listpack-value to force a hash table
+		for key, member := range map[string]string{"listpack": "c", "hashtable": strings.Repeat("x", 100)} {
+			pipe.SAdd(key, "a", "1", member)
+			pipe.Do("spexpireat", key, entryExpiry, "members", 1, "a")
+			pipe.Do("spexpireat", key, entryExpiry+1234, "members", 1, "1")
+		}
+
+		addSentinel(pipe)
+
+		return nil
+	})
+}
+
+func makeBitmapFixture(containerID string, client *redis.Client, name string) {
+	withConfig(client, "bitmap-default-roaring", "yes", func() {
+		makeRDB(containerID, client, name, func(pipe redis.Pipeliner) error {
+			pipe.SetBit("sparse", 0, 1)
+			pipe.SetBit("sparse", 7, 1)
+			pipe.SetBit("sparse", 4294967295, 1)
+			// Trailing zeros are not stored in the roaring bitmap
+			pipe.SetBit("trailing_zeros", 1, 1)
+			pipe.SetBit("trailing_zeros", 799, 0)
+			addSentinel(pipe)
+
+			return nil
+		})
+	})
+}
+
+func makeNoEvictFixture(containerID string, client *redis.Client, name string) {
+	makeRDB(containerID, client, name, func(pipe redis.Pipeliner) error {
+		pipe.Set("a", "1", 0)
+		pipe.Do("bless", "set", "a", "no-evict")
+		pipe.Do("pexpireat", "a", entryExpiry)
 		addSentinel(pipe)
 
 		return nil

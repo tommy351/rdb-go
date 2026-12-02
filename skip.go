@@ -2,8 +2,6 @@ package rdb
 
 import "fmt"
 
-const streamIDSize = 16
-
 // skipLengths skips n length-encoded integers. Values are read as uint64 because
 // they may be arbitrary numbers, such as stream IDs, instead of lengths.
 func skipLengths(r byteReader, n int) error {
@@ -46,10 +44,12 @@ func skipQuickList2(r byteReader) error {
 	return nil
 }
 
-func skipHashMetadata(r byteReader) error {
+// skipMetadata skips entries in a collection. Every entry is an expiry followed
+// by n strings, which are 2 in hashes (field and value) and 1 in sets.
+func skipMetadata(r byteReader, n int) error {
 	length, err := readLength(r)
 	if err != nil {
-		return fmt.Errorf("failed to read hash length: %w", err)
+		return fmt.Errorf("failed to read collection length: %w", err)
 	}
 
 	for i := 0; i < length; i++ {
@@ -58,8 +58,7 @@ func skipHashMetadata(r byteReader) error {
 			return err
 		}
 
-		// field and value
-		if err := skipStrings(r, 2); err != nil {
+		if err := skipStrings(r, n); err != nil {
 			return err
 		}
 	}
@@ -95,6 +94,27 @@ func skipModuleValue(r byteReader) error {
 			return err
 		}
 	}
+}
+
+// skipKeyMetadata skips metadata attached to a key by modules.
+func skipKeyMetadata(r byteReader) error {
+	length, err := readLength(r)
+	if err != nil {
+		return fmt.Errorf("failed to read key metadata length: %w", err)
+	}
+
+	for i := 0; i < length; i++ {
+		// class
+		if err := skipBytes(r, 4); err != nil {
+			return err
+		}
+
+		if err := skipModuleValue(r); err != nil {
+			return err
+		}
+	}
+
+	return nil
 }
 
 func skipStream(r byteReader, dataType byte) error {
@@ -133,7 +153,52 @@ func skipStream(r byteReader, dataType byte) error {
 		}
 	}
 
+	if dataType >= typeStreamListPacks4 {
+		return skipStreamProducers(r)
+	}
+
 	return nil
+}
+
+// skipStreamProducers skips idempotent producers, which are used by Redis to
+// detect duplicated messages.
+func skipStreamProducers(r byteReader) error {
+	// duration, max entries
+	if err := skipLengths(r, 2); err != nil {
+		return err
+	}
+
+	producers, err := readLength(r)
+	if err != nil {
+		return fmt.Errorf("failed to read stream producers length: %w", err)
+	}
+
+	for i := 0; i < producers; i++ {
+		// producer ID
+		if err := skipString(r); err != nil {
+			return err
+		}
+
+		entries, err := readLength(r)
+		if err != nil {
+			return fmt.Errorf("failed to read stream producer entries length: %w", err)
+		}
+
+		for j := 0; j < entries; j++ {
+			// idempotent ID
+			if err := skipString(r); err != nil {
+				return err
+			}
+
+			// stream ID (ms, seq)
+			if err := skipLengths(r, 2); err != nil {
+				return err
+			}
+		}
+	}
+
+	// entries added, duplicated entries
+	return skipLengths(r, 2)
 }
 
 func skipStreamGroup(r byteReader, dataType byte) error {
@@ -182,6 +247,26 @@ func skipStreamGroup(r byteReader, dataType byte) error {
 		}
 	}
 
+	if dataType >= typeStreamListPacks5 {
+		// entries released by XNACK
+		return skipRawStreamIDs(r)
+	}
+
+	return nil
+}
+
+func skipRawStreamIDs(r byteReader) error {
+	length, err := readLength(r)
+	if err != nil {
+		return fmt.Errorf("failed to read stream IDs length: %w", err)
+	}
+
+	for i := 0; i < length; i++ {
+		if err := skipBytes(r, streamIDSize); err != nil {
+			return err
+		}
+	}
+
 	return nil
 }
 
@@ -203,16 +288,6 @@ func skipStreamConsumer(r byteReader, dataType byte) error {
 		return err
 	}
 
-	pending, err := readLength(r)
-	if err != nil {
-		return fmt.Errorf("failed to read stream consumer pending entries length: %w", err)
-	}
-
-	for i := 0; i < pending; i++ {
-		if err := skipBytes(r, streamIDSize); err != nil {
-			return err
-		}
-	}
-
-	return nil
+	// pending entries
+	return skipRawStreamIDs(r)
 }

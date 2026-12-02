@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"io/ioutil"
+	"math"
 	"reflect"
 	"time"
 
@@ -56,6 +57,18 @@ func makeDump(version int, data ...[]byte) *bytes.Buffer {
 	return buf
 }
 
+// expectHash verifies a dump containing a hash, whose key must be "h", can be
+// read and skipped.
+func expectHash(version int, data []byte, expected *HashData) {
+	result := readAll(NewParser(makeDump(version, data)))
+	Expect(result).To(HaveLen(5))
+	Expect(result[3]).To(Equal(expected))
+
+	parser := NewParser(makeDump(version, data))
+	parser.KeyFilter = func(key *DataKey) bool { return key.Key != expected.Key }
+	Expect(readAll(parser)).To(HaveLen(1))
+}
+
 var _ = Describe("Skip data", func() {
 	for _, test := range []struct {
 		name  string
@@ -72,6 +85,24 @@ var _ = Describe("Skip data", func() {
 		{"redis_84_collections", []byte{typeSetListPack}},
 		{"redis_84_hash_expiry", []byte{typeHashMetadata, typeHashListPackEx}},
 		{"redis_84_cluster", []byte{typeString}},
+		{"redis_50_with_streams", []byte{typeStreamListPacks}},
+		{"redis_70_stream", []byte{typeStreamListPacks2}},
+		{"redis_72_stream", []byte{typeStreamListPacks3}},
+		{"redis_86_collections", []byte{typeSetListPack}},
+		{"redis_86_stream", []byte{typeStreamListPacks4}},
+		{"redis_88_collections", []byte{typeSetListPack}},
+		{"redis_88_stream", []byte{typeStreamListPacks5}},
+		{"redis_88_array", []byte{typeArray}},
+		{"redis_810_collections", []byte{typeSetListPack}},
+		{"redis_810_hash_template", []byte{typeHashTemplateListPackRef, typeHashTemplateArrayRef}},
+		{"redis_812_collections", []byte{typeSetListPack}},
+		{"redis_812_hash_expiry", []byte{typeHashMetadata, typeHashListPackEx}},
+		{"redis_812_stream", []byte{typeStreamListPacks5}},
+		{"redis_812_array", []byte{typeArray}},
+		{"redis_812_hash_template", []byte{typeHashTemplateListPackRef, typeHashTemplateArrayRef}},
+		{"redis_812_set_expiry", []byte{typeSetListPackEx, typeSetMetadata}},
+		{"redis_812_bitmap", []byte{typeBitmap}},
+		{"redis_812_no_evict", []byte{typeString}},
 	} {
 		test := test
 
@@ -108,61 +139,6 @@ var _ = Describe("Skip data", func() {
 				parser.KeyFilter = func(k *DataKey) bool { return k.Key != key }
 				Expect(readAll(parser)).To(Equal(expected))
 			}
-		})
-	}
-
-	for _, test := range []struct {
-		name     string
-		dataType byte
-	}{
-		{"redis_50_with_streams", typeStreamListPacks},
-		{"redis_70_stream", typeStreamListPacks2},
-		{"redis_72_stream", typeStreamListPacks3},
-	} {
-		test := test
-
-		Describe(test.name, func() {
-			It("should read other keys when streams are filtered", func() {
-				var streams, others int
-
-				parser := NewParser(bytes.NewReader(readFixture(test.name)))
-				parser.KeyFilter = func(key *DataKey) bool {
-					if *parser.dataType == test.dataType {
-						streams++
-
-						return false
-					}
-
-					others++
-
-					return true
-				}
-
-				Expect(readAll(parser)).NotTo(BeEmpty())
-				Expect(streams).To(BeNumerically(">", 0))
-				Expect(others).To(BeNumerically(">", 0))
-			})
-
-			It("should be able to continue after UnsupportedDataTypeError", func() {
-				var unsupported int
-
-				parser := NewParser(bytes.NewReader(readFixture(test.name)))
-
-				for {
-					_, err := parser.Next()
-					if errors.Is(err, io.EOF) {
-						break
-					}
-
-					if err != nil {
-						Expect(err).To(Equal(UnsupportedDataTypeError{DataType: test.dataType}))
-						unsupported++
-					}
-				}
-
-				Expect(unsupported).To(BeNumerically(">", 0))
-				Expect(parser.key).NotTo(BeEmpty())
-			})
 		})
 	}
 
@@ -237,15 +213,69 @@ var _ = Describe("Skip data", func() {
 	})
 
 	It("should return an error on unknown opcodes and data types", func() {
-		for _, t := range []byte{26, 33, 241, 242, 243, 246} {
-			_, err := NewParser(makeDump(12, []byte{t})).Next()
-			Expect(err).To(Equal(UnsupportedDataTypeError{DataType: t}))
+		for version, types := range map[int][]byte{
+			12: {26, 33, 36, 240, 246},
+			13: {27},
+			14: {30, 33},
+			15: {34, 36},
+			16: {34, 36},
+			17: {37, 240, 246},
+		} {
+			for _, t := range types {
+				_, err := NewParser(makeDump(version, []byte{t})).Next()
+				Expect(err).To(Equal(UnsupportedDataTypeError{DataType: t}))
+			}
 		}
+	})
+
+	It("should skip GCRA, whose type ID depends on the version", func() {
+		sentinel := &StringData{DataKey: DataKey{Database: -1, Key: "sentinel"}, Value: "ok"}
+
+		for version, id := range map[int]byte{14: 29, 15: 33, 16: 33, 17: 36} {
+			data := append([]byte{id}, "\x01k\x81\x00\x06\x00\x00\x00\x00\x00\x00"...)
+
+			parser := NewParser(makeDump(version, data))
+			_, err := parser.Next()
+			Expect(err).To(Equal(UnsupportedDataTypeError{DataType: typeGCRA}))
+			Expect(readAll(parser)).To(Equal([]interface{}{sentinel}))
+
+			parser = NewParser(makeDump(version, data))
+			parser.KeyFilter = func(key *DataKey) bool { return key.Key != "k" }
+			Expect(readAll(parser)).To(Equal([]interface{}{sentinel}))
+		}
+	})
+
+	It("should skip key metadata and keep the expiry", func() {
+		// This is copied from a dump of Redis 8.12 with 2 metadata classes. The key
+		// is also protected from eviction, which is the opcode before metadata.
+		data := []byte("\xfc\x00\xd8\xc3\x2c\xbb\x03\x00\x00\xf1\xf3\x02\x09\xf5\xc4\x28\x05\x05\x68\x65\x6c\x6c\x6f\x02\x01\x03\x00\x00\xc0\x3f\x05\xc3\x0f\x16\x04\x30\x78\x61\x2e\x61\xe0\x03\x00\x04\x39\x65\x70\x2d\x35\x00\x09\xf6\xc4\x28\x05\x05\x68\x65\x6c\x6c\x6f\x02\x01\x03\x00\x00\xc0\x3f\x05\xc3\x0f\x16\x04\x30\x78\x61\x2e\x61\xe0\x03\x00\x04\x39\x65\x70\x2d\x35\x00\x00\x01\x6b\x01\x76")
+		expiry := time.Date(2100, 1, 1, 0, 0, 0, 0, time.UTC)
+		result := readAll(NewParser(makeDump(17, data)))
+		Expect(result).To(HaveLen(2))
+		Expect(result[0]).To(Equal(&StringData{
+			DataKey: DataKey{Database: -1, Key: "k", Expiry: &expiry},
+			Value:   "v",
+		}))
+	})
+
+	It("should read keys protected from eviction", func() {
+		buf := readFixture("redis_812_no_evict")
+		Expect(bytes.Contains(buf, []byte("\xf1\x00\x01a"))).To(BeTrue())
 	})
 
 	It("should return an error when the length overflows", func() {
 		_, err := NewParser(makeDump(12, []byte("\x00\x81\xff\xff\xff\xff\xff\xff\xff\xff"))).Next()
 		Expect(errors.As(err, &LengthOverflowError{})).To(BeTrue())
+	})
+
+	It("should not allocate memory for all values before reading them", func() {
+		// The length is 2147483647, which requires 32 GB on 64-bit systems
+		parser := NewParser(bytes.NewBufferString("REDIS0012\x02\x01s\x80\x7f\xff\xff\xff"))
+		Expect(parser.Next()).To(Equal(&SetHead{
+			DataKey: DataKey{Database: -1, Key: "s"},
+			Length:  math.MaxInt32,
+		}))
+		Expect(cap(parser.iterator.(*seqIterator).values)).To(Equal(maxSeqPrealloc))
 	})
 
 	It("should call KeyFilter only once for each collection", func() {
@@ -301,17 +331,11 @@ var _ = Describe("Hash field expiry", func() {
 		data := data
 
 		It(fmt.Sprintf("should be absolute in pre-GA %s", name), func() {
-			result := readAll(NewParser(makeDump(12, data)))
-			Expect(result).To(HaveLen(5))
-			Expect(result[3]).To(Equal(&HashData{
+			expectHash(12, data, &HashData{
 				DataKey:     DataKey{Database: -1, Key: "h"},
 				Value:       map[string]string{"a": "1", "b": "2"},
 				FieldExpiry: map[string]time.Time{"a": time.Unix(1, 0).UTC()},
-			}))
-
-			parser := NewParser(makeDump(12, data))
-			parser.KeyFilter = func(key *DataKey) bool { return key.Key != "h" }
-			Expect(readAll(parser)).To(HaveLen(1))
+			})
 		})
 	}
 
