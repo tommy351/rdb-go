@@ -23,7 +23,7 @@ rdb path/to/dump.rdb
 
 RDB versions 1 to 17 are supported, which are used by Redis up to 8.12.
 
-- Most modules and GCRA are not decoded. `Parser.Next` returns `UnsupportedDataTypeError` for them, and the next key can be read by calling `Next` again. They can also be skipped with `Parser.KeyFilter`.
+- Most modules and GCRA are not decoded. `Parser.All` yields `UnsupportedDataTypeError` for them and continues with the next key, and `Parser.Next` returns the error and reads the next key when it is called again. They can also be skipped with `Parser.KeyFilter`.
 - Only the keys of RedisBloom bloom filters and cuckoo filters are returned.
 - Roaring bitmaps are returned without being expanded. They can be read by libraries which support the 64-bit [portable format](https://github.com/RoaringBitmap/RoaringFormatSpec).
 - Functions, cluster slot info, module auxiliary data, key metadata, eviction protection and idempotent producers of streams are skipped.
@@ -31,22 +31,16 @@ RDB versions 1 to 17 are supported, which are used by Redis up to 8.12.
 
 ## Usage
 
-Use `Parser` to iterate over a RDB dump file.
+Use `Parser.All` to iterate over a RDB dump file.
 
 ```go
 import (
   rdb "github.com/tommy351/rdb-go"
 )
 
-parser := NewParser(file)
+parser := rdb.NewParser(file)
 
-for {
-  data, err := parser.Next()
-
-  if err == io.EOF {
-    break
-  }
-
+for data, err := range parser.All() {
   if err != nil {
     panic(err)
   }
@@ -54,6 +48,8 @@ for {
   // ...
 }
 ```
+
+`Parser.Next` is still available to read one token at a time. It returns `io.EOF` at the end of the file.
 
 See examples in the [documentation](https://pkg.go.dev/github.com/tommy351/rdb-go) or [cmd/rdb/main.go](cmd/rdb/main.go) for more details.
 

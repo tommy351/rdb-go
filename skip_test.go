@@ -37,15 +37,12 @@ func openFixture(name string) *os.File {
 func readAll(parser *Parser) []interface{} {
 	var result []interface{}
 
-	for {
-		data, err := parser.Next()
-		if errors.Is(err, io.EOF) {
-			return result
-		}
-
+	for data, err := range parser.All() {
 		Expect(err).NotTo(HaveOccurred())
 		result = append(result, data)
 	}
+
+	return result
 }
 
 func dataKeyOf(data interface{}) (DataKey, bool) {
@@ -56,6 +53,12 @@ func dataKeyOf(data interface{}) (DataKey, bool) {
 
 	return field.Interface().(DataKey), true
 }
+
+// sentinelData is the key added by makeDump.
+var sentinelData = &StringData{DataKey: DataKey{Database: -1, Key: "sentinel"}, Value: "ok"}
+
+// moduleData is a module key whose data is skipped.
+var moduleData = []byte("\x07\x01m\x81\xff\xff\xff\xff\xff\xff\xff\xff\x05\x03foo\x00")
 
 // makeDump returns a dump containing the given data followed by a string key.
 func makeDump(version int, data ...[]byte) *bytes.Buffer {
@@ -168,7 +171,7 @@ var _ = Describe("Skip data", func() {
 
 		aux := []byte("\xf7\x81\xb5\xeb-\xff\xfa\xddl\x01\x02\x02\x05\x03foo\x00")
 		Expect(readAll(NewParser(makeDump(12, aux)))).To(Equal([]interface{}{
-			&StringData{DataKey: DataKey{Database: -1, Key: "sentinel"}, Value: "ok"},
+			sentinelData,
 		}))
 	})
 
@@ -185,7 +188,7 @@ var _ = Describe("Skip data", func() {
 		_, err := parser.Next()
 		Expect(err).To(Equal(UnsupportedDataTypeError{DataType: typeModule2}))
 		Expect(readAll(parser)).To(Equal([]interface{}{
-			&StringData{DataKey: DataKey{Database: -1, Key: "sentinel"}, Value: "ok"},
+			sentinelData,
 		}))
 	})
 
@@ -235,19 +238,17 @@ var _ = Describe("Skip data", func() {
 	})
 
 	It("should skip GCRA, whose type ID depends on the version", func() {
-		sentinel := &StringData{DataKey: DataKey{Database: -1, Key: "sentinel"}, Value: "ok"}
-
 		for version, id := range map[int]byte{14: 29, 15: 33, 16: 33, 17: 36} {
 			data := append([]byte{id}, "\x01k\x81\x00\x06\x00\x00\x00\x00\x00\x00"...)
 
 			parser := NewParser(makeDump(version, data))
 			_, err := parser.Next()
 			Expect(err).To(Equal(UnsupportedDataTypeError{DataType: typeGCRA}))
-			Expect(readAll(parser)).To(Equal([]interface{}{sentinel}))
+			Expect(readAll(parser)).To(Equal([]interface{}{sentinelData}))
 
 			parser = NewParser(makeDump(version, data))
 			parser.KeyFilter = func(key *DataKey) bool { return key.Key != "k" }
-			Expect(readAll(parser)).To(Equal([]interface{}{sentinel}))
+			Expect(readAll(parser)).To(Equal([]interface{}{sentinelData}))
 		}
 	})
 

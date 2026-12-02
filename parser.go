@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"iter"
 	"strconv"
 	"time"
 )
@@ -128,8 +129,8 @@ func NewParser(r io.Reader) *Parser {
 	}
 }
 
-// Next reads data from the reader until the next token and returns one of the
-// following types:
+// All returns an iterator over the tokens of the dump file. Each token is one
+// of the following types:
 //
 //	*Aux
 //	*DatabaseSize
@@ -143,19 +144,88 @@ func NewParser(r io.Reader) *Parser {
 //	*BitmapData
 //	*BloomFilter, *CuckooFilter
 //
+// The iteration ends when the EOF token is read. When an error occurs, it is
+// yielded with a nil token and the iteration ends. The exception is a module
+// (except modules from Redis 4.0 RC) or a GCRA, which can't be decoded but is
+// skipped: an UnsupportedDataTypeError is yielded and the iteration continues
+// with the next key unless the loop is stopped.
+//
+// Unlike a loop which stops when errors.Is(err, io.EOF) is true for an error
+// returned by Next, All yields an error when the file is empty or ends before
+// the version is read, because such a file is not a valid dump file.
+//
+// The parser reads the dump file in a single pass, so tokens are consumed as they
+// are yielded. If the loop is stopped early, the next call to All or Next
+// continues from the next token.
+//
+//	for data, err := range parser.All() {
+//		if err != nil {
+//			return err
+//		}
+//
+//		// ...
+//	}
+func (p *Parser) All() iter.Seq2[interface{}, error] {
+	return func(yield func(interface{}, error) bool) {
+		for {
+			data, result, err := p.next()
+			if result == readEOF || !yield(data, err) || result == readFailed {
+				return
+			}
+		}
+	}
+}
+
+// Next reads data from the reader until the next token and returns it. See All
+// for the types of tokens.
+//
 // Next returns an UnsupportedDataTypeError when the data can't be decoded. If
-// the data is a module (except modules from Redis 4.0 RC) or a GCRA, it is
-// skipped and Next can be called again to read the next key.
+// the data is skipped as described in All, Next can be called again to read the
+// next key.
 //
 // Next returns a io.EOF error when a EOF token is read.
 func (p *Parser) Next() (interface{}, error) {
+	data, result, err := p.next()
+	if result == readEOF {
+		return nil, io.EOF
+	}
+
+	return data, err
+}
+
+// readResult is the kind of result returned by Parser.next.
+type readResult int
+
+const (
+	// readToken means a token is read.
+	readToken readResult = iota
+
+	// readSkipped means the data can't be decoded but is skipped, so the next
+	// key can still be read. The error is an UnsupportedDataTypeError.
+	readSkipped
+
+	// readEOF means the EOF token is read.
+	readEOF
+
+	// readFailed means an error occurred and the parser can't continue.
+	readFailed
+)
+
+// skippedDataError is returned by readData when the data is skipped because it
+// can't be decoded, so the next key can still be read.
+type skippedDataError struct {
+	UnsupportedDataTypeError
+}
+
+// next reads the next token and returns the kind of the result.
+func (p *Parser) next() (interface{}, readResult, error) {
 	if !p.initialized {
 		if err := p.verifyMagicString(); err != nil {
-			return nil, err
+			return nil, readFailed, err
 		}
 
 		if err := p.verifyVersion(); err != nil {
-			return nil, err
+			return nil, readFailed, err
 		}
 
 		p.initialized = true
@@ -165,22 +235,24 @@ func (p *Parser) Next() (interface{}, error) {
 
 	for {
 		data, err := p.nextLoop()
-		if err != nil {
-			if errors.Is(err, errContinueLoop) {
-				continue
-			}
 
-			if errors.Is(err, io.EOF) {
-				break
-			}
-
-			return nil, err
+		switch {
+		case err == nil:
+			return data, readToken, nil
+		case errors.Is(err, errContinueLoop):
+			continue
+		case errors.Is(err, io.EOF):
+			return nil, readEOF, nil
 		}
 
-		return data, nil
-	}
+		// readData does not wrap skippedDataError. A type assertion is used
+		// because errors.As allocates.
+		if s, ok := err.(skippedDataError); ok {
+			return nil, readSkipped, s.UnsupportedDataTypeError
+		}
 
-	return nil, io.EOF
+		return nil, readFailed, err
+	}
 }
 
 func (p *Parser) verifyMagicString() error {
@@ -726,7 +798,7 @@ func (p *Parser) readData() (interface{}, error) {
 		}
 
 		// TODO: support TopK, TDigest, CountMinSketch and other modules
-		return nil, UnsupportedDataTypeError{DataType: typeModule2}
+		return nil, skippedDataError{UnsupportedDataTypeError{DataType: typeModule2}}
 	}
 
 	dataType := *p.dataType
@@ -738,7 +810,7 @@ func (p *Parser) readData() (interface{}, error) {
 
 	p.dataType = nil
 
-	return nil, UnsupportedDataTypeError{DataType: dataType}
+	return nil, skippedDataError{UnsupportedDataTypeError{DataType: dataType}}
 }
 
 func (p *Parser) skipData() error {

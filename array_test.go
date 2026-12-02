@@ -43,11 +43,13 @@ var _ = Describe("Array", func() {
 			parser := NewParser(makeDump(14, []byte(data)))
 			parser.KeyFilter = filter
 
-			for {
-				if _, err := parser.Next(); err != nil {
+			for _, err := range parser.All() {
+				if err != nil {
 					return err
 				}
 			}
+
+			return nil
 		}
 
 		Expect(next("\x1c\x01a\x01\x02")).To(Equal(ArrayInsertIndexFlagError{Flag: 2}))
