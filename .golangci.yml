@@ -1,17 +1,13 @@
+version: "2"
+
 linters:
-  enable-all: true
-  disable:
-    - lll
-    - interfacer
-    - gomnd
-    - godox
-    - dogsled
-    - funlen
-    - wsl
-    - testpackage
-    - exhaustivestruct
-    - deadcode
-    - golint
-    - unparam
-    - varcheck
-  fast: false
+  exclusions:
+    presets:
+      - comments
+      - common-false-positives
+      - std-error-handling
+
+formatters:
+  enable:
+    - gofmt
+    - goimports

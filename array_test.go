@@ -4,7 +4,7 @@ import (
 	"errors"
 	"math"
 
-	. "github.com/onsi/ginkgo"
+	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )
 
@@ -38,26 +38,22 @@ var _ = Describe("Array", func() {
 		}
 	})
 
-	for name, filter := range map[string]func(*DataKey) bool{
-		"read":    nil,
-		"skipped": func(*DataKey) bool { return false },
-	} {
-		name, filter := name, filter
+	DescribeTable("should return an error when invalid data is", func(filter func(*DataKey) bool) {
+		next := func(data string) error {
+			parser := NewParser(makeDump(14, []byte(data)))
+			parser.KeyFilter = filter
 
-		It("should return an error when invalid data is "+name, func() {
-			next := func(data string) error {
-				parser := NewParser(makeDump(14, []byte(data)))
-				parser.KeyFilter = filter
-
-				for {
-					if _, err := parser.Next(); err != nil {
-						return err
-					}
+			for {
+				if _, err := parser.Next(); err != nil {
+					return err
 				}
 			}
+		}
 
-			Expect(next("\x1c\x01a\x01\x02")).To(Equal(ArrayInsertIndexFlagError{Flag: 2}))
-			Expect(errors.As(next("\x1c\x01a\x01\x00\x00\x04"), &ArrayValueTypeError{})).To(BeTrue())
-		})
-	}
+		Expect(next("\x1c\x01a\x01\x02")).To(Equal(ArrayInsertIndexFlagError{Flag: 2}))
+		Expect(errors.As(next("\x1c\x01a\x01\x00\x00\x04"), &ArrayValueTypeError{})).To(BeTrue())
+	},
+		Entry("read", nil),
+		Entry("skipped", func(*DataKey) bool { return false }),
+	)
 })

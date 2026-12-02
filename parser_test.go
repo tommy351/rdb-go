@@ -3,147 +3,132 @@ package rdb
 import (
 	"bytes"
 	"errors"
-	"fmt"
 	"io"
-	"os"
+	"path/filepath"
 
 	"github.com/davecgh/go-spew/spew"
-	. "github.com/onsi/ginkgo"
+	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	. "github.com/onsi/gomega/gstruct"
 	"github.com/onsi/gomega/types"
+	"github.com/spf13/afero"
 	"github.com/tommy351/goldga"
 )
 
 var _ = Describe("Parser", func() {
-	matchGoldenFile := func() *goldga.Matcher {
-		conf := spew.NewDefaultConfig()
-		conf.DisablePointerAddresses = true
-		conf.SortKeys = true
-		conf.DisableCapacities = true
+	conf := spew.NewDefaultConfig()
+	conf.DisablePointerAddresses = true
+	conf.SortKeys = true
+	conf.DisableCapacities = true
+	serializer := &goldga.DumpSerializer{Config: conf}
 
-		matcher := goldga.Match()
-		matcher.Serializer = &goldga.DumpSerializer{
-			Config: conf,
-		}
-
-		return matcher
+	matchGoldenFile := func(name string) *goldga.Matcher {
+		return goldga.Match(
+			goldga.WithSerializer(serializer),
+			goldga.WithStorage(&goldga.SingleStorage{
+				Path: filepath.Join("testdata", "parser", name+".golden"),
+				Fs:   afero.NewOsFs(),
+			}),
+		)
 	}
 
-	setupFixture := func(file **os.File, name string) {
-		BeforeEach(func() {
-			f, err := os.Open(fmt.Sprintf("fixtures/%s.rdb", name))
-			Expect(err).NotTo(HaveOccurred())
-			*file = f
-		})
+	DescribeTable("should match the golden file", func(name string) {
+		Expect(readAll(NewParser(openFixture(name)))).To(matchGoldenFile(name))
+	},
+		EntryDescription("%s"),
+		// Basic
+		Entry(nil, "empty_database"),
+		Entry(nil, "multiple_databases"),
+		Entry(nil, "keys_with_expiry"),
+		Entry(nil, "easily_compressible_string_key"),
+		Entry(nil, "integer_keys"),
+		Entry(nil, "non_ascii_values"),
+		Entry(nil, "uncompressible_string_keys"),
+		Entry(nil, "big_values"),
+		Entry(nil, "multi_keys_with_expiry"),
 
-		AfterEach(func() {
-			Expect((*file).Close()).To(Succeed())
-		})
-	}
+		// List
+		Entry(nil, "linkedlist"),
+		Entry(nil, "ziplist_that_compresses_easily"),
+		Entry(nil, "ziplist_that_doesnt_compress"),
+		Entry(nil, "ziplist_with_integers"),
+		Entry(nil, "quicklist"),
 
-	testDumpFile := func(name string) {
-		Describe(name, func() {
-			var file *os.File
+		// Set
+		Entry(nil, "regular_set"),
+		Entry(nil, "intset_16"),
+		Entry(nil, "intset_32"),
+		Entry(nil, "intset_64"),
 
-			setupFixture(&file, name)
+		// Sorted set
+		Entry(nil, "regular_sorted_set"),
+		Entry(nil, "sorted_set_as_ziplist"),
 
-			It("should match the golden file", func() {
-				Expect(readAll(NewParser(file))).To(matchGoldenFile())
-			})
-		})
-	}
+		// Hash
+		Entry(nil, "dictionary"),
+		Entry(nil, "hash_as_ziplist"),
+		Entry(nil, "zipmap_that_compresses_easily"),
+		Entry(nil, "zipmap_that_doesnt_compress"),
+		Entry(nil, "zipmap_with_big_values"),
 
-	// Basic
-	testDumpFile("empty_database")
-	testDumpFile("multiple_databases")
-	testDumpFile("keys_with_expiry")
-	testDumpFile("easily_compressible_string_key")
-	testDumpFile("integer_keys")
-	testDumpFile("non_ascii_values")
-	testDumpFile("uncompressible_string_keys")
-	testDumpFile("big_values")
-	testDumpFile("multi_keys_with_expiry")
+		// Redis 7+
+		Entry(nil, "redis_70_collections"),
+		Entry(nil, "redis_70_function"),
+		Entry(nil, "redis_72_collections"),
+		Entry(nil, "redis_74_collections"),
+		Entry(nil, "redis_74_hash_expiry"),
+		Entry(nil, "redis_84_collections"),
+		Entry(nil, "redis_84_hash_expiry"),
+		Entry(nil, "redis_84_cluster"),
 
-	// List
-	testDumpFile("linkedlist")
-	testDumpFile("ziplist_that_compresses_easily")
-	testDumpFile("ziplist_that_doesnt_compress")
-	testDumpFile("ziplist_with_integers")
-	testDumpFile("quicklist")
+		// Redis 8.6+
+		Entry(nil, "redis_812_hash_expiry"),
+		Entry(nil, "redis_812_set_expiry"),
+		Entry(nil, "redis_810_hash_template"),
+		Entry(nil, "redis_812_hash_template"),
+		Entry(nil, "redis_88_array"),
+		Entry(nil, "redis_812_array"),
+		Entry(nil, "redis_812_bitmap"),
+		Entry(nil, "redis_812_no_evict"),
 
-	// Set
-	testDumpFile("regular_set")
-	testDumpFile("intset_16")
-	testDumpFile("intset_32")
-	testDumpFile("intset_64")
+		// Stream
+		Entry(nil, "redis_50_with_streams"),
+		Entry(nil, "redis_70_stream"),
+		Entry(nil, "redis_72_stream"),
+		Entry(nil, "redis_86_stream"),
+		Entry(nil, "redis_88_stream"),
+		Entry(nil, "redis_812_stream"),
 
-	// Sorted set
-	testDumpFile("regular_sorted_set")
-	testDumpFile("sorted_set_as_ziplist")
+		// RedisBloom
+		Entry(nil, "bloom_filter"),
+		Entry(nil, "cuckoo_filter"),
+	)
 
-	// Hash
-	testDumpFile("dictionary")
-	testDumpFile("hash_as_ziplist")
-	testDumpFile("zipmap_that_compresses_easily")
-	testDumpFile("zipmap_that_doesnt_compress")
-	testDumpFile("zipmap_with_big_values")
+	DescribeTable("should read the same collections as Redis 8.4", func(version string) {
+		// The order of keys is random
+		readCollections := func(name string) map[string]interface{} {
+			result := map[string]interface{}{}
 
-	// Redis 7+
-	testDumpFile("redis_70_collections")
-	testDumpFile("redis_70_function")
-	testDumpFile("redis_72_collections")
-	testDumpFile("redis_74_collections")
-	testDumpFile("redis_74_hash_expiry")
-	testDumpFile("redis_84_collections")
-	testDumpFile("redis_84_hash_expiry")
-	testDumpFile("redis_84_cluster")
-
-	// Redis 8.6+
-	testDumpFile("redis_812_hash_expiry")
-	testDumpFile("redis_812_set_expiry")
-	testDumpFile("redis_810_hash_template")
-	testDumpFile("redis_812_hash_template")
-	testDumpFile("redis_88_array")
-	testDumpFile("redis_812_array")
-	testDumpFile("redis_812_bitmap")
-	testDumpFile("redis_812_no_evict")
-
-	// Stream
-	testDumpFile("redis_50_with_streams")
-	testDumpFile("redis_70_stream")
-	testDumpFile("redis_72_stream")
-	testDumpFile("redis_86_stream")
-	testDumpFile("redis_88_stream")
-	testDumpFile("redis_812_stream")
-
-	// RedisBloom
-	testDumpFile("bloom_filter")
-	testDumpFile("cuckoo_filter")
-
-	for _, version := range []string{"86", "88", "810", "812"} {
-		version := version
-
-		It(fmt.Sprintf("should read the same collections from Redis %s", version), func() {
-			// The order of keys is random
-			readCollections := func(name string) map[string]interface{} {
-				result := map[string]interface{}{}
-
-				for _, data := range readAll(NewParser(bytes.NewReader(readFixture(name)))) {
-					// The last data of each key contains all entries
-					if key, ok := dataKeyOf(data); ok {
-						result[key.Key] = data
-					}
+			for _, data := range readAll(NewParser(bytes.NewReader(readFixture(name)))) {
+				// The last data of each key contains all entries
+				if key, ok := dataKeyOf(data); ok {
+					result[key.Key] = data
 				}
-
-				return result
 			}
 
-			expected := readCollections("redis_84_collections")
-			Expect(expected).To(HaveLen(8))
-			Expect(readCollections("redis_" + version + "_collections")).To(Equal(expected))
-		})
-	}
+			return result
+		}
+
+		expected := readCollections("redis_84_collections")
+		Expect(expected).To(HaveLen(8))
+		Expect(readCollections("redis_" + version + "_collections")).To(Equal(expected))
+	},
+		EntryDescription("Redis %s"),
+		Entry(nil, "86"),
+		Entry(nil, "88"),
+		Entry(nil, "810"),
+		Entry(nil, "812"),
+	)
 
 	When("file is not started with the magic string", func() {
 		It("should return ErrInvalidMagicString", func() {
@@ -186,74 +171,63 @@ var _ = Describe("Parser", func() {
 			})))
 		}
 
-		testExcludeKey := func(filename, key string) {
-			Describe(fmt.Sprintf("Exclude %s from %s", key, filename), func() {
-				var file *os.File
+		DescribeTable("should exclude the key", func(filename, key string) {
+			parser := NewParser(openFixture(filename))
+			parser.KeyFilter = func(k *DataKey) bool {
+				return k.Key != key
+			}
 
-				setupFixture(&file, filename)
+			for {
+				data, err := parser.Next()
 
-				It("should exclude the key", func() {
-					parser := NewParser(file)
-					parser.KeyFilter = func(k *DataKey) bool {
-						return k.Key != key
-					}
+				if errors.Is(err, io.EOF) {
+					break
+				}
 
-					for {
-						data, err := parser.Next()
+				Expect(err).NotTo(HaveOccurred())
 
-						if errors.Is(err, io.EOF) {
-							break
-						}
+				switch data.(type) {
+				case *Aux, *DatabaseSize:
+				default:
+					expectKeyTo(data, Not(Equal(key)))
+				}
+			}
+		},
+			EntryDescription("exclude %[2]s from %[1]s"),
+			// Basic
+			Entry(nil, "parser_filters", "k1"),
+			Entry(nil, "parser_filters", "s1"),
+			Entry(nil, "parser_filters", "b1"),
 
-						Expect(err).NotTo(HaveOccurred())
+			// List
+			Entry(nil, "parser_filters", "l10"),
+			Entry(nil, "linkedlist", "force_linkedlist"),
+			Entry(nil, "quicklist", "quicklist"),
+			Entry(nil, "ziplist_that_compresses_easily", "ziplist_compresses_easily"),
+			Entry(nil, "ziplist_that_doesnt_compress", "ziplist_doesnt_compress"),
+			Entry(nil, "ziplist_with_integers", "ziplist_with_integers"),
 
-						switch data.(type) {
-						case *Aux, *DatabaseSize:
-						default:
-							expectKeyTo(data, Not(Equal(key)))
-						}
-					}
-				})
-			})
-		}
+			// Set
+			Entry(nil, "parser_filters", "set1"),
+			Entry(nil, "regular_set", "regular_set"),
 
-		// Basic
-		testExcludeKey("parser_filters", "k1")
-		testExcludeKey("parser_filters", "s1")
-		testExcludeKey("parser_filters", "b1")
+			// Hash
+			Entry(nil, "parser_filters", "h1"),
+			Entry(nil, "hash_as_ziplist", "zipmap_compresses_easily"),
 
-		// List
-		testExcludeKey("parser_filters", "l10")
-		testExcludeKey("linkedlist", "force_linkedlist")
-		testExcludeKey("quicklist", "quicklist")
-		testExcludeKey("ziplist_that_compresses_easily", "ziplist_compresses_easily")
-		testExcludeKey("ziplist_that_doesnt_compress", "ziplist_doesnt_compress")
-		testExcludeKey("ziplist_with_integers", "ziplist_with_integers")
+			// Sorted set
+			Entry(nil, "parser_filters", "z1"),
+			Entry(nil, "regular_sorted_set", "force_sorted_set"),
+			Entry(nil, "sorted_set_as_ziplist", "sorted_set_as_ziplist"),
 
-		// Set
-		testExcludeKey("parser_filters", "set1")
-		testExcludeKey("regular_set", "regular_set")
-
-		// Hash
-		testExcludeKey("parser_filters", "h1")
-		testExcludeKey("hash_as_ziplist", "zipmap_compresses_easily")
-
-		// Sorted set
-		testExcludeKey("parser_filters", "z1")
-		testExcludeKey("regular_sorted_set", "force_sorted_set")
-		testExcludeKey("sorted_set_as_ziplist", "sorted_set_as_ziplist")
-
-		// RedisBloom
-		testExcludeKey("bloom_parser_filters", "newFilter2")
-		testExcludeKey("bloom_parser_filters", "newCuckooFilter2")
+			// RedisBloom
+			Entry(nil, "bloom_parser_filters", "newFilter2"),
+			Entry(nil, "bloom_parser_filters", "newCuckooFilter2"),
+		)
 
 		Describe("Filter by database", func() {
-			var file *os.File
-
-			setupFixture(&file, "multiple_databases")
-
 			It("should exclude database 0", func() {
-				parser := NewParser(file)
+				parser := NewParser(openFixture("multiple_databases"))
 				parser.KeyFilter = func(k *DataKey) bool {
 					return k.Database > 0
 				}
@@ -272,12 +246,8 @@ var _ = Describe("Parser", func() {
 		})
 
 		Describe("when key is filtered", func() {
-			var file *os.File
-
-			setupFixture(&file, "multi_keys_with_expiry")
-
 			It("should reset state", func() {
-				parser := NewParser(file)
+				parser := NewParser(openFixture("multi_keys_with_expiry"))
 				parser.KeyFilter = func(key *DataKey) bool {
 					// "a2" is the first key inserted into the database.
 					// Here we skipped the first key to see if the expiry will be

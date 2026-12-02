@@ -1,0 +1,70 @@
+([]interface {}) (len=5) {
+ (*rdb.SortedSetHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=21) "sorted_set_as_ziplist",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.SortedSetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=21) "sorted_set_as_ziplist",
+   Expiry: (*time.Time)(<nil>)
+  },
+  SortedSetValue: (rdb.SortedSetValue) {
+   Value: (string) (len=32) "8b6ba6718a786daefa69438148361901",
+   Score: (float64) 1
+  },
+  Index: (int) 0,
+  Length: (int) 3
+ }),
+ (*rdb.SortedSetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=21) "sorted_set_as_ziplist",
+   Expiry: (*time.Time)(<nil>)
+  },
+  SortedSetValue: (rdb.SortedSetValue) {
+   Value: (string) (len=32) "cb7a24bb7528f934b841b34c3a73e0c7",
+   Score: (float64) 2.37
+  },
+  Index: (int) 1,
+  Length: (int) 3
+ }),
+ (*rdb.SortedSetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=21) "sorted_set_as_ziplist",
+   Expiry: (*time.Time)(<nil>)
+  },
+  SortedSetValue: (rdb.SortedSetValue) {
+   Value: (string) (len=32) "523af537946b79c4f8369ed39ba78605",
+   Score: (float64) 3.423
+  },
+  Index: (int) 2,
+  Length: (int) 3
+ }),
+ (*rdb.SortedSetData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=21) "sorted_set_as_ziplist",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]rdb.SortedSetValue) (len=3) {
+   (rdb.SortedSetValue) {
+    Value: (string) (len=32) "8b6ba6718a786daefa69438148361901",
+    Score: (float64) 1
+   },
+   (rdb.SortedSetValue) {
+    Value: (string) (len=32) "cb7a24bb7528f934b841b34c3a73e0c7",
+    Score: (float64) 2.37
+   },
+   (rdb.SortedSetValue) {
+    Value: (string) (len=32) "523af537946b79c4f8369ed39ba78605",
+    Score: (float64) 3.423
+   }
+  }
+ })
+}

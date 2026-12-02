@@ -1,4 +1,3 @@
-//nolint:gosec
 package main
 
 import (
@@ -156,7 +155,7 @@ func checkCluster(client *redis.Client) error {
 	}
 
 	if !strings.Contains(info, "cluster_state:ok") {
-		return errors.New("cluster state is not ok") // nolint: goerr113
+		return errors.New("cluster state is not ok")
 	}
 
 	return nil

@@ -5,20 +5,33 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"io/ioutil"
 	"math"
+	"os"
 	"reflect"
 	"time"
 
-	. "github.com/onsi/ginkgo"
+	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )
 
+func fixturePath(name string) string {
+	return fmt.Sprintf("fixtures/%s.rdb", name)
+}
+
 func readFixture(name string) []byte {
-	buf, err := ioutil.ReadFile(fmt.Sprintf("fixtures/%s.rdb", name))
+	buf, err := os.ReadFile(fixturePath(name))
 	Expect(err).NotTo(HaveOccurred())
 
 	return buf
+}
+
+// openFixture opens a fixture and closes it when the current spec ends.
+func openFixture(name string) *os.File {
+	file, err := os.Open(fixturePath(name))
+	Expect(err).NotTo(HaveOccurred())
+	DeferCleanup(file.Close)
+
+	return file
 }
 
 func readAll(parser *Parser) []interface{} {
@@ -70,77 +83,70 @@ func expectHash(version int, data []byte, expected *HashData) {
 }
 
 var _ = Describe("Skip data", func() {
-	for _, test := range []struct {
-		name  string
-		types []byte
-	}{
-		{"redis_70_collections", []byte{
-			typeHashListPack, typeZSetListPack, typeListQuickList2, typeSetIntSet, typeString,
-		}},
-		{"redis_72_collections", []byte{
-			typeHashListPack, typeZSetListPack, typeListQuickList2, typeSetListPack,
-		}},
-		{"redis_74_collections", []byte{typeSetListPack}},
-		{"redis_74_hash_expiry", []byte{typeHashMetadata, typeHashListPackEx}},
-		{"redis_84_collections", []byte{typeSetListPack}},
-		{"redis_84_hash_expiry", []byte{typeHashMetadata, typeHashListPackEx}},
-		{"redis_84_cluster", []byte{typeString}},
-		{"redis_50_with_streams", []byte{typeStreamListPacks}},
-		{"redis_70_stream", []byte{typeStreamListPacks2}},
-		{"redis_72_stream", []byte{typeStreamListPacks3}},
-		{"redis_86_collections", []byte{typeSetListPack}},
-		{"redis_86_stream", []byte{typeStreamListPacks4}},
-		{"redis_88_collections", []byte{typeSetListPack}},
-		{"redis_88_stream", []byte{typeStreamListPacks5}},
-		{"redis_88_array", []byte{typeArray}},
-		{"redis_810_collections", []byte{typeSetListPack}},
-		{"redis_810_hash_template", []byte{typeHashTemplateListPackRef, typeHashTemplateArrayRef}},
-		{"redis_812_collections", []byte{typeSetListPack}},
-		{"redis_812_hash_expiry", []byte{typeHashMetadata, typeHashListPackEx}},
-		{"redis_812_stream", []byte{typeStreamListPacks5}},
-		{"redis_812_array", []byte{typeArray}},
-		{"redis_812_hash_template", []byte{typeHashTemplateListPackRef, typeHashTemplateArrayRef}},
-		{"redis_812_set_expiry", []byte{typeSetListPackEx, typeSetMetadata}},
-		{"redis_812_bitmap", []byte{typeBitmap}},
-		{"redis_812_no_evict", []byte{typeString}},
-	} {
-		test := test
+	DescribeTable("should only exclude the filtered key", func(name string, types []byte) {
+		buf := readFixture(name)
+		all := readAll(NewParser(bytes.NewReader(buf)))
+		seen := map[byte]bool{}
+		keys := map[string]bool{}
 
-		It(fmt.Sprintf("should only exclude the filtered key from %s", test.name), func() {
-			buf := readFixture(test.name)
-			all := readAll(NewParser(bytes.NewReader(buf)))
-			types := map[byte]bool{}
-			keys := map[string]bool{}
+		parser := NewParser(bytes.NewReader(buf))
+		parser.KeyFilter = func(key *DataKey) bool {
+			seen[*parser.dataType] = true
+			keys[key.Key] = true
+
+			return false
+		}
+		readAll(parser)
+
+		for _, t := range types {
+			Expect(seen).To(HaveKey(t))
+		}
+
+		for key := range keys {
+			var expected []interface{}
+
+			for _, data := range all {
+				if k, ok := dataKeyOf(data); !ok || k.Key != key {
+					expected = append(expected, data)
+				}
+			}
 
 			parser := NewParser(bytes.NewReader(buf))
-			parser.KeyFilter = func(key *DataKey) bool {
-				types[*parser.dataType] = true
-				keys[key.Key] = true
-
-				return false
-			}
-			readAll(parser)
-
-			for _, t := range test.types {
-				Expect(types).To(HaveKey(t))
-			}
-
-			for key := range keys {
-				var expected []interface{}
-
-				for _, data := range all {
-					if k, ok := dataKeyOf(data); !ok || k.Key != key {
-						expected = append(expected, data)
-					}
-				}
-
-				key := key
-				parser := NewParser(bytes.NewReader(buf))
-				parser.KeyFilter = func(k *DataKey) bool { return k.Key != key }
-				Expect(readAll(parser)).To(Equal(expected))
-			}
-		})
-	}
+			parser.KeyFilter = func(k *DataKey) bool { return k.Key != key }
+			Expect(readAll(parser)).To(Equal(expected))
+		}
+	},
+		EntryDescription("from %s"),
+		Entry(nil, "redis_70_collections", []byte{
+			typeHashListPack, typeZSetListPack, typeListQuickList2, typeSetIntSet, typeString,
+		}),
+		Entry(nil, "redis_72_collections", []byte{
+			typeHashListPack, typeZSetListPack, typeListQuickList2, typeSetListPack,
+		}),
+		Entry(nil, "redis_74_collections", []byte{typeSetListPack}),
+		Entry(nil, "redis_74_hash_expiry", []byte{typeHashMetadata, typeHashListPackEx}),
+		Entry(nil, "redis_84_collections", []byte{typeSetListPack}),
+		Entry(nil, "redis_84_hash_expiry", []byte{typeHashMetadata, typeHashListPackEx}),
+		Entry(nil, "redis_84_cluster", []byte{typeString}),
+		Entry(nil, "redis_50_with_streams", []byte{typeStreamListPacks}),
+		Entry(nil, "redis_70_stream", []byte{typeStreamListPacks2}),
+		Entry(nil, "redis_72_stream", []byte{typeStreamListPacks3}),
+		Entry(nil, "redis_86_collections", []byte{typeSetListPack}),
+		Entry(nil, "redis_86_stream", []byte{typeStreamListPacks4}),
+		Entry(nil, "redis_88_collections", []byte{typeSetListPack}),
+		Entry(nil, "redis_88_stream", []byte{typeStreamListPacks5}),
+		Entry(nil, "redis_88_array", []byte{typeArray}),
+		Entry(nil, "redis_810_collections", []byte{typeSetListPack}),
+		Entry(nil, "redis_810_hash_template", []byte{typeHashTemplateListPackRef, typeHashTemplateArrayRef}),
+		Entry(nil, "redis_812_collections", []byte{typeSetListPack}),
+		Entry(nil, "redis_812_hash_expiry", []byte{typeHashMetadata, typeHashListPackEx}),
+		Entry(nil, "redis_812_stream", []byte{typeStreamListPacks5}),
+		Entry(nil, "redis_812_array", []byte{typeArray}),
+		Entry(nil, "redis_812_hash_template", []byte{typeHashTemplateListPackRef, typeHashTemplateArrayRef}),
+		Entry(nil, "redis_812_set_expiry", []byte{typeSetListPackEx, typeSetMetadata}),
+		Entry(nil, "redis_812_bitmap", []byte{typeBitmap}),
+		Entry(nil, "redis_812_no_evict", []byte{typeString}),
+	)
 
 	It("should skip filtered modules", func() {
 		keys := 0
@@ -304,40 +310,36 @@ var _ = Describe("Hash field expiry", func() {
 		"b": expiry.Add(1234 * time.Millisecond),
 	}
 
-	for _, name := range []string{"redis_74_hash_expiry", "redis_84_hash_expiry"} {
-		name := name
+	DescribeTable("should be read", func(name string) {
+		var keys []string
 
-		It(fmt.Sprintf("should be read from %s", name), func() {
-			var keys []string
-
-			for _, data := range readAll(NewParser(bytes.NewReader(readFixture(name)))) {
-				if hash, ok := data.(*HashData); ok {
-					keys = append(keys, hash.Key)
-					Expect(hash.FieldExpiry).To(Equal(expected))
-				}
+		for _, data := range readAll(NewParser(bytes.NewReader(readFixture(name)))) {
+			if hash, ok := data.(*HashData); ok {
+				keys = append(keys, hash.Key)
+				Expect(hash.FieldExpiry).To(Equal(expected))
 			}
+		}
 
-			Expect(keys).To(ConsistOf("listpack", "hashtable"))
+		Expect(keys).To(ConsistOf("listpack", "hashtable"))
+	},
+		EntryDescription("from %s"),
+		Entry(nil, "redis_74_hash_expiry"),
+		Entry(nil, "redis_84_hash_expiry"),
+	)
+
+	DescribeTable("should be absolute in pre-GA versions", func(data []byte) {
+		expectHash(12, data, &HashData{
+			DataKey:     DataKey{Database: -1, Key: "h"},
+			Value:       map[string]string{"a": "1", "b": "2"},
+			FieldExpiry: map[string]time.Time{"a": time.Unix(1, 0).UTC()},
 		})
-	}
-
-	for name, data := range map[string][]byte{
+	},
 		// 1000 in listpack is encoded as a 13-bit integer: 0xc3 0xe8
-		"listpack": append([]byte("\x17\x01h\x16"), makeListPack(6,
+		Entry("listpack", append([]byte("\x17\x01h\x16"), makeListPack(6,
 			[]byte("\x81a\x02"), []byte("\x01\x01"), []byte("\xc3\xe8\x02"),
-			[]byte("\x81b\x02"), []byte("\x02\x01"), []byte("\x00\x01"))...),
-		"hash table": []byte("\x16\x01h\x02\x43\xe8\x01a\x011\x00\x01b\x012"),
-	} {
-		data := data
-
-		It(fmt.Sprintf("should be absolute in pre-GA %s", name), func() {
-			expectHash(12, data, &HashData{
-				DataKey:     DataKey{Database: -1, Key: "h"},
-				Value:       map[string]string{"a": "1", "b": "2"},
-				FieldExpiry: map[string]time.Time{"a": time.Unix(1, 0).UTC()},
-			})
-		})
-	}
+			[]byte("\x81b\x02"), []byte("\x02\x01"), []byte("\x00\x01"))...)),
+		Entry("hash table", []byte("\x16\x01h\x02\x43\xe8\x01a\x011\x00\x01b\x012")),
+	)
 
 	It("should not overflow after year 2262", func() {
 		// The maximum expiry of hash fields

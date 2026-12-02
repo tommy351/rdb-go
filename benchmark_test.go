@@ -5,13 +5,13 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"io/ioutil"
+	"os"
 	"testing"
 )
 
 func BenchmarkParser(b *testing.B) {
 	benchmarkDumpFile := func(b *testing.B, name string) {
-		buf, err := ioutil.ReadFile(fmt.Sprintf("fixtures/%s.rdb", name))
+		buf, err := os.ReadFile(fmt.Sprintf("fixtures/%s.rdb", name))
 		if err != nil {
 			b.Error(err)
 		}
@@ -40,7 +40,6 @@ func BenchmarkParser(b *testing.B) {
 		"parser_filters",
 		"linkedlist",
 	} {
-		name := name
 		b.Run(name, func(b *testing.B) {
 			benchmarkDumpFile(b, name)
 		})

@@ -1,0 +1,62 @@
+([]interface {}) (len=5) {
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=24) "zipmap_compresses_easily",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=24) "zipmap_compresses_easily",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "a",
+   Value: (string) (len=2) "aa",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=24) "zipmap_compresses_easily",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=2) "aa",
+   Value: (string) (len=4) "aaaa",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=24) "zipmap_compresses_easily",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=5) "aaaaa",
+   Value: (string) (len=14) "aaaaaaaaaaaaaa",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=24) "zipmap_compresses_easily",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=3) {
+   (string) (len=1) "a": (string) (len=2) "aa",
+   (string) (len=2) "aa": (string) (len=4) "aaaa",
+   (string) (len=5) "aaaaa": (string) (len=14) "aaaaaaaaaaaaaa"
+  },
+  FieldExpiry: (map[string]time.Time) <nil>
+ })
+}

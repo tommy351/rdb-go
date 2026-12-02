@@ -98,7 +98,6 @@ const (
 	redisBloomCuckooFilter = 3465209449562641412 // MBbloomCF
 )
 
-// nolint: gochecknoglobals
 var (
 	magicString     = []byte("REDIS")
 	errContinueLoop = errors.New("continue loop")
@@ -244,7 +243,6 @@ func (p *Parser) resolveDataType(id byte) (byte, bool) {
 	return id, id <= last
 }
 
-// nolint: gocognit,gocyclo
 func (p *Parser) nextLoop() (interface{}, error) {
 	if p.dataType != nil {
 		data, err := p.readData()
@@ -391,7 +389,6 @@ func (p *Parser) nextLoop() (interface{}, error) {
 	return nil, errContinueLoop
 }
 
-// nolint: gocognit,gocyclo
 func (p *Parser) readData() (interface{}, error) {
 	// KeyFilter must not be called again after a collection is partially read,
 	// because skipData only works at the beginning of the data.

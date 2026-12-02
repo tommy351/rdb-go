@@ -2,17 +2,16 @@ package rdb
 
 import (
 	"bytes"
+	"crypto/rand"
 	"errors"
 	"io"
-	"math/rand"
 
-	. "github.com/onsi/ginkgo"
+	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )
 
 func makeRandBuffer(n int) []byte {
 	buf := make([]byte, n)
-	// nolint: gosec
 	_, err := rand.Read(buf)
 	Expect(err).NotTo(HaveOccurred())
 

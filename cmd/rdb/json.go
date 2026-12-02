@@ -241,7 +241,7 @@ func (j *JSONPrinter) ArrayHead(head *rdb.ArrayHead) error {
 }
 
 func (j *JSONPrinter) ArrayEntry(entry *rdb.ArrayEntry) error {
-	return j.printObjectEntry(strconv.FormatUint(entry.ArrayValue.Index, 10), entry.Value)
+	return j.printObjectEntry(strconv.FormatUint(entry.Index, 10), entry.Value)
 }
 
 func (j *JSONPrinter) ArrayData(data *rdb.ArrayData) error {

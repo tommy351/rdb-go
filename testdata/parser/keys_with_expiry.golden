@@ -1,0 +1,10 @@
+([]interface {}) (len=1) {
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=20) "expires_ms_precision",
+   Expiry: (*time.Time)(2022-12-25 10:11:12.573 +0000 UTC)
+  },
+  Value: (string) (len=27) "2022-12-25 10:11:12.573 UTC"
+ })
+}

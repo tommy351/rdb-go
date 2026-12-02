@@ -2,6 +2,7 @@
 
 set -euo pipefail
 
-go get github.com/onsi/ginkgo/ginkgo
-ginkgo -r --randomizeAllSpecs --randomizeSuites --failOnPending --cover --trace --race --progress $@
-$(dirname "${BASH_SOURCE[0]}")/collect-coverage.sh
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+go tool ginkgo -r --randomize-all --randomize-suites --fail-on-pending --fail-on-empty \
+  --cover --coverprofile=coverage.txt --race --trace -p "$@"

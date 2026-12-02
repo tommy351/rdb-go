@@ -1,0 +1,46 @@
+([]interface {}) (len=9) {
+ (*rdb.Aux)({
+  Key: (string) (len=9) "redis-ver",
+  Value: (string) (len=5) "8.4.0"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=10) "redis-bits",
+  Value: (string) (len=2) "64"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=5) "ctime",
+  Value: (string) (len=10) "1796115780"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "used-mem",
+  Value: (string) (len=7) "3228152"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "aof-base",
+  Value: (string) (len=1) "0"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=16) "cluster-asm-task",
+  Value: (string) ""
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 2,
+  Expire: (int) 0
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=1) "b",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=1) "2"
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=1) "a",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=1) "1"
+ })
+}
