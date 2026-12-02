@@ -2,7 +2,6 @@ package main
 
 import (
 	"bufio"
-	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -82,13 +81,7 @@ func printParserData(reader io.Reader, printer Printer) error {
 		return fmt.Errorf("printer start error: %w", err)
 	}
 
-	for {
-		data, err := parser.Next()
-
-		if errors.Is(err, io.EOF) {
-			break
-		}
-
+	for data, err := range parser.All() {
 		if err != nil {
 			return fmt.Errorf("parser error: %w", err)
 		}

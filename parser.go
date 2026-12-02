@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"iter"
 	"strconv"
 	"time"
 )
@@ -128,8 +129,8 @@ func NewParser(r io.Reader) *Parser {
 	}
 }
 
-// Next reads data from the reader until the next token and returns one of the
-// following types:
+// All returns an iterator over the tokens of the dump file. Each token is one
+// of the following types:
 //
 //	*Aux
 //	*DatabaseSize
@@ -143,12 +144,76 @@ func NewParser(r io.Reader) *Parser {
 //	*BitmapData
 //	*BloomFilter, *CuckooFilter
 //
+// The iteration ends when the EOF token is read. When an error occurs, it is
+// yielded with a nil token and the iteration ends. The exception is a module
+// (except modules from Redis 4.0 RC) or a GCRA, which can't be decoded but is
+// skipped: an UnsupportedDataTypeError is yielded and the iteration continues
+// with the next key unless the loop is stopped.
+//
+// The parser reads the dump file in a single pass, so tokens are consumed as they
+// are yielded. If the loop is stopped early, the next call to All or Next
+// continues from the next token.
+//
+//	for data, err := range parser.All() {
+//		if err != nil {
+//			return err
+//		}
+//
+//		// ...
+//	}
+func (p *Parser) All() iter.Seq2[interface{}, error] {
+	return func(yield func(interface{}, error) bool) {
+		for {
+			data, skipped, err := p.read()
+			// next returns io.EOF unwrapped.
+			if err == io.EOF {
+				return
+			}
+
+			if !yield(data, err) || (err != nil && !skipped) {
+				return
+			}
+		}
+	}
+}
+
+// Next reads data from the reader until the next token and returns it. See All
+// for the types of tokens.
+//
 // Next returns an UnsupportedDataTypeError when the data can't be decoded. If
-// the data is a module (except modules from Redis 4.0 RC) or a GCRA, it is
-// skipped and Next can be called again to read the next key.
+// the data is skipped as described in All, Next can be called again to read the
+// next key.
 //
 // Next returns a io.EOF error when a EOF token is read.
 func (p *Parser) Next() (interface{}, error) {
+	data, _, err := p.read()
+
+	return data, err
+}
+
+// skippedDataError is returned by next when the data is skipped because it can't
+// be decoded, so the next key can still be read.
+type skippedDataError struct {
+	UnsupportedDataTypeError
+}
+
+// read returns the next token. skipped reports whether err is an
+// UnsupportedDataTypeError for data which is skipped.
+func (p *Parser) read() (data interface{}, skipped bool, err error) {
+	data, err = p.next()
+
+	// next does not wrap skippedDataError. A type assertion is used because
+	// errors.As allocates for every token.
+	if s, ok := err.(skippedDataError); ok {
+		return nil, true, s.UnsupportedDataTypeError
+	}
+
+	return data, false, err
+}
+
+// next returns the next token, io.EOF when the EOF token is read, or
+// skippedDataError when the data is skipped.
+func (p *Parser) next() (interface{}, error) {
 	if !p.initialized {
 		if err := p.verifyMagicString(); err != nil {
 			return nil, err
@@ -726,7 +791,7 @@ func (p *Parser) readData() (interface{}, error) {
 		}
 
 		// TODO: support TopK, TDigest, CountMinSketch and other modules
-		return nil, UnsupportedDataTypeError{DataType: typeModule2}
+		return nil, skippedDataError{UnsupportedDataTypeError{DataType: typeModule2}}
 	}
 
 	dataType := *p.dataType
@@ -738,7 +803,7 @@ func (p *Parser) readData() (interface{}, error) {
 
 	p.dataType = nil
 
-	return nil, UnsupportedDataTypeError{DataType: dataType}
+	return nil, skippedDataError{UnsupportedDataTypeError{DataType: dataType}}
 }
 
 func (p *Parser) skipData() error {
