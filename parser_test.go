@@ -2,8 +2,6 @@ package rdb
 
 import (
 	"bytes"
-	"errors"
-	"io"
 	"path/filepath"
 
 	"github.com/davecgh/go-spew/spew"
@@ -177,13 +175,7 @@ var _ = Describe("Parser", func() {
 				return k.Key != key
 			}
 
-			for {
-				data, err := parser.Next()
-
-				if errors.Is(err, io.EOF) {
-					break
-				}
-
+			for data, err := range parser.All() {
 				Expect(err).NotTo(HaveOccurred())
 
 				switch data.(type) {
@@ -232,13 +224,7 @@ var _ = Describe("Parser", func() {
 					return k.Database > 0
 				}
 
-				for {
-					data, err := parser.Next()
-
-					if errors.Is(err, io.EOF) {
-						break
-					}
-
+				for data, err := range parser.All() {
 					Expect(err).NotTo(HaveOccurred())
 					expectKeyTo(data, Equal("key_in_second_database"))
 				}
@@ -257,13 +243,7 @@ var _ = Describe("Parser", func() {
 
 				result := map[string]bool{}
 
-				for {
-					data, err := parser.Next()
-
-					if errors.Is(err, io.EOF) {
-						break
-					}
-
+				for data, err := range parser.All() {
 					Expect(err).NotTo(HaveOccurred())
 
 					if d, ok := data.(*StringData); ok {

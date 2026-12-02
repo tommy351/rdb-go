@@ -37,15 +37,12 @@ func openFixture(name string) *os.File {
 func readAll(parser *Parser) []interface{} {
 	var result []interface{}
 
-	for {
-		data, err := parser.Next()
-		if errors.Is(err, io.EOF) {
-			return result
-		}
-
+	for data, err := range parser.All() {
 		Expect(err).NotTo(HaveOccurred())
 		result = append(result, data)
 	}
+
+	return result
 }
 
 func dataKeyOf(data interface{}) (DataKey, bool) {

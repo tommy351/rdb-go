@@ -70,12 +70,7 @@ var _ = Describe("listPackReader", func() {
 		lengths := map[string]int{}
 		parser := NewParser(bytes.NewReader(readFixture(name)))
 
-		for {
-			data, err := parser.Next()
-			if errors.Is(err, io.EOF) {
-				break
-			}
-
+		for data, err := range parser.All() {
 			Expect(err).NotTo(HaveOccurred())
 
 			switch v := data.(type) {
