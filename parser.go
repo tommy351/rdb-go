@@ -168,13 +168,8 @@ func NewParser(r io.Reader) *Parser {
 func (p *Parser) All() iter.Seq2[interface{}, error] {
 	return func(yield func(interface{}, error) bool) {
 		for {
-			data, skipped, err := p.read()
-			// next returns io.EOF unwrapped.
-			if err == io.EOF {
-				return
-			}
-
-			if !yield(data, err) || (err != nil && !skipped) {
+			data, result, err := p.next()
+			if result == readEOF || !yield(data, err) || result == readFailed {
 				return
 			}
 		}
@@ -190,41 +185,47 @@ func (p *Parser) All() iter.Seq2[interface{}, error] {
 //
 // Next returns a io.EOF error when a EOF token is read.
 func (p *Parser) Next() (interface{}, error) {
-	data, _, err := p.read()
+	data, result, err := p.next()
+	if result == readEOF {
+		return nil, io.EOF
+	}
 
 	return data, err
 }
 
-// skippedDataError is returned by next when the data is skipped because it can't
-// be decoded, so the next key can still be read.
+// readResult is the kind of result returned by Parser.next.
+type readResult int
+
+const (
+	// readToken means a token is read.
+	readToken readResult = iota
+
+	// readSkipped means the data can't be decoded but is skipped, so the next
+	// key can still be read. The error is an UnsupportedDataTypeError.
+	readSkipped
+
+	// readEOF means the EOF token is read.
+	readEOF
+
+	// readFailed means an error occurred and the parser can't continue.
+	readFailed
+)
+
+// skippedDataError is returned by readData when the data is skipped because it
+// can't be decoded, so the next key can still be read.
 type skippedDataError struct {
 	UnsupportedDataTypeError
 }
 
-// read returns the next token. skipped reports whether err is an
-// UnsupportedDataTypeError for data which is skipped.
-func (p *Parser) read() (data interface{}, skipped bool, err error) {
-	data, err = p.next()
-
-	// next does not wrap skippedDataError. A type assertion is used because
-	// errors.As allocates for every token.
-	if s, ok := err.(skippedDataError); ok {
-		return nil, true, s.UnsupportedDataTypeError
-	}
-
-	return data, false, err
-}
-
-// next returns the next token, io.EOF when the EOF token is read, or
-// skippedDataError when the data is skipped.
-func (p *Parser) next() (interface{}, error) {
+// next reads the next token and returns the kind of the result.
+func (p *Parser) next() (interface{}, readResult, error) {
 	if !p.initialized {
 		if err := p.verifyMagicString(); err != nil {
-			return nil, err
+			return nil, readFailed, err
 		}
 
 		if err := p.verifyVersion(); err != nil {
-			return nil, err
+			return nil, readFailed, err
 		}
 
 		p.initialized = true
@@ -234,22 +235,24 @@ func (p *Parser) next() (interface{}, error) {
 
 	for {
 		data, err := p.nextLoop()
-		if err != nil {
-			if errors.Is(err, errContinueLoop) {
-				continue
-			}
 
-			if errors.Is(err, io.EOF) {
-				break
-			}
-
-			return nil, err
+		switch {
+		case err == nil:
+			return data, readToken, nil
+		case errors.Is(err, errContinueLoop):
+			continue
+		case errors.Is(err, io.EOF):
+			return nil, readEOF, nil
 		}
 
-		return data, nil
-	}
+		// readData does not wrap skippedDataError. A type assertion is used
+		// because errors.As allocates.
+		if s, ok := err.(skippedDataError); ok {
+			return nil, readSkipped, s.UnsupportedDataTypeError
+		}
 
-	return nil, io.EOF
+		return nil, readFailed, err
+	}
 }
 
 func (p *Parser) verifyMagicString() error {
