@@ -21,11 +21,13 @@ rdb path/to/dump.rdb
 
 ## Supported Versions
 
-RDB versions 1 to 12 are supported, which are used by Redis up to 8.4.
+RDB versions 1 to 17 are supported, which are used by Redis up to 8.12.
 
-- Streams and most modules are not decoded. `Parser.Next` returns `UnsupportedDataTypeError` for them, and the next key can be read by calling `Next` again. They can also be skipped with `Parser.KeyFilter`.
+- Most modules and GCRA are not decoded. `Parser.Next` returns `UnsupportedDataTypeError` for them, and the next key can be read by calling `Next` again. They can also be skipped with `Parser.KeyFilter`.
 - Only the keys of RedisBloom bloom filters and cuckoo filters are returned.
-- Functions, cluster slot info and module auxiliary data are skipped.
+- Roaring bitmaps are returned without being expanded. They can be read by libraries which support the 64-bit [portable format](https://github.com/RoaringBitmap/RoaringFormatSpec).
+- Functions, cluster slot info, module auxiliary data, key metadata, eviction protection and idempotent producers of streams are skipped.
+- The command line tool only prints entries of streams. Consumer groups and the expiry of hash fields and set members are not printed.
 
 ## Usage
 

@@ -53,6 +53,14 @@ var _ = Describe("JSONPrinter", func() {
 		"sorted_set_as_ziplist",
 		// Hash
 		"hash_as_ziplist",
+		"redis_812_hash_template",
+		// Stream
+		"redis_70_stream",
+		"redis_812_stream",
+		// Array
+		"redis_812_array",
+		// Bitmap
+		"redis_812_bitmap",
 	} {
 		name := name
 		Describe(name, func() {

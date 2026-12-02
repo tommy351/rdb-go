@@ -99,9 +99,51 @@ var _ = Describe("Parser", func() {
 	testDumpFile("redis_84_hash_expiry")
 	testDumpFile("redis_84_cluster")
 
+	// Redis 8.6+
+	testDumpFile("redis_812_hash_expiry")
+	testDumpFile("redis_812_set_expiry")
+	testDumpFile("redis_810_hash_template")
+	testDumpFile("redis_812_hash_template")
+	testDumpFile("redis_88_array")
+	testDumpFile("redis_812_array")
+	testDumpFile("redis_812_bitmap")
+	testDumpFile("redis_812_no_evict")
+
+	// Stream
+	testDumpFile("redis_50_with_streams")
+	testDumpFile("redis_70_stream")
+	testDumpFile("redis_72_stream")
+	testDumpFile("redis_86_stream")
+	testDumpFile("redis_88_stream")
+	testDumpFile("redis_812_stream")
+
 	// RedisBloom
 	testDumpFile("bloom_filter")
 	testDumpFile("cuckoo_filter")
+
+	for _, version := range []string{"86", "88", "810", "812"} {
+		version := version
+
+		It(fmt.Sprintf("should read the same collections from Redis %s", version), func() {
+			// The order of keys is random
+			readCollections := func(name string) map[string]interface{} {
+				result := map[string]interface{}{}
+
+				for _, data := range readAll(NewParser(bytes.NewReader(readFixture(name)))) {
+					// The last data of each key contains all entries
+					if key, ok := dataKeyOf(data); ok {
+						result[key.Key] = data
+					}
+				}
+
+				return result
+			}
+
+			expected := readCollections("redis_84_collections")
+			Expect(expected).To(HaveLen(8))
+			Expect(readCollections("redis_" + version + "_collections")).To(Equal(expected))
+		})
+	}
 
 	When("file is not started with the magic string", func() {
 		It("should return ErrInvalidMagicString", func() {
@@ -127,11 +169,11 @@ var _ = Describe("Parser", func() {
 		})
 	})
 
-	When("version > 12", func() {
+	When("version > 17", func() {
 		It("should return UnsupportedVersionError", func() {
-			parser := NewParser(bytes.NewBufferString("REDIS0013"))
+			parser := NewParser(bytes.NewBufferString("REDIS0018"))
 			_, err := parser.Next()
-			Expect(err).To(Equal(UnsupportedVersionError{Version: 13}))
+			Expect(err).To(Equal(UnsupportedVersionError{Version: 18}))
 		})
 	})
 

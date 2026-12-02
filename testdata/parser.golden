@@ -14301,7 +14301,8 @@
   },
   Index: (int) 0,
   Length: (int) 3,
-  Value: (string) (len=5) "32764"
+  Value: (string) (len=5) "32764",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -14311,7 +14312,8 @@
   },
   Index: (int) 1,
   Length: (int) 3,
-  Value: (string) (len=5) "32765"
+  Value: (string) (len=5) "32765",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -14321,7 +14323,8 @@
   },
   Index: (int) 2,
   Length: (int) 3,
-  Value: (string) (len=5) "32766"
+  Value: (string) (len=5) "32766",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetData)({
   DataKey: (rdb.DataKey) {
@@ -14333,7 +14336,8 @@
    (string) (len=5) "32764",
    (string) (len=5) "32765",
    (string) (len=5) "32766"
-  }
+  },
+  MemberExpiry: (map[string]time.Time) <nil>
  })
 }
 '''
@@ -14355,7 +14359,8 @@
   },
   Index: (int) 0,
   Length: (int) 3,
-  Value: (string) (len=10) "2147418108"
+  Value: (string) (len=10) "2147418108",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -14365,7 +14370,8 @@
   },
   Index: (int) 1,
   Length: (int) 3,
-  Value: (string) (len=10) "2147418109"
+  Value: (string) (len=10) "2147418109",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -14375,7 +14381,8 @@
   },
   Index: (int) 2,
   Length: (int) 3,
-  Value: (string) (len=10) "2147418110"
+  Value: (string) (len=10) "2147418110",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetData)({
   DataKey: (rdb.DataKey) {
@@ -14387,7 +14394,8 @@
    (string) (len=10) "2147418108",
    (string) (len=10) "2147418109",
    (string) (len=10) "2147418110"
-  }
+  },
+  MemberExpiry: (map[string]time.Time) <nil>
  })
 }
 '''
@@ -14409,7 +14417,8 @@
   },
   Index: (int) 0,
   Length: (int) 3,
-  Value: (string) (len=19) "9223090557583032316"
+  Value: (string) (len=19) "9223090557583032316",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -14419,7 +14428,8 @@
   },
   Index: (int) 1,
   Length: (int) 3,
-  Value: (string) (len=19) "9223090557583032317"
+  Value: (string) (len=19) "9223090557583032317",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -14429,7 +14439,8 @@
   },
   Index: (int) 2,
   Length: (int) 3,
-  Value: (string) (len=19) "9223090557583032318"
+  Value: (string) (len=19) "9223090557583032318",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetData)({
   DataKey: (rdb.DataKey) {
@@ -14441,7 +14452,8 @@
    (string) (len=19) "9223090557583032316",
    (string) (len=19) "9223090557583032317",
    (string) (len=19) "9223090557583032318"
-  }
+  },
+  MemberExpiry: (map[string]time.Time) <nil>
  })
 }
 '''
@@ -26767,6 +26779,1488 @@
  })
 }
 '''
+"Parser redis_50_with_streams should match the golden file" = '''
+([]interface {}) (len=118) {
+ (*rdb.Aux)({
+  Key: (string) (len=9) "redis-ver",
+  Value: (string) (len=11) "999.999.999"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=10) "redis-bits",
+  Value: (string) (len=2) "64"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=5) "ctime",
+  Value: (string) (len=10) "1529504197"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "used-mem",
+  Value: (string) (len=6) "853144"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=12) "aof-preamble",
+  Value: (string) (len=1) "0"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 14,
+  Expire: (int) 0
+ }),
+ (*rdb.SetHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=3) "set",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 8
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=3) "set",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 0,
+  Length: (int) 8,
+  Value: (string) (len=1) "b",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=3) "set",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 1,
+  Length: (int) 8,
+  Value: (string) (len=1) "a",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=3) "set",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 2,
+  Length: (int) 8,
+  Value: (string) (len=1) "3",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=3) "set",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 3,
+  Length: (int) 8,
+  Value: (string) (len=6) "100000",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=3) "set",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 4,
+  Length: (int) 8,
+  Value: (string) (len=1) "1",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=3) "set",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 5,
+  Length: (int) 8,
+  Value: (string) (len=10) "6000000000",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=3) "set",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 6,
+  Length: (int) 8,
+  Value: (string) (len=1) "2",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=3) "set",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 7,
+  Length: (int) 8,
+  Value: (string) (len=1) "c",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=3) "set",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]string) (len=8) {
+   (string) (len=1) "b",
+   (string) (len=1) "a",
+   (string) (len=1) "3",
+   (string) (len=6) "100000",
+   (string) (len=1) "1",
+   (string) (len=10) "6000000000",
+   (string) (len=1) "2",
+   (string) (len=1) "c"
+  },
+  MemberExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "string",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=11) "Hello World"
+ }),
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "hash",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 11
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "hash",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "b",
+   Value: (string) (len=1) "2",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 11
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "hash",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=2) "aa",
+   Value: (string) (len=2) "10",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 11
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "hash",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "c",
+   Value: (string) (len=1) "3",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 11
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "hash",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=3) "aaa",
+   Value: (string) (len=3) "100",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 11
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "hash",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=2) "bb",
+   Value: (string) (len=2) "20",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 11
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "hash",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=2) "cc",
+   Value: (string) (len=2) "30",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 11
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "hash",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=3) "bbb",
+   Value: (string) (len=3) "200",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 11
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "hash",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=3) "ccc",
+   Value: (string) (len=3) "300",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 11
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "hash",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=3) "ddd",
+   Value: (string) (len=3) "400",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 11
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "hash",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=3) "eee",
+   Value: (string) (len=10) "5000000000",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 11
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "hash",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "a",
+   Value: (string) (len=1) "1",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 11
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "hash",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=11) {
+   (string) (len=1) "a": (string) (len=1) "1",
+   (string) (len=2) "aa": (string) (len=2) "10",
+   (string) (len=3) "aaa": (string) (len=3) "100",
+   (string) (len=1) "b": (string) (len=1) "2",
+   (string) (len=2) "bb": (string) (len=2) "20",
+   (string) (len=3) "bbb": (string) (len=3) "200",
+   (string) (len=1) "c": (string) (len=1) "3",
+   (string) (len=2) "cc": (string) (len=2) "30",
+   (string) (len=3) "ccc": (string) (len=3) "300",
+   (string) (len=3) "ddd": (string) (len=3) "400",
+   (string) (len=3) "eee": (string) (len=10) "5000000000"
+  },
+  FieldExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.ListHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 1
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 0,
+  Length: (int) 24,
+  Value: (string) (len=1) "1"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 1,
+  Length: (int) 24,
+  Value: (string) (len=1) "2"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 2,
+  Length: (int) 24,
+  Value: (string) (len=1) "3"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 3,
+  Length: (int) 24,
+  Value: (string) (len=1) "a"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 4,
+  Length: (int) 24,
+  Value: (string) (len=1) "b"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 5,
+  Length: (int) 24,
+  Value: (string) (len=1) "c"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 6,
+  Length: (int) 24,
+  Value: (string) (len=6) "100000"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 7,
+  Length: (int) 24,
+  Value: (string) (len=10) "6000000000"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 8,
+  Length: (int) 24,
+  Value: (string) (len=1) "1"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 9,
+  Length: (int) 24,
+  Value: (string) (len=1) "2"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 10,
+  Length: (int) 24,
+  Value: (string) (len=1) "3"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 11,
+  Length: (int) 24,
+  Value: (string) (len=1) "a"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 12,
+  Length: (int) 24,
+  Value: (string) (len=1) "b"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 13,
+  Length: (int) 24,
+  Value: (string) (len=1) "c"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 14,
+  Length: (int) 24,
+  Value: (string) (len=6) "100000"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 15,
+  Length: (int) 24,
+  Value: (string) (len=10) "6000000000"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 16,
+  Length: (int) 24,
+  Value: (string) (len=1) "1"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 17,
+  Length: (int) 24,
+  Value: (string) (len=1) "2"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 18,
+  Length: (int) 24,
+  Value: (string) (len=1) "3"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 19,
+  Length: (int) 24,
+  Value: (string) (len=1) "a"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 20,
+  Length: (int) 24,
+  Value: (string) (len=1) "b"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 21,
+  Length: (int) 24,
+  Value: (string) (len=1) "c"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 22,
+  Length: (int) 24,
+  Value: (string) (len=6) "100000"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 23,
+  Length: (int) 24,
+  Value: (string) (len=10) "6000000000"
+ }),
+ (*rdb.ListData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "list",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]string) (len=24) {
+   (string) (len=1) "1",
+   (string) (len=1) "2",
+   (string) (len=1) "3",
+   (string) (len=1) "a",
+   (string) (len=1) "b",
+   (string) (len=1) "c",
+   (string) (len=6) "100000",
+   (string) (len=10) "6000000000",
+   (string) (len=1) "1",
+   (string) (len=1) "2",
+   (string) (len=1) "3",
+   (string) (len=1) "a",
+   (string) (len=1) "b",
+   (string) (len=1) "c",
+   (string) (len=6) "100000",
+   (string) (len=10) "6000000000",
+   (string) (len=1) "1",
+   (string) (len=1) "2",
+   (string) (len=1) "3",
+   (string) (len=1) "a",
+   (string) (len=1) "b",
+   (string) (len=1) "c",
+   (string) (len=6) "100000",
+   (string) (len=10) "6000000000"
+  }
+ }),
+ (*rdb.SetHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "set_zipped_1",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 4
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "set_zipped_1",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 0,
+  Length: (int) 4,
+  Value: (string) (len=1) "1",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "set_zipped_1",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 1,
+  Length: (int) 4,
+  Value: (string) (len=1) "2",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "set_zipped_1",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 2,
+  Length: (int) 4,
+  Value: (string) (len=1) "3",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "set_zipped_1",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 3,
+  Length: (int) 4,
+  Value: (string) (len=1) "4",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "set_zipped_1",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]string) (len=4) {
+   (string) (len=1) "1",
+   (string) (len=1) "2",
+   (string) (len=1) "3",
+   (string) (len=1) "4"
+  },
+  MemberExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.SortedSetHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=11) "zset_zipped",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.SortedSetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=11) "zset_zipped",
+   Expiry: (*time.Time)(<nil>)
+  },
+  SortedSetValue: (rdb.SortedSetValue) {
+   Value: (string) (len=1) "a",
+   Score: (float64) 1
+  },
+  Index: (int) 0,
+  Length: (int) 3
+ }),
+ (*rdb.SortedSetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=11) "zset_zipped",
+   Expiry: (*time.Time)(<nil>)
+  },
+  SortedSetValue: (rdb.SortedSetValue) {
+   Value: (string) (len=1) "b",
+   Score: (float64) 2
+  },
+  Index: (int) 1,
+  Length: (int) 3
+ }),
+ (*rdb.SortedSetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=11) "zset_zipped",
+   Expiry: (*time.Time)(<nil>)
+  },
+  SortedSetValue: (rdb.SortedSetValue) {
+   Value: (string) (len=1) "c",
+   Score: (float64) 3
+  },
+  Index: (int) 2,
+  Length: (int) 3
+ }),
+ (*rdb.SortedSetData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=11) "zset_zipped",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]rdb.SortedSetValue) (len=3) {
+   (rdb.SortedSetValue) {
+    Value: (string) (len=1) "a",
+    Score: (float64) 1
+   },
+   (rdb.SortedSetValue) {
+    Value: (string) (len=1) "b",
+    Score: (float64) 2
+   },
+   (rdb.SortedSetValue) {
+    Value: (string) (len=1) "c",
+    Score: (float64) 3
+   }
+  }
+ }),
+ (*rdb.SetHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "set_zipped_2",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 4
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "set_zipped_2",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 0,
+  Length: (int) 4,
+  Value: (string) (len=6) "100000",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "set_zipped_2",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 1,
+  Length: (int) 4,
+  Value: (string) (len=6) "200000",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "set_zipped_2",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 2,
+  Length: (int) 4,
+  Value: (string) (len=6) "300000",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "set_zipped_2",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 3,
+  Length: (int) 4,
+  Value: (string) (len=6) "400000",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "set_zipped_2",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]string) (len=4) {
+   (string) (len=6) "100000",
+   (string) (len=6) "200000",
+   (string) (len=6) "300000",
+   (string) (len=6) "400000"
+  },
+  MemberExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "compressible",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=137) "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+ }),
+ (*rdb.ListHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=11) "list_zipped",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 1
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=11) "list_zipped",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 0,
+  Length: (int) 8,
+  Value: (string) (len=1) "1"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=11) "list_zipped",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 1,
+  Length: (int) 8,
+  Value: (string) (len=1) "2"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=11) "list_zipped",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 2,
+  Length: (int) 8,
+  Value: (string) (len=1) "3"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=11) "list_zipped",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 3,
+  Length: (int) 8,
+  Value: (string) (len=1) "a"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=11) "list_zipped",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 4,
+  Length: (int) 8,
+  Value: (string) (len=1) "b"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=11) "list_zipped",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 5,
+  Length: (int) 8,
+  Value: (string) (len=1) "c"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=11) "list_zipped",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 6,
+  Length: (int) 8,
+  Value: (string) (len=6) "100000"
+ }),
+ (*rdb.ListEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=11) "list_zipped",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 7,
+  Length: (int) 8,
+  Value: (string) (len=10) "6000000000"
+ }),
+ (*rdb.ListData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=11) "list_zipped",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]string) (len=8) {
+   (string) (len=1) "1",
+   (string) (len=1) "2",
+   (string) (len=1) "3",
+   (string) (len=1) "a",
+   (string) (len=1) "b",
+   (string) (len=1) "c",
+   (string) (len=6) "100000",
+   (string) (len=10) "6000000000"
+  }
+ }),
+ (*rdb.SetHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "set_zipped_3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 6
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "set_zipped_3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 0,
+  Length: (int) 6,
+  Value: (string) (len=10) "1000000000",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "set_zipped_3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 1,
+  Length: (int) 6,
+  Value: (string) (len=10) "2000000000",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "set_zipped_3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 2,
+  Length: (int) 6,
+  Value: (string) (len=10) "3000000000",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "set_zipped_3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 3,
+  Length: (int) 6,
+  Value: (string) (len=10) "4000000000",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "set_zipped_3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 4,
+  Length: (int) 6,
+  Value: (string) (len=10) "5000000000",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "set_zipped_3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 5,
+  Length: (int) 6,
+  Value: (string) (len=10) "6000000000",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=12) "set_zipped_3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]string) (len=6) {
+   (string) (len=10) "1000000000",
+   (string) (len=10) "2000000000",
+   (string) (len=10) "3000000000",
+   (string) (len=10) "4000000000",
+   (string) (len=10) "5000000000",
+   (string) (len=10) "6000000000"
+  },
+  MemberExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.SortedSetHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "zset",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 12
+ }),
+ (*rdb.SortedSetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "zset",
+   Expiry: (*time.Time)(<nil>)
+  },
+  SortedSetValue: (rdb.SortedSetValue) {
+   Value: (string) (len=1) "a",
+   Score: (float64) 1
+  },
+  Index: (int) 0,
+  Length: (int) 12
+ }),
+ (*rdb.SortedSetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "zset",
+   Expiry: (*time.Time)(<nil>)
+  },
+  SortedSetValue: (rdb.SortedSetValue) {
+   Value: (string) (len=1) "b",
+   Score: (float64) 2
+  },
+  Index: (int) 1,
+  Length: (int) 12
+ }),
+ (*rdb.SortedSetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "zset",
+   Expiry: (*time.Time)(<nil>)
+  },
+  SortedSetValue: (rdb.SortedSetValue) {
+   Value: (string) (len=1) "c",
+   Score: (float64) 3
+  },
+  Index: (int) 2,
+  Length: (int) 12
+ }),
+ (*rdb.SortedSetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "zset",
+   Expiry: (*time.Time)(<nil>)
+  },
+  SortedSetValue: (rdb.SortedSetValue) {
+   Value: (string) (len=2) "aa",
+   Score: (float64) 10
+  },
+  Index: (int) 3,
+  Length: (int) 12
+ }),
+ (*rdb.SortedSetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "zset",
+   Expiry: (*time.Time)(<nil>)
+  },
+  SortedSetValue: (rdb.SortedSetValue) {
+   Value: (string) (len=2) "bb",
+   Score: (float64) 20
+  },
+  Index: (int) 4,
+  Length: (int) 12
+ }),
+ (*rdb.SortedSetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "zset",
+   Expiry: (*time.Time)(<nil>)
+  },
+  SortedSetValue: (rdb.SortedSetValue) {
+   Value: (string) (len=2) "cc",
+   Score: (float64) 30
+  },
+  Index: (int) 5,
+  Length: (int) 12
+ }),
+ (*rdb.SortedSetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "zset",
+   Expiry: (*time.Time)(<nil>)
+  },
+  SortedSetValue: (rdb.SortedSetValue) {
+   Value: (string) (len=3) "aaa",
+   Score: (float64) 100
+  },
+  Index: (int) 6,
+  Length: (int) 12
+ }),
+ (*rdb.SortedSetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "zset",
+   Expiry: (*time.Time)(<nil>)
+  },
+  SortedSetValue: (rdb.SortedSetValue) {
+   Value: (string) (len=3) "bbb",
+   Score: (float64) 200
+  },
+  Index: (int) 7,
+  Length: (int) 12
+ }),
+ (*rdb.SortedSetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "zset",
+   Expiry: (*time.Time)(<nil>)
+  },
+  SortedSetValue: (rdb.SortedSetValue) {
+   Value: (string) (len=3) "ccc",
+   Score: (float64) 300
+  },
+  Index: (int) 8,
+  Length: (int) 12
+ }),
+ (*rdb.SortedSetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "zset",
+   Expiry: (*time.Time)(<nil>)
+  },
+  SortedSetValue: (rdb.SortedSetValue) {
+   Value: (string) (len=4) "aaaa",
+   Score: (float64) 1000
+  },
+  Index: (int) 9,
+  Length: (int) 12
+ }),
+ (*rdb.SortedSetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "zset",
+   Expiry: (*time.Time)(<nil>)
+  },
+  SortedSetValue: (rdb.SortedSetValue) {
+   Value: (string) (len=4) "cccc",
+   Score: (float64) 1.23456789e+08
+  },
+  Index: (int) 10,
+  Length: (int) 12
+ }),
+ (*rdb.SortedSetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "zset",
+   Expiry: (*time.Time)(<nil>)
+  },
+  SortedSetValue: (rdb.SortedSetValue) {
+   Value: (string) (len=4) "bbbb",
+   Score: (float64) 5e+09
+  },
+  Index: (int) 11,
+  Length: (int) 12
+ }),
+ (*rdb.SortedSetData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "zset",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]rdb.SortedSetValue) (len=12) {
+   (rdb.SortedSetValue) {
+    Value: (string) (len=1) "a",
+    Score: (float64) 1
+   },
+   (rdb.SortedSetValue) {
+    Value: (string) (len=1) "b",
+    Score: (float64) 2
+   },
+   (rdb.SortedSetValue) {
+    Value: (string) (len=1) "c",
+    Score: (float64) 3
+   },
+   (rdb.SortedSetValue) {
+    Value: (string) (len=2) "aa",
+    Score: (float64) 10
+   },
+   (rdb.SortedSetValue) {
+    Value: (string) (len=2) "bb",
+    Score: (float64) 20
+   },
+   (rdb.SortedSetValue) {
+    Value: (string) (len=2) "cc",
+    Score: (float64) 30
+   },
+   (rdb.SortedSetValue) {
+    Value: (string) (len=3) "aaa",
+    Score: (float64) 100
+   },
+   (rdb.SortedSetValue) {
+    Value: (string) (len=3) "bbb",
+    Score: (float64) 200
+   },
+   (rdb.SortedSetValue) {
+    Value: (string) (len=3) "ccc",
+    Score: (float64) 300
+   },
+   (rdb.SortedSetValue) {
+    Value: (string) (len=4) "aaaa",
+    Score: (float64) 1000
+   },
+   (rdb.SortedSetValue) {
+    Value: (string) (len=4) "cccc",
+    Score: (float64) 1.23456789e+08
+   },
+   (rdb.SortedSetValue) {
+    Value: (string) (len=4) "bbbb",
+    Score: (float64) 5e+09
+   }
+  }
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "number",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=2) "10"
+ }),
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=11) "hash_zipped",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=11) "hash_zipped",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "a",
+   Value: (string) (len=1) "1",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=11) "hash_zipped",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "b",
+   Value: (string) (len=1) "2",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=11) "hash_zipped",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "c",
+   Value: (string) (len=1) "3",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=11) "hash_zipped",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=3) {
+   (string) (len=1) "a": (string) (len=1) "1",
+   (string) (len=1) "b": (string) (len=1) "2",
+   (string) (len=1) "c": (string) (len=1) "3"
+  },
+  FieldExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.StreamHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=8) "mystream",
+   Expiry: (*time.Time)(<nil>)
+  }
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=8) "mystream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 1528176919539-0,
+   Fields: ([]rdb.StreamField) (len=1) {
+    (rdb.StreamField) {
+     Name: (string) (len=7) "message",
+     Value: (string) (len=5) "apple"
+    }
+   }
+  },
+  Index: (int) 0
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=8) "mystream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 1528199037311-0,
+   Fields: ([]rdb.StreamField) (len=2) {
+    (rdb.StreamField) {
+     Name: (string) (len=9) "sensor-id",
+     Value: (string) (len=4) "1234"
+    },
+    (rdb.StreamField) {
+     Name: (string) (len=11) "temperature",
+     Value: (string) (len=4) "19.8"
+    }
+   }
+  },
+  Index: (int) 1
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=8) "mystream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 1528199075689-0,
+   Fields: ([]rdb.StreamField) (len=2) {
+    (rdb.StreamField) {
+     Name: (string) (len=9) "sensor-id",
+     Value: (string) (len=5) "12345"
+    },
+    (rdb.StreamField) {
+     Name: (string) (len=11) "temperature",
+     Value: (string) (len=4) "19.9"
+    }
+   }
+  },
+  Index: (int) 2
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=8) "mystream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 1528199178069-0,
+   Fields: ([]rdb.StreamField) (len=2) {
+    (rdb.StreamField) {
+     Name: (string) (len=9) "sensor-id",
+     Value: (string) (len=6) "123456"
+    },
+    (rdb.StreamField) {
+     Name: (string) (len=11) "temperature",
+     Value: (string) (len=5) "19.10"
+    }
+   }
+  },
+  Index: (int) 3
+ }),
+ (*rdb.StreamData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=8) "mystream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]rdb.StreamValue) (len=4) {
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 1528176919539-0,
+    Fields: ([]rdb.StreamField) (len=1) {
+     (rdb.StreamField) {
+      Name: (string) (len=7) "message",
+      Value: (string) (len=5) "apple"
+     }
+    }
+   },
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 1528199037311-0,
+    Fields: ([]rdb.StreamField) (len=2) {
+     (rdb.StreamField) {
+      Name: (string) (len=9) "sensor-id",
+      Value: (string) (len=4) "1234"
+     },
+     (rdb.StreamField) {
+      Name: (string) (len=11) "temperature",
+      Value: (string) (len=4) "19.8"
+     }
+    }
+   },
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 1528199075689-0,
+    Fields: ([]rdb.StreamField) (len=2) {
+     (rdb.StreamField) {
+      Name: (string) (len=9) "sensor-id",
+      Value: (string) (len=5) "12345"
+     },
+     (rdb.StreamField) {
+      Name: (string) (len=11) "temperature",
+      Value: (string) (len=4) "19.9"
+     }
+    }
+   },
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 1528199178069-0,
+    Fields: ([]rdb.StreamField) (len=2) {
+     (rdb.StreamField) {
+      Name: (string) (len=9) "sensor-id",
+      Value: (string) (len=6) "123456"
+     },
+     (rdb.StreamField) {
+      Name: (string) (len=11) "temperature",
+      Value: (string) (len=5) "19.10"
+     }
+    }
+   }
+  },
+  LastID: (rdb.StreamID) 1528199178069-0,
+  FirstID: (rdb.StreamID) 1528176919539-0,
+  MaxDeletedID: (rdb.StreamID) 0-0,
+  EntriesAdded: (uint64) 4,
+  Groups: ([]rdb.StreamGroup) (len=2) {
+   (rdb.StreamGroup) {
+    Name: (string) (len=7) "mygroup",
+    LastID: (rdb.StreamID) 1528199075689-0,
+    EntriesRead: (int64) -1,
+    Pending: ([]rdb.StreamPendingEntry) (len=1) {
+     (rdb.StreamPendingEntry) {
+      ID: (rdb.StreamID) 1528199075689-0,
+      DeliveryTime: (time.Time) 2018-06-05 11:46:04.273 +0000 UTC,
+      DeliveryCount: (uint64) 1
+     }
+    },
+    Consumers: ([]rdb.StreamConsumer) (len=2) {
+     (rdb.StreamConsumer) {
+      Name: (string) (len=5) "Alice",
+      SeenTime: (time.Time) 2018-06-05 11:45:42.95 +0000 UTC,
+      ActiveTime: (*time.Time)(2018-06-05 11:45:42.95 +0000 UTC),
+      Pending: ([]rdb.StreamID) <nil>
+     },
+     (rdb.StreamConsumer) {
+      Name: (string) (len=4) "Dave",
+      SeenTime: (time.Time) 2018-06-05 11:46:04.273 +0000 UTC,
+      ActiveTime: (*time.Time)(2018-06-05 11:46:04.273 +0000 UTC),
+      Pending: ([]rdb.StreamID) (len=1) {
+       (rdb.StreamID) 1528199075689-0
+      }
+     }
+    },
+    Released: ([]rdb.StreamID) <nil>
+   },
+   (rdb.StreamGroup) {
+    Name: (string) (len=8) "mygroup2",
+    LastID: (rdb.StreamID) 1528199075689-0,
+    EntriesRead: (int64) -1,
+    Pending: ([]rdb.StreamPendingEntry) <nil>,
+    Consumers: ([]rdb.StreamConsumer) <nil>,
+    Released: ([]rdb.StreamID) <nil>
+   }
+  }
+ })
+}
+'''
 "Parser redis_70_collections should match the golden file" = '''
 ([]interface {}) (len=60) {
  (*rdb.Aux)({
@@ -27057,7 +28551,8 @@
   },
   Index: (int) 0,
   Length: (int) 3,
-  Value: (string) (len=1) "b"
+  Value: (string) (len=1) "b",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -27067,7 +28562,8 @@
   },
   Index: (int) 1,
   Length: (int) 3,
-  Value: (string) (len=1) "a"
+  Value: (string) (len=1) "a",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -27077,7 +28573,8 @@
   },
   Index: (int) 2,
   Length: (int) 3,
-  Value: (string) (len=1) "1"
+  Value: (string) (len=1) "1",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetData)({
   DataKey: (rdb.DataKey) {
@@ -27089,7 +28586,8 @@
    (string) (len=1) "b",
    (string) (len=1) "a",
    (string) (len=1) "1"
-  }
+  },
+  MemberExpiry: (map[string]time.Time) <nil>
  }),
  (*rdb.ListHead)({
   DataKey: (rdb.DataKey) {
@@ -27253,7 +28751,8 @@
   },
   Index: (int) 0,
   Length: (int) 3,
-  Value: (string) (len=1) "1"
+  Value: (string) (len=1) "1",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -27263,7 +28762,8 @@
   },
   Index: (int) 1,
   Length: (int) 3,
-  Value: (string) (len=1) "2"
+  Value: (string) (len=1) "2",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -27273,7 +28773,8 @@
   },
   Index: (int) 2,
   Length: (int) 3,
-  Value: (string) (len=1) "3"
+  Value: (string) (len=1) "3",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetData)({
   DataKey: (rdb.DataKey) {
@@ -27285,7 +28786,8 @@
    (string) (len=1) "1",
    (string) (len=1) "2",
    (string) (len=1) "3"
-  }
+  },
+  MemberExpiry: (map[string]time.Time) <nil>
  }),
  (*rdb.SortedSetHead)({
   DataKey: (rdb.DataKey) {
@@ -27407,6 +28909,196 @@
  (*rdb.Aux)({
   Key: (string) (len=8) "aof-base",
   Value: (string) (len=1) "0"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 1,
+   Key: (string) (len=8) "sentinel",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=2) "ok"
+ })
+}
+'''
+"Parser redis_70_stream should match the golden file" = '''
+([]interface {}) (len=13) {
+ (*rdb.Aux)({
+  Key: (string) (len=9) "redis-ver",
+  Value: (string) (len=6) "7.0.15"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=10) "redis-bits",
+  Value: (string) (len=2) "64"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=5) "ctime",
+  Value: (string) (len=10) "1796115704"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "used-mem",
+  Value: (string) (len=7) "1263416"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "aof-base",
+  Value: (string) (len=1) "0"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StreamHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  }
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 1-1,
+   Fields: ([]rdb.StreamField) (len=1) {
+    (rdb.StreamField) {
+     Name: (string) (len=1) "a",
+     Value: (string) (len=1) "1"
+    }
+   }
+  },
+  Index: (int) 0
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 2-1,
+   Fields: ([]rdb.StreamField) (len=1) {
+    (rdb.StreamField) {
+     Name: (string) (len=1) "b",
+     Value: (string) (len=1) "2"
+    }
+   }
+  },
+  Index: (int) 1
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 3-18446744073709551615,
+   Fields: ([]rdb.StreamField) (len=1) {
+    (rdb.StreamField) {
+     Name: (string) (len=1) "c",
+     Value: (string) (len=1) "3"
+    }
+   }
+  },
+  Index: (int) 2
+ }),
+ (*rdb.StreamData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]rdb.StreamValue) (len=3) {
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 1-1,
+    Fields: ([]rdb.StreamField) (len=1) {
+     (rdb.StreamField) {
+      Name: (string) (len=1) "a",
+      Value: (string) (len=1) "1"
+     }
+    }
+   },
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 2-1,
+    Fields: ([]rdb.StreamField) (len=1) {
+     (rdb.StreamField) {
+      Name: (string) (len=1) "b",
+      Value: (string) (len=1) "2"
+     }
+    }
+   },
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 3-18446744073709551615,
+    Fields: ([]rdb.StreamField) (len=1) {
+     (rdb.StreamField) {
+      Name: (string) (len=1) "c",
+      Value: (string) (len=1) "3"
+     }
+    }
+   }
+  },
+  LastID: (rdb.StreamID) 3-18446744073709551615,
+  FirstID: (rdb.StreamID) 1-1,
+  MaxDeletedID: (rdb.StreamID) 0-0,
+  EntriesAdded: (uint64) 3,
+  Groups: ([]rdb.StreamGroup) (len=2) {
+   (rdb.StreamGroup) {
+    Name: (string) (len=6) "group1",
+    LastID: (rdb.StreamID) 3-18446744073709551615,
+    EntriesRead: (int64) 3,
+    Pending: ([]rdb.StreamPendingEntry) (len=3) {
+     (rdb.StreamPendingEntry) {
+      ID: (rdb.StreamID) 1-1,
+      DeliveryTime: (time.Time) 2026-12-01 09:01:44.11 +0000 UTC,
+      DeliveryCount: (uint64) 1
+     },
+     (rdb.StreamPendingEntry) {
+      ID: (rdb.StreamID) 2-1,
+      DeliveryTime: (time.Time) 2026-12-01 09:01:44.11 +0000 UTC,
+      DeliveryCount: (uint64) 1
+     },
+     (rdb.StreamPendingEntry) {
+      ID: (rdb.StreamID) 3-18446744073709551615,
+      DeliveryTime: (time.Time) 2026-12-01 09:01:44.11 +0000 UTC,
+      DeliveryCount: (uint64) 1
+     }
+    },
+    Consumers: ([]rdb.StreamConsumer) (len=2) {
+     (rdb.StreamConsumer) {
+      Name: (string) (len=9) "consumer1",
+      SeenTime: (time.Time) 2026-12-01 09:01:44.11 +0000 UTC,
+      ActiveTime: (*time.Time)(2026-12-01 09:01:44.11 +0000 UTC),
+      Pending: ([]rdb.StreamID) (len=1) {
+       (rdb.StreamID) 1-1
+      }
+     },
+     (rdb.StreamConsumer) {
+      Name: (string) (len=9) "consumer2",
+      SeenTime: (time.Time) 2026-12-01 09:01:44.11 +0000 UTC,
+      ActiveTime: (*time.Time)(2026-12-01 09:01:44.11 +0000 UTC),
+      Pending: ([]rdb.StreamID) (len=2) {
+       (rdb.StreamID) 2-1,
+       (rdb.StreamID) 3-18446744073709551615
+      }
+     }
+    },
+    Released: ([]rdb.StreamID) <nil>
+   },
+   (rdb.StreamGroup) {
+    Name: (string) (len=6) "group2",
+    LastID: (rdb.StreamID) 3-18446744073709551615,
+    EntriesRead: (int64) -1,
+    Pending: ([]rdb.StreamPendingEntry) <nil>,
+    Consumers: ([]rdb.StreamConsumer) <nil>,
+    Released: ([]rdb.StreamID) <nil>
+   }
+  }
  }),
  (*rdb.DatabaseSize)({
   Size: (int) 1,
@@ -27610,7 +29302,8 @@
   },
   Index: (int) 0,
   Length: (int) 3,
-  Value: (string) (len=1) "a"
+  Value: (string) (len=1) "a",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -27620,7 +29313,8 @@
   },
   Index: (int) 1,
   Length: (int) 3,
-  Value: (string) (len=1) "b"
+  Value: (string) (len=1) "b",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -27630,7 +29324,8 @@
   },
   Index: (int) 2,
   Length: (int) 3,
-  Value: (string) (len=1) "1"
+  Value: (string) (len=1) "1",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetData)({
   DataKey: (rdb.DataKey) {
@@ -27642,7 +29337,8 @@
    (string) (len=1) "a",
    (string) (len=1) "b",
    (string) (len=1) "1"
-  }
+  },
+  MemberExpiry: (map[string]time.Time) <nil>
  }),
  (*rdb.ListHead)({
   DataKey: (rdb.DataKey) {
@@ -27908,7 +29604,8 @@
   },
   Index: (int) 0,
   Length: (int) 3,
-  Value: (string) (len=1) "1"
+  Value: (string) (len=1) "1",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -27918,7 +29615,8 @@
   },
   Index: (int) 1,
   Length: (int) 3,
-  Value: (string) (len=1) "2"
+  Value: (string) (len=1) "2",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -27928,7 +29626,8 @@
   },
   Index: (int) 2,
   Length: (int) 3,
-  Value: (string) (len=1) "3"
+  Value: (string) (len=1) "3",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetData)({
   DataKey: (rdb.DataKey) {
@@ -27940,7 +29639,8 @@
    (string) (len=1) "1",
    (string) (len=1) "2",
    (string) (len=1) "3"
-  }
+  },
+  MemberExpiry: (map[string]time.Time) <nil>
  }),
  (*rdb.SortedSetHead)({
   DataKey: (rdb.DataKey) {
@@ -28024,6 +29724,196 @@
    (rdb.SortedSetValue) {
     Value: (string) (len=3) "inf",
     Score: (float64) +Inf
+   }
+  }
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 1,
+   Key: (string) (len=8) "sentinel",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=2) "ok"
+ })
+}
+'''
+"Parser redis_72_stream should match the golden file" = '''
+([]interface {}) (len=13) {
+ (*rdb.Aux)({
+  Key: (string) (len=9) "redis-ver",
+  Value: (string) (len=5) "7.2.4"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=10) "redis-bits",
+  Value: (string) (len=2) "64"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=5) "ctime",
+  Value: (string) (len=10) "1796115708"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "used-mem",
+  Value: (string) (len=7) "1230400"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "aof-base",
+  Value: (string) (len=1) "0"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StreamHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  }
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 1-1,
+   Fields: ([]rdb.StreamField) (len=1) {
+    (rdb.StreamField) {
+     Name: (string) (len=1) "a",
+     Value: (string) (len=1) "1"
+    }
+   }
+  },
+  Index: (int) 0
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 2-1,
+   Fields: ([]rdb.StreamField) (len=1) {
+    (rdb.StreamField) {
+     Name: (string) (len=1) "b",
+     Value: (string) (len=1) "2"
+    }
+   }
+  },
+  Index: (int) 1
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 3-18446744073709551615,
+   Fields: ([]rdb.StreamField) (len=1) {
+    (rdb.StreamField) {
+     Name: (string) (len=1) "c",
+     Value: (string) (len=1) "3"
+    }
+   }
+  },
+  Index: (int) 2
+ }),
+ (*rdb.StreamData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]rdb.StreamValue) (len=3) {
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 1-1,
+    Fields: ([]rdb.StreamField) (len=1) {
+     (rdb.StreamField) {
+      Name: (string) (len=1) "a",
+      Value: (string) (len=1) "1"
+     }
+    }
+   },
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 2-1,
+    Fields: ([]rdb.StreamField) (len=1) {
+     (rdb.StreamField) {
+      Name: (string) (len=1) "b",
+      Value: (string) (len=1) "2"
+     }
+    }
+   },
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 3-18446744073709551615,
+    Fields: ([]rdb.StreamField) (len=1) {
+     (rdb.StreamField) {
+      Name: (string) (len=1) "c",
+      Value: (string) (len=1) "3"
+     }
+    }
+   }
+  },
+  LastID: (rdb.StreamID) 3-18446744073709551615,
+  FirstID: (rdb.StreamID) 1-1,
+  MaxDeletedID: (rdb.StreamID) 0-0,
+  EntriesAdded: (uint64) 3,
+  Groups: ([]rdb.StreamGroup) (len=2) {
+   (rdb.StreamGroup) {
+    Name: (string) (len=6) "group1",
+    LastID: (rdb.StreamID) 3-18446744073709551615,
+    EntriesRead: (int64) 3,
+    Pending: ([]rdb.StreamPendingEntry) (len=3) {
+     (rdb.StreamPendingEntry) {
+      ID: (rdb.StreamID) 1-1,
+      DeliveryTime: (time.Time) 2026-12-01 09:01:48.782 +0000 UTC,
+      DeliveryCount: (uint64) 1
+     },
+     (rdb.StreamPendingEntry) {
+      ID: (rdb.StreamID) 2-1,
+      DeliveryTime: (time.Time) 2026-12-01 09:01:48.782 +0000 UTC,
+      DeliveryCount: (uint64) 1
+     },
+     (rdb.StreamPendingEntry) {
+      ID: (rdb.StreamID) 3-18446744073709551615,
+      DeliveryTime: (time.Time) 2026-12-01 09:01:48.782 +0000 UTC,
+      DeliveryCount: (uint64) 1
+     }
+    },
+    Consumers: ([]rdb.StreamConsumer) (len=2) {
+     (rdb.StreamConsumer) {
+      Name: (string) (len=9) "consumer1",
+      SeenTime: (time.Time) 2026-12-01 09:01:48.782 +0000 UTC,
+      ActiveTime: (*time.Time)(2026-12-01 09:01:48.782 +0000 UTC),
+      Pending: ([]rdb.StreamID) (len=1) {
+       (rdb.StreamID) 1-1
+      }
+     },
+     (rdb.StreamConsumer) {
+      Name: (string) (len=9) "consumer2",
+      SeenTime: (time.Time) 2026-12-01 09:01:48.782 +0000 UTC,
+      ActiveTime: (*time.Time)(2026-12-01 09:01:48.782 +0000 UTC),
+      Pending: ([]rdb.StreamID) (len=2) {
+       (rdb.StreamID) 2-1,
+       (rdb.StreamID) 3-18446744073709551615
+      }
+     }
+    },
+    Released: ([]rdb.StreamID) <nil>
+   },
+   (rdb.StreamGroup) {
+    Name: (string) (len=6) "group2",
+    LastID: (rdb.StreamID) 3-18446744073709551615,
+    EntriesRead: (int64) -1,
+    Pending: ([]rdb.StreamPendingEntry) <nil>,
+    Consumers: ([]rdb.StreamConsumer) <nil>,
+    Released: ([]rdb.StreamID) <nil>
    }
   }
  }),
@@ -28554,7 +30444,8 @@
   },
   Index: (int) 0,
   Length: (int) 3,
-  Value: (string) (len=1) "a"
+  Value: (string) (len=1) "a",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -28564,7 +30455,8 @@
   },
   Index: (int) 1,
   Length: (int) 3,
-  Value: (string) (len=1) "b"
+  Value: (string) (len=1) "b",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -28574,7 +30466,8 @@
   },
   Index: (int) 2,
   Length: (int) 3,
-  Value: (string) (len=1) "1"
+  Value: (string) (len=1) "1",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetData)({
   DataKey: (rdb.DataKey) {
@@ -28586,7 +30479,8 @@
    (string) (len=1) "a",
    (string) (len=1) "b",
    (string) (len=1) "1"
-  }
+  },
+  MemberExpiry: (map[string]time.Time) <nil>
  }),
  (*rdb.StringData)({
   DataKey: (rdb.DataKey) {
@@ -28612,7 +30506,8 @@
   },
   Index: (int) 0,
   Length: (int) 3,
-  Value: (string) (len=1) "1"
+  Value: (string) (len=1) "1",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -28622,7 +30517,8 @@
   },
   Index: (int) 1,
   Length: (int) 3,
-  Value: (string) (len=1) "2"
+  Value: (string) (len=1) "2",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -28632,7 +30528,8 @@
   },
   Index: (int) 2,
   Length: (int) 3,
-  Value: (string) (len=1) "3"
+  Value: (string) (len=1) "3",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetData)({
   DataKey: (rdb.DataKey) {
@@ -28644,7 +30541,8 @@
    (string) (len=1) "1",
    (string) (len=1) "2",
    (string) (len=1) "3"
-  }
+  },
+  MemberExpiry: (map[string]time.Time) <nil>
  }),
  (*rdb.DatabaseSize)({
   Size: (int) 1,
@@ -28810,6 +30708,1583 @@
   FieldExpiry: (map[string]time.Time) (len=2) {
    (string) (len=1) "a": (time.Time) 2100-01-01 00:00:00 +0000 UTC,
    (string) (len=1) "b": (time.Time) 2100-01-01 00:00:01.234 +0000 UTC
+  }
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 1,
+   Key: (string) (len=8) "sentinel",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=2) "ok"
+ })
+}
+'''
+"Parser redis_810_hash_template should match the golden file" = '''
+([]interface {}) (len=28) {
+ (*rdb.Aux)({
+  Key: (string) (len=9) "redis-ver",
+  Value: (string) (len=6) "8.10.0"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=10) "redis-bits",
+  Value: (string) (len=2) "64"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=5) "ctime",
+  Value: (string) (len=10) "1796117654"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "used-mem",
+  Value: (string) (len=7) "1706960"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "aof-base",
+  Value: (string) (len=1) "0"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 5,
+  Expire: (int) 0
+ }),
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=5) "array",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=5) "array",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "a",
+   Value: (string) (len=1) "1",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=5) "array",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "b",
+   Value: (string) (len=100) "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=5) "array",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=2) {
+   (string) (len=1) "a": (string) (len=1) "1",
+   (string) (len=1) "b": (string) (len=100) "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  FieldExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "c",
+   Value: (string) (len=1) "3",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "d",
+   Value: (string) (len=1) "4",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=2) "10",
+   Value: (string) (len=1) "5",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=3) {
+   (string) (len=2) "10": (string) (len=1) "5",
+   (string) (len=1) "c": (string) (len=1) "3",
+   (string) (len=1) "d": (string) (len=1) "4"
+  },
+  FieldExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack1",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack1",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "a",
+   Value: (string) (len=1) "1",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack1",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "b",
+   Value: (string) (len=1) "x",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack1",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=2) {
+   (string) (len=1) "a": (string) (len=1) "1",
+   (string) (len=1) "b": (string) (len=1) "x"
+  },
+  FieldExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack2",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack2",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "a",
+   Value: (string) (len=1) "2",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack2",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "b",
+   Value: (string) (len=1) "y",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack2",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=2) {
+   (string) (len=1) "a": (string) (len=1) "2",
+   (string) (len=1) "b": (string) (len=1) "y"
+  },
+  FieldExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=7) "regular",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 1
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=7) "regular",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "a",
+   Value: (string) (len=1) "1",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 1
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=7) "regular",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=1) {
+   (string) (len=1) "a": (string) (len=1) "1"
+  },
+  FieldExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 1,
+   Key: (string) (len=8) "sentinel",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=2) "ok"
+ })
+}
+'''
+"Parser redis_812_array should match the golden file" = '''
+([]interface {}) (len=33) {
+ (*rdb.Aux)({
+  Key: (string) (len=9) "redis-ver",
+  Value: (string) (len=6) "8.12.0"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=10) "redis-bits",
+  Value: (string) (len=2) "64"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=5) "ctime",
+  Value: (string) (len=10) "1796117655"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "used-mem",
+  Value: (string) (len=7) "2056704"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "aof-base",
+  Value: (string) (len=1) "0"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 3,
+  Expire: (int) 0
+ }),
+ (*rdb.ArrayHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 0,
+   Value: (string) (len=1) "a"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 1,
+   Value: (string) (len=1) "1"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 2,
+   Value: (string) (len=2) "-1"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 3,
+   Value: (string) (len=3) "1.5"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 4,
+   Value: (string) (len=4) "-2.0"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 5,
+   Value: (string) (len=4) "-0.0"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 6,
+   Value: (string) (len=8) "0.000001"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 7,
+   Value: (string) (len=3) "1e5"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 8,
+   Value: (string) (len=23) "100000000000000000000.0"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 9,
+   Value: (string) (len=19) "9223372036854775807"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 10,
+   Value: (string) (len=20) "-9223372036854775808"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 11,
+   Value: (string) ""
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 12,
+   Value: (string) (len=100) "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]rdb.ArrayValue) (len=13) {
+   (rdb.ArrayValue) {
+    Index: (uint64) 0,
+    Value: (string) (len=1) "a"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 1,
+    Value: (string) (len=1) "1"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 2,
+    Value: (string) (len=2) "-1"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 3,
+    Value: (string) (len=3) "1.5"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 4,
+    Value: (string) (len=4) "-2.0"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 5,
+    Value: (string) (len=4) "-0.0"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 6,
+    Value: (string) (len=8) "0.000001"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 7,
+    Value: (string) (len=3) "1e5"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 8,
+    Value: (string) (len=23) "100000000000000000000.0"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 9,
+    Value: (string) (len=19) "9223372036854775807"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 10,
+    Value: (string) (len=20) "-9223372036854775808"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 11,
+    Value: (string) ""
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 12,
+    Value: (string) (len=100) "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  },
+  InsertIndex: (*uint64)(<nil>)
+ }),
+ (*rdb.ArrayHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "insert",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "insert",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 0,
+   Value: (string) (len=1) "a"
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "insert",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 1,
+   Value: (string) (len=1) "b"
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "insert",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 2,
+   Value: (string) (len=1) "c"
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "insert",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]rdb.ArrayValue) (len=3) {
+   (rdb.ArrayValue) {
+    Index: (uint64) 0,
+    Value: (string) (len=1) "a"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 1,
+    Value: (string) (len=1) "b"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 2,
+    Value: (string) (len=1) "c"
+   }
+  },
+  InsertIndex: (*uint64)(2)
+ }),
+ (*rdb.ArrayHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "sparse",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "sparse",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 5,
+   Value: (string) (len=1) "a"
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "sparse",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 100000,
+   Value: (string) (len=1) "b"
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "sparse",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 18446744073709551614,
+   Value: (string) (len=1) "c"
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "sparse",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]rdb.ArrayValue) (len=3) {
+   (rdb.ArrayValue) {
+    Index: (uint64) 5,
+    Value: (string) (len=1) "a"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 100000,
+    Value: (string) (len=1) "b"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 18446744073709551614,
+    Value: (string) (len=1) "c"
+   }
+  },
+  InsertIndex: (*uint64)(<nil>)
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 1,
+   Key: (string) (len=8) "sentinel",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=2) "ok"
+ })
+}
+'''
+"Parser redis_812_bitmap should match the golden file" = '''
+([]interface {}) (len=10) {
+ (*rdb.Aux)({
+  Key: (string) (len=9) "redis-ver",
+  Value: (string) (len=6) "8.12.0"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=10) "redis-bits",
+  Value: (string) (len=2) "64"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=5) "ctime",
+  Value: (string) (len=10) "1796117655"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "used-mem",
+  Value: (string) (len=7) "2057608"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "aof-base",
+  Value: (string) (len=1) "0"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 2,
+  Expire: (int) 0
+ }),
+ (*rdb.BitmapData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=14) "trailing_zeros",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (uint64) 100,
+  Roaring: ([]uint8) (len=30) {
+   00000000  01 00 00 00 00 00 00 00  00 00 00 00 3a 30 00 00  |............:0..|
+   00000010  01 00 00 00 00 00 00 00  10 00 00 00 01 00        |..............|
+  }
+ }),
+ (*rdb.BitmapData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "sparse",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (uint64) 536870912,
+  Roaring: ([]uint8) (len=42) {
+   00000000  01 00 00 00 00 00 00 00  00 00 00 00 3a 30 00 00  |............:0..|
+   00000010  02 00 00 00 00 00 01 00  ff ff 00 00 18 00 00 00  |................|
+   00000020  1c 00 00 00 00 00 07 00  ff ff                    |..........|
+  }
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 1,
+   Key: (string) (len=8) "sentinel",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=2) "ok"
+ })
+}
+'''
+"Parser redis_812_hash_expiry should match the golden file" = '''
+([]interface {}) (len=18) {
+ (*rdb.Aux)({
+  Key: (string) (len=9) "redis-ver",
+  Value: (string) (len=6) "8.12.0"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=10) "redis-bits",
+  Value: (string) (len=2) "64"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=5) "ctime",
+  Value: (string) (len=10) "1796117655"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "used-mem",
+  Value: (string) (len=7) "1837120"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "aof-base",
+  Value: (string) (len=1) "0"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 2,
+  Expire: (int) 0
+ }),
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "hashtable",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "hashtable",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "c",
+   Value: (string) (len=100) "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "hashtable",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "a",
+   Value: (string) (len=1) "1",
+   FieldExpiry: (*time.Time)(2100-01-01 00:00:00 +0000 UTC)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "hashtable",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "b",
+   Value: (string) (len=1) "2",
+   FieldExpiry: (*time.Time)(2100-01-01 00:00:01.234 +0000 UTC)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "hashtable",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=3) {
+   (string) (len=1) "a": (string) (len=1) "1",
+   (string) (len=1) "b": (string) (len=1) "2",
+   (string) (len=1) "c": (string) (len=100) "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  FieldExpiry: (map[string]time.Time) (len=2) {
+   (string) (len=1) "a": (time.Time) 2100-01-01 00:00:00 +0000 UTC,
+   (string) (len=1) "b": (time.Time) 2100-01-01 00:00:01.234 +0000 UTC
+  }
+ }),
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=8) "listpack",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=8) "listpack",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "a",
+   Value: (string) (len=1) "1",
+   FieldExpiry: (*time.Time)(2100-01-01 00:00:00 +0000 UTC)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=8) "listpack",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "b",
+   Value: (string) (len=1) "2",
+   FieldExpiry: (*time.Time)(2100-01-01 00:00:01.234 +0000 UTC)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=8) "listpack",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "c",
+   Value: (string) (len=1) "3",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=8) "listpack",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=3) {
+   (string) (len=1) "a": (string) (len=1) "1",
+   (string) (len=1) "b": (string) (len=1) "2",
+   (string) (len=1) "c": (string) (len=1) "3"
+  },
+  FieldExpiry: (map[string]time.Time) (len=2) {
+   (string) (len=1) "a": (time.Time) 2100-01-01 00:00:00 +0000 UTC,
+   (string) (len=1) "b": (time.Time) 2100-01-01 00:00:01.234 +0000 UTC
+  }
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 1,
+   Key: (string) (len=8) "sentinel",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=2) "ok"
+ })
+}
+'''
+"Parser redis_812_hash_template should match the golden file" = '''
+([]interface {}) (len=28) {
+ (*rdb.Aux)({
+  Key: (string) (len=9) "redis-ver",
+  Value: (string) (len=6) "8.12.0"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=10) "redis-bits",
+  Value: (string) (len=2) "64"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=5) "ctime",
+  Value: (string) (len=10) "1796117655"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "used-mem",
+  Value: (string) (len=7) "2024920"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "aof-base",
+  Value: (string) (len=1) "0"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 5,
+  Expire: (int) 0
+ }),
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "c",
+   Value: (string) (len=1) "3",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "d",
+   Value: (string) (len=1) "4",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=2) "10",
+   Value: (string) (len=1) "5",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=3) {
+   (string) (len=2) "10": (string) (len=1) "5",
+   (string) (len=1) "c": (string) (len=1) "3",
+   (string) (len=1) "d": (string) (len=1) "4"
+  },
+  FieldExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=5) "array",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=5) "array",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "a",
+   Value: (string) (len=1) "1",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=5) "array",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "b",
+   Value: (string) (len=100) "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=5) "array",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=2) {
+   (string) (len=1) "a": (string) (len=1) "1",
+   (string) (len=1) "b": (string) (len=100) "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  FieldExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack1",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack1",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "a",
+   Value: (string) (len=1) "1",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack1",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "b",
+   Value: (string) (len=1) "x",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack1",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=2) {
+   (string) (len=1) "a": (string) (len=1) "1",
+   (string) (len=1) "b": (string) (len=1) "x"
+  },
+  FieldExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack2",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack2",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "a",
+   Value: (string) (len=1) "2",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack2",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "b",
+   Value: (string) (len=1) "y",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack2",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=2) {
+   (string) (len=1) "a": (string) (len=1) "2",
+   (string) (len=1) "b": (string) (len=1) "y"
+  },
+  FieldExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=7) "regular",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 1
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=7) "regular",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "a",
+   Value: (string) (len=1) "1",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 1
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=7) "regular",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=1) {
+   (string) (len=1) "a": (string) (len=1) "1"
+  },
+  FieldExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 1,
+   Key: (string) (len=8) "sentinel",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=2) "ok"
+ })
+}
+'''
+"Parser redis_812_no_evict should match the golden file" = '''
+([]interface {}) (len=9) {
+ (*rdb.Aux)({
+  Key: (string) (len=9) "redis-ver",
+  Value: (string) (len=6) "8.12.0"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=10) "redis-bits",
+  Value: (string) (len=2) "64"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=5) "ctime",
+  Value: (string) (len=10) "1796117655"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "used-mem",
+  Value: (string) (len=7) "2106472"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "aof-base",
+  Value: (string) (len=1) "0"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 1
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=1) "a",
+   Expiry: (*time.Time)(2100-01-01 00:00:00 +0000 UTC)
+  },
+  Value: (string) (len=1) "1"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 1,
+   Key: (string) (len=8) "sentinel",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=2) "ok"
+ })
+}
+'''
+"Parser redis_812_set_expiry should match the golden file" = '''
+([]interface {}) (len=18) {
+ (*rdb.Aux)({
+  Key: (string) (len=9) "redis-ver",
+  Value: (string) (len=6) "8.12.0"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=10) "redis-bits",
+  Value: (string) (len=2) "64"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=5) "ctime",
+  Value: (string) (len=10) "1796117655"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "used-mem",
+  Value: (string) (len=7) "2032584"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "aof-base",
+  Value: (string) (len=1) "0"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 2,
+  Expire: (int) 0
+ }),
+ (*rdb.SetHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "hashtable",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "hashtable",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 0,
+  Length: (int) 3,
+  Value: (string) (len=1) "1",
+  MemberExpiry: (*time.Time)(2100-01-01 00:00:01.234 +0000 UTC)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "hashtable",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 1,
+  Length: (int) 3,
+  Value: (string) (len=1) "a",
+  MemberExpiry: (*time.Time)(2100-01-01 00:00:00 +0000 UTC)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "hashtable",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 2,
+  Length: (int) 3,
+  Value: (string) (len=100) "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "hashtable",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]string) (len=3) {
+   (string) (len=1) "1",
+   (string) (len=1) "a",
+   (string) (len=100) "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  MemberExpiry: (map[string]time.Time) (len=2) {
+   (string) (len=1) "1": (time.Time) 2100-01-01 00:00:01.234 +0000 UTC,
+   (string) (len=1) "a": (time.Time) 2100-01-01 00:00:00 +0000 UTC
+  }
+ }),
+ (*rdb.SetHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=8) "listpack",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=8) "listpack",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 0,
+  Length: (int) 3,
+  Value: (string) (len=1) "a",
+  MemberExpiry: (*time.Time)(2100-01-01 00:00:00 +0000 UTC)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=8) "listpack",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 1,
+  Length: (int) 3,
+  Value: (string) (len=1) "1",
+  MemberExpiry: (*time.Time)(2100-01-01 00:00:01.234 +0000 UTC)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=8) "listpack",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 2,
+  Length: (int) 3,
+  Value: (string) (len=1) "c",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=8) "listpack",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]string) (len=3) {
+   (string) (len=1) "a",
+   (string) (len=1) "1",
+   (string) (len=1) "c"
+  },
+  MemberExpiry: (map[string]time.Time) (len=2) {
+   (string) (len=1) "1": (time.Time) 2100-01-01 00:00:01.234 +0000 UTC,
+   (string) (len=1) "a": (time.Time) 2100-01-01 00:00:00 +0000 UTC
+  }
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 1,
+   Key: (string) (len=8) "sentinel",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=2) "ok"
+ })
+}
+'''
+"Parser redis_812_stream should match the golden file" = '''
+([]interface {}) (len=13) {
+ (*rdb.Aux)({
+  Key: (string) (len=9) "redis-ver",
+  Value: (string) (len=6) "8.12.0"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=10) "redis-bits",
+  Value: (string) (len=2) "64"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=5) "ctime",
+  Value: (string) (len=10) "1796117655"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "used-mem",
+  Value: (string) (len=7) "1954688"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "aof-base",
+  Value: (string) (len=1) "0"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StreamHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  }
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 1-1,
+   Fields: ([]rdb.StreamField) (len=2) {
+    (rdb.StreamField) {
+     Name: (string) (len=1) "a",
+     Value: (string) (len=1) "1"
+    },
+    (rdb.StreamField) {
+     Name: (string) (len=1) "b",
+     Value: (string) (len=1) "2"
+    }
+   }
+  },
+  Index: (int) 0
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 1796117655082-0,
+   Fields: ([]rdb.StreamField) (len=2) {
+    (rdb.StreamField) {
+     Name: (string) (len=1) "a",
+     Value: (string) (len=1) "3"
+    },
+    (rdb.StreamField) {
+     Name: (string) (len=1) "b",
+     Value: (string) (len=1) "4"
+    }
+   }
+  },
+  Index: (int) 1
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 1796117655082-1,
+   Fields: ([]rdb.StreamField) (len=2) {
+    (rdb.StreamField) {
+     Name: (string) (len=1) "c",
+     Value: (string) (len=1) "5"
+    },
+    (rdb.StreamField) {
+     Name: (string) (len=1) "c",
+     Value: (string) (len=1) "6"
+    }
+   }
+  },
+  Index: (int) 2
+ }),
+ (*rdb.StreamData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]rdb.StreamValue) (len=3) {
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 1-1,
+    Fields: ([]rdb.StreamField) (len=2) {
+     (rdb.StreamField) {
+      Name: (string) (len=1) "a",
+      Value: (string) (len=1) "1"
+     },
+     (rdb.StreamField) {
+      Name: (string) (len=1) "b",
+      Value: (string) (len=1) "2"
+     }
+    }
+   },
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 1796117655082-0,
+    Fields: ([]rdb.StreamField) (len=2) {
+     (rdb.StreamField) {
+      Name: (string) (len=1) "a",
+      Value: (string) (len=1) "3"
+     },
+     (rdb.StreamField) {
+      Name: (string) (len=1) "b",
+      Value: (string) (len=1) "4"
+     }
+    }
+   },
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 1796117655082-1,
+    Fields: ([]rdb.StreamField) (len=2) {
+     (rdb.StreamField) {
+      Name: (string) (len=1) "c",
+      Value: (string) (len=1) "5"
+     },
+     (rdb.StreamField) {
+      Name: (string) (len=1) "c",
+      Value: (string) (len=1) "6"
+     }
+    }
+   }
+  },
+  LastID: (rdb.StreamID) 1796117655082-1,
+  FirstID: (rdb.StreamID) 1-1,
+  MaxDeletedID: (rdb.StreamID) 0-0,
+  EntriesAdded: (uint64) 3,
+  Groups: ([]rdb.StreamGroup) (len=1) {
+   (rdb.StreamGroup) {
+    Name: (string) (len=5) "group",
+    LastID: (rdb.StreamID) 1796117655082-1,
+    EntriesRead: (int64) 3,
+    Pending: ([]rdb.StreamPendingEntry) (len=3) {
+     (rdb.StreamPendingEntry) {
+      ID: (rdb.StreamID) 1-1,
+      DeliveryTime: (time.Time) 1970-01-01 00:00:00 +0000 UTC,
+      DeliveryCount: (uint64) 1
+     },
+     (rdb.StreamPendingEntry) {
+      ID: (rdb.StreamID) 1796117655082-0,
+      DeliveryTime: (time.Time) 2026-12-01 09:34:15.082 +0000 UTC,
+      DeliveryCount: (uint64) 1
+     },
+     (rdb.StreamPendingEntry) {
+      ID: (rdb.StreamID) 1796117655082-1,
+      DeliveryTime: (time.Time) 2026-12-01 09:34:15.082 +0000 UTC,
+      DeliveryCount: (uint64) 1
+     }
+    },
+    Consumers: ([]rdb.StreamConsumer) (len=2) {
+     (rdb.StreamConsumer) {
+      Name: (string) (len=8) "consumer",
+      SeenTime: (time.Time) 2026-12-01 09:34:15.082 +0000 UTC,
+      ActiveTime: (*time.Time)(2026-12-01 09:34:15.082 +0000 UTC),
+      Pending: ([]rdb.StreamID) (len=2) {
+       (rdb.StreamID) 1796117655082-0,
+       (rdb.StreamID) 1796117655082-1
+      }
+     },
+     (rdb.StreamConsumer) {
+      Name: (string) (len=4) "idle",
+      SeenTime: (time.Time) 2026-12-01 09:34:15.082 +0000 UTC,
+      ActiveTime: (*time.Time)(<nil>),
+      Pending: ([]rdb.StreamID) <nil>
+     }
+    },
+    Released: ([]rdb.StreamID) (len=1) {
+     (rdb.StreamID) 1-1
+    }
+   }
   }
  }),
  (*rdb.DatabaseSize)({
@@ -29054,7 +32529,8 @@
   },
   Index: (int) 0,
   Length: (int) 3,
-  Value: (string) (len=1) "1"
+  Value: (string) (len=1) "1",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -29064,7 +32540,8 @@
   },
   Index: (int) 1,
   Length: (int) 3,
-  Value: (string) (len=1) "2"
+  Value: (string) (len=1) "2",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -29074,7 +32551,8 @@
   },
   Index: (int) 2,
   Length: (int) 3,
-  Value: (string) (len=1) "3"
+  Value: (string) (len=1) "3",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetData)({
   DataKey: (rdb.DataKey) {
@@ -29086,7 +32564,8 @@
    (string) (len=1) "1",
    (string) (len=1) "2",
    (string) (len=1) "3"
-  }
+  },
+  MemberExpiry: (map[string]time.Time) <nil>
  }),
  (*rdb.ListHead)({
   DataKey: (rdb.DataKey) {
@@ -29445,7 +32924,8 @@
   },
   Index: (int) 0,
   Length: (int) 3,
-  Value: (string) (len=1) "a"
+  Value: (string) (len=1) "a",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -29455,7 +32935,8 @@
   },
   Index: (int) 1,
   Length: (int) 3,
-  Value: (string) (len=1) "b"
+  Value: (string) (len=1) "b",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -29465,7 +32946,8 @@
   },
   Index: (int) 2,
   Length: (int) 3,
-  Value: (string) (len=1) "1"
+  Value: (string) (len=1) "1",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetData)({
   DataKey: (rdb.DataKey) {
@@ -29477,7 +32959,8 @@
    (string) (len=1) "a",
    (string) (len=1) "b",
    (string) (len=1) "1"
-  }
+  },
+  MemberExpiry: (map[string]time.Time) <nil>
  }),
  (*rdb.DatabaseSize)({
   Size: (int) 1,
@@ -29659,6 +33142,815 @@
  })
 }
 '''
+"Parser redis_86_stream should match the golden file" = '''
+([]interface {}) (len=13) {
+ (*rdb.Aux)({
+  Key: (string) (len=9) "redis-ver",
+  Value: (string) (len=5) "8.6.0"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=10) "redis-bits",
+  Value: (string) (len=2) "64"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=5) "ctime",
+  Value: (string) (len=10) "1796117652"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "used-mem",
+  Value: (string) (len=7) "1785400"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "aof-base",
+  Value: (string) (len=1) "0"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StreamHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  }
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 1-1,
+   Fields: ([]rdb.StreamField) (len=2) {
+    (rdb.StreamField) {
+     Name: (string) (len=1) "a",
+     Value: (string) (len=1) "1"
+    },
+    (rdb.StreamField) {
+     Name: (string) (len=1) "b",
+     Value: (string) (len=1) "2"
+    }
+   }
+  },
+  Index: (int) 0
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 1796117652752-0,
+   Fields: ([]rdb.StreamField) (len=2) {
+    (rdb.StreamField) {
+     Name: (string) (len=1) "a",
+     Value: (string) (len=1) "3"
+    },
+    (rdb.StreamField) {
+     Name: (string) (len=1) "b",
+     Value: (string) (len=1) "4"
+    }
+   }
+  },
+  Index: (int) 1
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 1796117652752-1,
+   Fields: ([]rdb.StreamField) (len=2) {
+    (rdb.StreamField) {
+     Name: (string) (len=1) "c",
+     Value: (string) (len=1) "5"
+    },
+    (rdb.StreamField) {
+     Name: (string) (len=1) "c",
+     Value: (string) (len=1) "6"
+    }
+   }
+  },
+  Index: (int) 2
+ }),
+ (*rdb.StreamData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]rdb.StreamValue) (len=3) {
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 1-1,
+    Fields: ([]rdb.StreamField) (len=2) {
+     (rdb.StreamField) {
+      Name: (string) (len=1) "a",
+      Value: (string) (len=1) "1"
+     },
+     (rdb.StreamField) {
+      Name: (string) (len=1) "b",
+      Value: (string) (len=1) "2"
+     }
+    }
+   },
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 1796117652752-0,
+    Fields: ([]rdb.StreamField) (len=2) {
+     (rdb.StreamField) {
+      Name: (string) (len=1) "a",
+      Value: (string) (len=1) "3"
+     },
+     (rdb.StreamField) {
+      Name: (string) (len=1) "b",
+      Value: (string) (len=1) "4"
+     }
+    }
+   },
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 1796117652752-1,
+    Fields: ([]rdb.StreamField) (len=2) {
+     (rdb.StreamField) {
+      Name: (string) (len=1) "c",
+      Value: (string) (len=1) "5"
+     },
+     (rdb.StreamField) {
+      Name: (string) (len=1) "c",
+      Value: (string) (len=1) "6"
+     }
+    }
+   }
+  },
+  LastID: (rdb.StreamID) 1796117652752-1,
+  FirstID: (rdb.StreamID) 1-1,
+  MaxDeletedID: (rdb.StreamID) 0-0,
+  EntriesAdded: (uint64) 3,
+  Groups: ([]rdb.StreamGroup) (len=1) {
+   (rdb.StreamGroup) {
+    Name: (string) (len=5) "group",
+    LastID: (rdb.StreamID) 1796117652752-1,
+    EntriesRead: (int64) 3,
+    Pending: ([]rdb.StreamPendingEntry) (len=3) {
+     (rdb.StreamPendingEntry) {
+      ID: (rdb.StreamID) 1-1,
+      DeliveryTime: (time.Time) 2026-12-01 09:34:12.752 +0000 UTC,
+      DeliveryCount: (uint64) 1
+     },
+     (rdb.StreamPendingEntry) {
+      ID: (rdb.StreamID) 1796117652752-0,
+      DeliveryTime: (time.Time) 2026-12-01 09:34:12.752 +0000 UTC,
+      DeliveryCount: (uint64) 1
+     },
+     (rdb.StreamPendingEntry) {
+      ID: (rdb.StreamID) 1796117652752-1,
+      DeliveryTime: (time.Time) 2026-12-01 09:34:12.752 +0000 UTC,
+      DeliveryCount: (uint64) 1
+     }
+    },
+    Consumers: ([]rdb.StreamConsumer) (len=2) {
+     (rdb.StreamConsumer) {
+      Name: (string) (len=8) "consumer",
+      SeenTime: (time.Time) 2026-12-01 09:34:12.752 +0000 UTC,
+      ActiveTime: (*time.Time)(2026-12-01 09:34:12.752 +0000 UTC),
+      Pending: ([]rdb.StreamID) (len=3) {
+       (rdb.StreamID) 1-1,
+       (rdb.StreamID) 1796117652752-0,
+       (rdb.StreamID) 1796117652752-1
+      }
+     },
+     (rdb.StreamConsumer) {
+      Name: (string) (len=4) "idle",
+      SeenTime: (time.Time) 2026-12-01 09:34:12.752 +0000 UTC,
+      ActiveTime: (*time.Time)(<nil>),
+      Pending: ([]rdb.StreamID) <nil>
+     }
+    },
+    Released: ([]rdb.StreamID) <nil>
+   }
+  }
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 1,
+   Key: (string) (len=8) "sentinel",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=2) "ok"
+ })
+}
+'''
+"Parser redis_88_array should match the golden file" = '''
+([]interface {}) (len=33) {
+ (*rdb.Aux)({
+  Key: (string) (len=9) "redis-ver",
+  Value: (string) (len=5) "8.8.0"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=10) "redis-bits",
+  Value: (string) (len=2) "64"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=5) "ctime",
+  Value: (string) (len=10) "1796117653"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "used-mem",
+  Value: (string) (len=7) "1904984"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "aof-base",
+  Value: (string) (len=1) "0"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 3,
+  Expire: (int) 0
+ }),
+ (*rdb.ArrayHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "sparse",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "sparse",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 5,
+   Value: (string) (len=1) "a"
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "sparse",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 100000,
+   Value: (string) (len=1) "b"
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "sparse",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 18446744073709551614,
+   Value: (string) (len=1) "c"
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "sparse",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]rdb.ArrayValue) (len=3) {
+   (rdb.ArrayValue) {
+    Index: (uint64) 5,
+    Value: (string) (len=1) "a"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 100000,
+    Value: (string) (len=1) "b"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 18446744073709551614,
+    Value: (string) (len=1) "c"
+   }
+  },
+  InsertIndex: (*uint64)(<nil>)
+ }),
+ (*rdb.ArrayHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "insert",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "insert",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 0,
+   Value: (string) (len=1) "a"
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "insert",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 1,
+   Value: (string) (len=1) "b"
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "insert",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 2,
+   Value: (string) (len=1) "c"
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "insert",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]rdb.ArrayValue) (len=3) {
+   (rdb.ArrayValue) {
+    Index: (uint64) 0,
+    Value: (string) (len=1) "a"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 1,
+    Value: (string) (len=1) "b"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 2,
+    Value: (string) (len=1) "c"
+   }
+  },
+  InsertIndex: (*uint64)(2)
+ }),
+ (*rdb.ArrayHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 0,
+   Value: (string) (len=1) "a"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 1,
+   Value: (string) (len=1) "1"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 2,
+   Value: (string) (len=2) "-1"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 3,
+   Value: (string) (len=3) "1.5"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 4,
+   Value: (string) (len=4) "-2.0"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 5,
+   Value: (string) (len=4) "-0.0"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 6,
+   Value: (string) (len=8) "0.000001"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 7,
+   Value: (string) (len=3) "1e5"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 8,
+   Value: (string) (len=23) "100000000000000000000.0"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 9,
+   Value: (string) (len=19) "9223372036854775807"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 10,
+   Value: (string) (len=20) "-9223372036854775808"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 11,
+   Value: (string) ""
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 12,
+   Value: (string) (len=100) "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]rdb.ArrayValue) (len=13) {
+   (rdb.ArrayValue) {
+    Index: (uint64) 0,
+    Value: (string) (len=1) "a"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 1,
+    Value: (string) (len=1) "1"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 2,
+    Value: (string) (len=2) "-1"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 3,
+    Value: (string) (len=3) "1.5"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 4,
+    Value: (string) (len=4) "-2.0"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 5,
+    Value: (string) (len=4) "-0.0"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 6,
+    Value: (string) (len=8) "0.000001"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 7,
+    Value: (string) (len=3) "1e5"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 8,
+    Value: (string) (len=23) "100000000000000000000.0"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 9,
+    Value: (string) (len=19) "9223372036854775807"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 10,
+    Value: (string) (len=20) "-9223372036854775808"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 11,
+    Value: (string) ""
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 12,
+    Value: (string) (len=100) "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  },
+  InsertIndex: (*uint64)(<nil>)
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 1,
+   Key: (string) (len=8) "sentinel",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=2) "ok"
+ })
+}
+'''
+"Parser redis_88_stream should match the golden file" = '''
+([]interface {}) (len=13) {
+ (*rdb.Aux)({
+  Key: (string) (len=9) "redis-ver",
+  Value: (string) (len=5) "8.8.0"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=10) "redis-bits",
+  Value: (string) (len=2) "64"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=5) "ctime",
+  Value: (string) (len=10) "1796117653"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "used-mem",
+  Value: (string) (len=7) "1803056"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "aof-base",
+  Value: (string) (len=1) "0"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StreamHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  }
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 1-1,
+   Fields: ([]rdb.StreamField) (len=2) {
+    (rdb.StreamField) {
+     Name: (string) (len=1) "a",
+     Value: (string) (len=1) "1"
+    },
+    (rdb.StreamField) {
+     Name: (string) (len=1) "b",
+     Value: (string) (len=1) "2"
+    }
+   }
+  },
+  Index: (int) 0
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 1796117653573-0,
+   Fields: ([]rdb.StreamField) (len=2) {
+    (rdb.StreamField) {
+     Name: (string) (len=1) "a",
+     Value: (string) (len=1) "3"
+    },
+    (rdb.StreamField) {
+     Name: (string) (len=1) "b",
+     Value: (string) (len=1) "4"
+    }
+   }
+  },
+  Index: (int) 1
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 1796117653573-1,
+   Fields: ([]rdb.StreamField) (len=2) {
+    (rdb.StreamField) {
+     Name: (string) (len=1) "c",
+     Value: (string) (len=1) "5"
+    },
+    (rdb.StreamField) {
+     Name: (string) (len=1) "c",
+     Value: (string) (len=1) "6"
+    }
+   }
+  },
+  Index: (int) 2
+ }),
+ (*rdb.StreamData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]rdb.StreamValue) (len=3) {
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 1-1,
+    Fields: ([]rdb.StreamField) (len=2) {
+     (rdb.StreamField) {
+      Name: (string) (len=1) "a",
+      Value: (string) (len=1) "1"
+     },
+     (rdb.StreamField) {
+      Name: (string) (len=1) "b",
+      Value: (string) (len=1) "2"
+     }
+    }
+   },
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 1796117653573-0,
+    Fields: ([]rdb.StreamField) (len=2) {
+     (rdb.StreamField) {
+      Name: (string) (len=1) "a",
+      Value: (string) (len=1) "3"
+     },
+     (rdb.StreamField) {
+      Name: (string) (len=1) "b",
+      Value: (string) (len=1) "4"
+     }
+    }
+   },
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 1796117653573-1,
+    Fields: ([]rdb.StreamField) (len=2) {
+     (rdb.StreamField) {
+      Name: (string) (len=1) "c",
+      Value: (string) (len=1) "5"
+     },
+     (rdb.StreamField) {
+      Name: (string) (len=1) "c",
+      Value: (string) (len=1) "6"
+     }
+    }
+   }
+  },
+  LastID: (rdb.StreamID) 1796117653573-1,
+  FirstID: (rdb.StreamID) 1-1,
+  MaxDeletedID: (rdb.StreamID) 0-0,
+  EntriesAdded: (uint64) 3,
+  Groups: ([]rdb.StreamGroup) (len=1) {
+   (rdb.StreamGroup) {
+    Name: (string) (len=5) "group",
+    LastID: (rdb.StreamID) 1796117653573-1,
+    EntriesRead: (int64) 3,
+    Pending: ([]rdb.StreamPendingEntry) (len=3) {
+     (rdb.StreamPendingEntry) {
+      ID: (rdb.StreamID) 1-1,
+      DeliveryTime: (time.Time) 1970-01-01 00:00:00 +0000 UTC,
+      DeliveryCount: (uint64) 1
+     },
+     (rdb.StreamPendingEntry) {
+      ID: (rdb.StreamID) 1796117653573-0,
+      DeliveryTime: (time.Time) 2026-12-01 09:34:13.573 +0000 UTC,
+      DeliveryCount: (uint64) 1
+     },
+     (rdb.StreamPendingEntry) {
+      ID: (rdb.StreamID) 1796117653573-1,
+      DeliveryTime: (time.Time) 2026-12-01 09:34:13.573 +0000 UTC,
+      DeliveryCount: (uint64) 1
+     }
+    },
+    Consumers: ([]rdb.StreamConsumer) (len=2) {
+     (rdb.StreamConsumer) {
+      Name: (string) (len=8) "consumer",
+      SeenTime: (time.Time) 2026-12-01 09:34:13.573 +0000 UTC,
+      ActiveTime: (*time.Time)(2026-12-01 09:34:13.573 +0000 UTC),
+      Pending: ([]rdb.StreamID) (len=2) {
+       (rdb.StreamID) 1796117653573-0,
+       (rdb.StreamID) 1796117653573-1
+      }
+     },
+     (rdb.StreamConsumer) {
+      Name: (string) (len=4) "idle",
+      SeenTime: (time.Time) 2026-12-01 09:34:13.573 +0000 UTC,
+      ActiveTime: (*time.Time)(<nil>),
+      Pending: ([]rdb.StreamID) <nil>
+     }
+    },
+    Released: ([]rdb.StreamID) (len=1) {
+     (rdb.StreamID) 1-1
+    }
+   }
+  }
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 1,
+   Key: (string) (len=8) "sentinel",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=2) "ok"
+ })
+}
+'''
 "Parser regular_set should match the golden file" = '''
 ([]interface {}) (len=8) {
  (*rdb.SetHead)({
@@ -29677,7 +33969,8 @@
   },
   Index: (int) 0,
   Length: (int) 6,
-  Value: (string) (len=4) "beta"
+  Value: (string) (len=4) "beta",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -29687,7 +33980,8 @@
   },
   Index: (int) 1,
   Length: (int) 6,
-  Value: (string) (len=5) "delta"
+  Value: (string) (len=5) "delta",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -29697,7 +33991,8 @@
   },
   Index: (int) 2,
   Length: (int) 6,
-  Value: (string) (len=5) "alpha"
+  Value: (string) (len=5) "alpha",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -29707,7 +34002,8 @@
   },
   Index: (int) 3,
   Length: (int) 6,
-  Value: (string) (len=3) "phi"
+  Value: (string) (len=3) "phi",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -29717,7 +34013,8 @@
   },
   Index: (int) 4,
   Length: (int) 6,
-  Value: (string) (len=5) "gamma"
+  Value: (string) (len=5) "gamma",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetEntry)({
   DataKey: (rdb.DataKey) {
@@ -29727,7 +34024,8 @@
   },
   Index: (int) 5,
   Length: (int) 6,
-  Value: (string) (len=5) "kappa"
+  Value: (string) (len=5) "kappa",
+  MemberExpiry: (*time.Time)(<nil>)
  }),
  (*rdb.SetData)({
   DataKey: (rdb.DataKey) {
@@ -29742,7 +34040,8 @@
    (string) (len=3) "phi",
    (string) (len=5) "gamma",
    (string) (len=5) "kappa"
-  }
+  },
+  MemberExpiry: (map[string]time.Time) <nil>
  })
 }
 '''
