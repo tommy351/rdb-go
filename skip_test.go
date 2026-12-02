@@ -14,8 +14,12 @@ import (
 	. "github.com/onsi/gomega"
 )
 
+func fixturePath(name string) string {
+	return fmt.Sprintf("fixtures/%s.rdb", name)
+}
+
 func readFixture(name string) []byte {
-	buf, err := os.ReadFile(fmt.Sprintf("fixtures/%s.rdb", name))
+	buf, err := os.ReadFile(fixturePath(name))
 	Expect(err).NotTo(HaveOccurred())
 
 	return buf
@@ -23,7 +27,7 @@ func readFixture(name string) []byte {
 
 // openFixture opens a fixture and closes it when the current spec ends.
 func openFixture(name string) *os.File {
-	file, err := os.Open(fmt.Sprintf("fixtures/%s.rdb", name))
+	file, err := os.Open(fixturePath(name))
 	Expect(err).NotTo(HaveOccurred())
 	DeferCleanup(file.Close)
 

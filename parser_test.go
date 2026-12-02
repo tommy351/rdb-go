@@ -16,14 +16,15 @@ import (
 )
 
 var _ = Describe("Parser", func() {
-	matchGoldenFile := func(name string) *goldga.Matcher {
-		conf := spew.NewDefaultConfig()
-		conf.DisablePointerAddresses = true
-		conf.SortKeys = true
-		conf.DisableCapacities = true
+	conf := spew.NewDefaultConfig()
+	conf.DisablePointerAddresses = true
+	conf.SortKeys = true
+	conf.DisableCapacities = true
+	serializer := &goldga.DumpSerializer{Config: conf}
 
+	matchGoldenFile := func(name string) *goldga.Matcher {
 		return goldga.Match(
-			goldga.WithSerializer(&goldga.DumpSerializer{Config: conf}),
+			goldga.WithSerializer(serializer),
 			goldga.WithStorage(&goldga.SingleStorage{
 				Path: filepath.Join("testdata", "parser", name+".golden"),
 				Fs:   afero.NewOsFs(),

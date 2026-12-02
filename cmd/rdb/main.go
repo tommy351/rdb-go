@@ -12,7 +12,6 @@ import (
 	"github.com/tommy351/rdb-go"
 )
 
-// nolint: gochecknoglobals
 var (
 	outputFormat string
 
@@ -34,7 +33,6 @@ var (
 			case "json":
 				printer = NewJSONPrinter(writer)
 			default:
-				// nolint: goerr113
 				return fmt.Errorf("unsupported format %q", outputFormat)
 			}
 
