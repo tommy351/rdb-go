@@ -150,6 +150,10 @@ func NewParser(r io.Reader) *Parser {
 // skipped: an UnsupportedDataTypeError is yielded and the iteration continues
 // with the next key unless the loop is stopped.
 //
+// Unlike a loop which stops when errors.Is(err, io.EOF) is true for an error
+// returned by Next, All yields an error when the file is empty or ends before
+// the version is read, because such a file is not a valid dump file.
+//
 // The parser reads the dump file in a single pass, so tokens are consumed as they
 // are yielded. If the loop is stopped early, the next call to All or Next
 // continues from the next token.
