@@ -4,11 +4,10 @@ import (
 	"bytes"
 	"encoding/binary"
 	"errors"
-	"fmt"
 	"io"
 	"strings"
 
-	. "github.com/onsi/ginkgo"
+	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )
 
@@ -61,53 +60,50 @@ var _ = Describe("listPackReader", func() {
 			result, err := readListPackStrings(data)
 			Expect(err).NotTo(HaveOccurred())
 			Expect(result).To(HaveLen(2))
-			Expect(result[0] == s).To(BeTrue())
+			Expect(result[0]).To(Equal(s))
 			Expect(result[1]).To(Equal("1"))
 		}
 	})
 
-	for name, backLen := range map[string]string{
-		"redis_88_backlen":  "x\x7f\xff\x81",
-		"redis_810_backlen": "x\x7f\xff\x81",
-		"redis_812_backlen": "x\x00\xff\xff\x81",
-	} {
-		name, backLen := name, backLen
+	DescribeTable("should read entries at the backlen boundary", func(name, backLen string) {
+		raw := ""
+		lengths := map[string]int{}
+		parser := NewParser(bytes.NewReader(readFixture(name)))
 
-		It(fmt.Sprintf("should read entries at the backlen boundary from %s", name), func() {
-			raw := ""
-			lengths := map[string]int{}
-			parser := NewParser(bytes.NewReader(readFixture(name)))
-
-			for {
-				data, err := parser.Next()
-				if errors.Is(err, io.EOF) {
-					break
-				}
-
-				Expect(err).NotTo(HaveOccurred())
-
-				switch v := data.(type) {
-				case *HashHead:
-					if v.Key == "hash16383" {
-						raw = string(parser.iterator.(*listPackIterator).buf.data)
-					}
-				case *HashData:
-					Expect(v.Value).To(HaveKeyWithValue("b", "1"))
-					lengths[v.Key] = len(v.Value["a"])
-				case *StreamData:
-					Expect(v.Value).To(HaveLen(1))
-					Expect(v.Value[0].Fields).To(HaveLen(2))
-					Expect(v.Value[0].Fields[1]).To(Equal(StreamField{Name: "b", Value: "1"}))
-					lengths[v.Key] = len(v.Value[0].Fields[0].Value)
-				}
+		for {
+			data, err := parser.Next()
+			if errors.Is(err, io.EOF) {
+				break
 			}
 
-			Expect(strings.Contains(raw, backLen)).To(BeTrue())
-			Expect(lengths).To(Equal(map[string]int{
-				"hash16382": 16377, "hash16383": 16378, "hash16384": 16379, "stream": 16378,
-			}))
-		})
-	}
+			Expect(err).NotTo(HaveOccurred())
+
+			switch v := data.(type) {
+			case *HashHead:
+				if v.Key == "hash16383" {
+					raw = string(parser.iterator.(*listPackIterator).buf.data)
+				}
+			case *HashData:
+				Expect(v.Value).To(HaveKeyWithValue("b", "1"))
+				lengths[v.Key] = len(v.Value["a"])
+			case *StreamData:
+				Expect(v.Value).To(HaveLen(1))
+				Expect(v.Value[0].Fields).To(HaveLen(2))
+				Expect(v.Value[0].Fields[1]).To(Equal(StreamField{Name: "b", Value: "1"}))
+				lengths[v.Key] = len(v.Value[0].Fields[0].Value)
+			}
+		}
+
+		Expect(strings.Contains(raw, backLen)).To(BeTrue())
+		Expect(lengths).To(Equal(map[string]int{
+			"hash16382": 16377, "hash16383": 16378, "hash16384": 16379, "stream": 16378,
+		}))
+	},
+		EntryDescription("from %s"),
+		Entry(nil, "redis_88_backlen", "x\x7f\xff\x81"),
+		Entry(nil, "redis_810_backlen", "x\x7f\xff\x81"),
+		Entry(nil, "redis_812_backlen", "x\x00\xff\xff\x81"),
+	)
 
 	It("should read integers stored as strings", func() {
 		r, err := newListPackReader(makeListPack(2, []byte("\x82-5\x03"), []byte("\xdf\xfb\x02")))

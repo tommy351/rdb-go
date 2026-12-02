@@ -1,0 +1,396 @@
+([]interface {}) (len=33) {
+ (*rdb.Aux)({
+  Key: (string) (len=9) "redis-ver",
+  Value: (string) (len=5) "8.8.0"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=10) "redis-bits",
+  Value: (string) (len=2) "64"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=5) "ctime",
+  Value: (string) (len=10) "1796117653"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "used-mem",
+  Value: (string) (len=7) "1904984"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "aof-base",
+  Value: (string) (len=1) "0"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 3,
+  Expire: (int) 0
+ }),
+ (*rdb.ArrayHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "sparse",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "sparse",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 5,
+   Value: (string) (len=1) "a"
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "sparse",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 100000,
+   Value: (string) (len=1) "b"
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "sparse",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 18446744073709551614,
+   Value: (string) (len=1) "c"
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "sparse",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]rdb.ArrayValue) (len=3) {
+   (rdb.ArrayValue) {
+    Index: (uint64) 5,
+    Value: (string) (len=1) "a"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 100000,
+    Value: (string) (len=1) "b"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 18446744073709551614,
+    Value: (string) (len=1) "c"
+   }
+  },
+  InsertIndex: (*uint64)(<nil>)
+ }),
+ (*rdb.ArrayHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "insert",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "insert",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 0,
+   Value: (string) (len=1) "a"
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "insert",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 1,
+   Value: (string) (len=1) "b"
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "insert",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 2,
+   Value: (string) (len=1) "c"
+  },
+  Length: (int) 3
+ }),
+ (*rdb.ArrayData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "insert",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]rdb.ArrayValue) (len=3) {
+   (rdb.ArrayValue) {
+    Index: (uint64) 0,
+    Value: (string) (len=1) "a"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 1,
+    Value: (string) (len=1) "b"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 2,
+    Value: (string) (len=1) "c"
+   }
+  },
+  InsertIndex: (*uint64)(2)
+ }),
+ (*rdb.ArrayHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 0,
+   Value: (string) (len=1) "a"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 1,
+   Value: (string) (len=1) "1"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 2,
+   Value: (string) (len=2) "-1"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 3,
+   Value: (string) (len=3) "1.5"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 4,
+   Value: (string) (len=4) "-2.0"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 5,
+   Value: (string) (len=4) "-0.0"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 6,
+   Value: (string) (len=8) "0.000001"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 7,
+   Value: (string) (len=3) "1e5"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 8,
+   Value: (string) (len=23) "100000000000000000000.0"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 9,
+   Value: (string) (len=19) "9223372036854775807"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 10,
+   Value: (string) (len=20) "-9223372036854775808"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 11,
+   Value: (string) ""
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  ArrayValue: (rdb.ArrayValue) {
+   Index: (uint64) 12,
+   Value: (string) (len=100) "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  Length: (int) 13
+ }),
+ (*rdb.ArrayData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "values",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]rdb.ArrayValue) (len=13) {
+   (rdb.ArrayValue) {
+    Index: (uint64) 0,
+    Value: (string) (len=1) "a"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 1,
+    Value: (string) (len=1) "1"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 2,
+    Value: (string) (len=2) "-1"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 3,
+    Value: (string) (len=3) "1.5"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 4,
+    Value: (string) (len=4) "-2.0"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 5,
+    Value: (string) (len=4) "-0.0"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 6,
+    Value: (string) (len=8) "0.000001"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 7,
+    Value: (string) (len=3) "1e5"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 8,
+    Value: (string) (len=23) "100000000000000000000.0"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 9,
+    Value: (string) (len=19) "9223372036854775807"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 10,
+    Value: (string) (len=20) "-9223372036854775808"
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 11,
+    Value: (string) ""
+   },
+   (rdb.ArrayValue) {
+    Index: (uint64) 12,
+    Value: (string) (len=100) "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  },
+  InsertIndex: (*uint64)(<nil>)
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 1,
+   Key: (string) (len=8) "sentinel",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=2) "ok"
+ })
+}

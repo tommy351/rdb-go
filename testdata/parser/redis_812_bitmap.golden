@@ -1,0 +1,63 @@
+([]interface {}) (len=10) {
+ (*rdb.Aux)({
+  Key: (string) (len=9) "redis-ver",
+  Value: (string) (len=6) "8.12.0"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=10) "redis-bits",
+  Value: (string) (len=2) "64"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=5) "ctime",
+  Value: (string) (len=10) "1796117655"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "used-mem",
+  Value: (string) (len=7) "2057608"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "aof-base",
+  Value: (string) (len=1) "0"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 2,
+  Expire: (int) 0
+ }),
+ (*rdb.BitmapData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=14) "trailing_zeros",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (uint64) 100,
+  Roaring: ([]uint8) (len=30) {
+   00000000  01 00 00 00 00 00 00 00  00 00 00 00 3a 30 00 00  |............:0..|
+   00000010  01 00 00 00 00 00 00 00  10 00 00 00 01 00        |..............|
+  }
+ }),
+ (*rdb.BitmapData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "sparse",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (uint64) 536870912,
+  Roaring: ([]uint8) (len=42) {
+   00000000  01 00 00 00 00 00 00 00  00 00 00 00 3a 30 00 00  |............:0..|
+   00000010  02 00 00 00 00 00 01 00  ff ff 00 00 18 00 00 00  |................|
+   00000020  1c 00 00 00 00 00 07 00  ff ff                    |..........|
+  }
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 1,
+   Key: (string) (len=8) "sentinel",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=2) "ok"
+ })
+}

@@ -1,0 +1,34 @@
+([]interface {}) (len=7) {
+ (*rdb.Aux)({
+  Key: (string) (len=9) "redis-ver",
+  Value: (string) (len=6) "7.0.15"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=10) "redis-bits",
+  Value: (string) (len=2) "64"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=5) "ctime",
+  Value: (string) (len=10) "1796115704"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "used-mem",
+  Value: (string) (len=7) "1283272"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "aof-base",
+  Value: (string) (len=1) "0"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 1,
+   Key: (string) (len=8) "sentinel",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=2) "ok"
+ })
+}

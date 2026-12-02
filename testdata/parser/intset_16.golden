@@ -1,0 +1,56 @@
+([]interface {}) (len=5) {
+ (*rdb.SetHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "intset_16",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "intset_16",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 0,
+  Length: (int) 3,
+  Value: (string) (len=5) "32764",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "intset_16",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 1,
+  Length: (int) 3,
+  Value: (string) (len=5) "32765",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "intset_16",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Index: (int) 2,
+  Length: (int) 3,
+  Value: (string) (len=5) "32766",
+  MemberExpiry: (*time.Time)(<nil>)
+ }),
+ (*rdb.SetData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "intset_16",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]string) (len=3) {
+   (string) (len=5) "32764",
+   (string) (len=5) "32765",
+   (string) (len=5) "32766"
+  },
+  MemberExpiry: (map[string]time.Time) <nil>
+ })
+}

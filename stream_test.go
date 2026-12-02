@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	. "github.com/onsi/ginkgo"
+	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )
 
@@ -43,48 +43,48 @@ var _ = Describe("Stream", func() {
 			To(Equal("1-18446744073709551615"))
 	})
 
-	for _, name := range []string{"redis_70_stream", "redis_72_stream"} {
-		name := name
+	DescribeTable("should read groups", func(name string) {
+		stream := readStream(NewParser(bytes.NewReader(readFixture(name))))
+		lastID := StreamID{Milliseconds: 3, Sequence: math.MaxUint64}
+		Expect(stream.Value).To(Equal([]StreamValue{
+			{ID: StreamID{1, 1}, Fields: []StreamField{{"a", "1"}}},
+			{ID: StreamID{2, 1}, Fields: []StreamField{{"b", "2"}}},
+			{ID: lastID, Fields: []StreamField{{"c", "3"}}},
+		}))
+		Expect(stream.LastID).To(Equal(lastID))
+		Expect(stream.FirstID).To(Equal(StreamID{1, 1}))
+		Expect(stream.EntriesAdded).To(Equal(uint64(3)))
+		Expect(stream.Groups).To(HaveLen(2))
+		Expect(stream.Groups[0].Pending).To(HaveLen(3))
+		Expect(stream.Groups[0].Consumers).To(HaveLen(2))
+		Expect(stream.Groups[0].Consumers[0].Pending).To(Equal([]StreamID{{1, 1}}))
+		Expect(stream.Groups[0].Consumers[1].Pending).To(Equal([]StreamID{{2, 1}, lastID}))
+		Expect(stream.Groups[1].LastID).To(Equal(lastID))
+	},
+		EntryDescription("from %s"),
+		Entry(nil, "redis_70_stream"),
+		Entry(nil, "redis_72_stream"),
+	)
 
-		It("should read groups from "+name, func() {
-			stream := readStream(NewParser(bytes.NewReader(readFixture(name))))
-			lastID := StreamID{Milliseconds: 3, Sequence: math.MaxUint64}
-			Expect(stream.Value).To(Equal([]StreamValue{
-				{ID: StreamID{1, 1}, Fields: []StreamField{{"a", "1"}}},
-				{ID: StreamID{2, 1}, Fields: []StreamField{{"b", "2"}}},
-				{ID: lastID, Fields: []StreamField{{"c", "3"}}},
-			}))
-			Expect(stream.LastID).To(Equal(lastID))
-			Expect(stream.FirstID).To(Equal(StreamID{1, 1}))
-			Expect(stream.EntriesAdded).To(Equal(uint64(3)))
-			Expect(stream.Groups).To(HaveLen(2))
-			Expect(stream.Groups[0].Pending).To(HaveLen(3))
-			Expect(stream.Groups[0].Consumers).To(HaveLen(2))
-			Expect(stream.Groups[0].Consumers[0].Pending).To(Equal([]StreamID{{1, 1}}))
-			Expect(stream.Groups[0].Consumers[1].Pending).To(Equal([]StreamID{{2, 1}, lastID}))
-			Expect(stream.Groups[1].LastID).To(Equal(lastID))
-		})
-	}
+	DescribeTable("should read released entries", func(name string) {
+		stream := readStream(NewParser(bytes.NewReader(readFixture(name))))
+		Expect(stream.Value).To(HaveLen(3))
+		Expect(stream.Value[2].Fields).To(Equal([]StreamField{{"c", "5"}, {"c", "6"}}))
+		Expect(stream.Groups).To(HaveLen(1))
 
-	for _, name := range []string{"redis_88_stream", "redis_812_stream"} {
-		name := name
-
-		It("should read released entries from "+name, func() {
-			stream := readStream(NewParser(bytes.NewReader(readFixture(name))))
-			Expect(stream.Value).To(HaveLen(3))
-			Expect(stream.Value[2].Fields).To(Equal([]StreamField{{"c", "5"}, {"c", "6"}}))
-			Expect(stream.Groups).To(HaveLen(1))
-
-			group := stream.Groups[0]
-			Expect(group.Released).To(Equal([]StreamID{{1, 1}}))
-			Expect(group.Pending).To(HaveLen(3))
-			Expect(group.Consumers).To(HaveLen(2))
-			Expect(group.Consumers[0].Pending).To(HaveLen(2))
-			Expect(group.Consumers[0].ActiveTime).NotTo(BeNil())
-			Expect(group.Consumers[1].Name).To(Equal("idle"))
-			Expect(group.Consumers[1].ActiveTime).To(BeNil())
-		})
-	}
+		group := stream.Groups[0]
+		Expect(group.Released).To(Equal([]StreamID{{1, 1}}))
+		Expect(group.Pending).To(HaveLen(3))
+		Expect(group.Consumers).To(HaveLen(2))
+		Expect(group.Consumers[0].Pending).To(HaveLen(2))
+		Expect(group.Consumers[0].ActiveTime).NotTo(BeNil())
+		Expect(group.Consumers[1].Name).To(Equal("idle"))
+		Expect(group.Consumers[1].ActiveTime).To(BeNil())
+	},
+		EntryDescription("from %s"),
+		Entry(nil, "redis_88_stream"),
+		Entry(nil, "redis_812_stream"),
+	)
 
 	It("should exclude deleted entries and support IDs smaller than the master ID", func() {
 		data := makeStream(2,

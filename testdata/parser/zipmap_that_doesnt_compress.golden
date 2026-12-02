@@ -1,0 +1,48 @@
+([]interface {}) (len=4) {
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=21) "zimap_doesnt_compress",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=21) "zimap_doesnt_compress",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=6) "MKD1G6",
+   Value: (string) (len=1) "2",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=21) "zimap_doesnt_compress",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=5) "YNNXK",
+   Value: (string) (len=4) "F7TI",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=21) "zimap_doesnt_compress",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=2) {
+   (string) (len=6) "MKD1G6": (string) (len=1) "2",
+   (string) (len=5) "YNNXK": (string) (len=4) "F7TI"
+  },
+  FieldExpiry: (map[string]time.Time) <nil>
+ })
+}

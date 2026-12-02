@@ -1,0 +1,188 @@
+([]interface {}) (len=13) {
+ (*rdb.Aux)({
+  Key: (string) (len=9) "redis-ver",
+  Value: (string) (len=6) "7.0.15"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=10) "redis-bits",
+  Value: (string) (len=2) "64"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=5) "ctime",
+  Value: (string) (len=10) "1796115704"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "used-mem",
+  Value: (string) (len=7) "1263416"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "aof-base",
+  Value: (string) (len=1) "0"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StreamHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  }
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 1-1,
+   Fields: ([]rdb.StreamField) (len=1) {
+    (rdb.StreamField) {
+     Name: (string) (len=1) "a",
+     Value: (string) (len=1) "1"
+    }
+   }
+  },
+  Index: (int) 0
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 2-1,
+   Fields: ([]rdb.StreamField) (len=1) {
+    (rdb.StreamField) {
+     Name: (string) (len=1) "b",
+     Value: (string) (len=1) "2"
+    }
+   }
+  },
+  Index: (int) 1
+ }),
+ (*rdb.StreamEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  StreamValue: (rdb.StreamValue) {
+   ID: (rdb.StreamID) 3-18446744073709551615,
+   Fields: ([]rdb.StreamField) (len=1) {
+    (rdb.StreamField) {
+     Name: (string) (len=1) "c",
+     Value: (string) (len=1) "3"
+    }
+   }
+  },
+  Index: (int) 2
+ }),
+ (*rdb.StreamData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "stream",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: ([]rdb.StreamValue) (len=3) {
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 1-1,
+    Fields: ([]rdb.StreamField) (len=1) {
+     (rdb.StreamField) {
+      Name: (string) (len=1) "a",
+      Value: (string) (len=1) "1"
+     }
+    }
+   },
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 2-1,
+    Fields: ([]rdb.StreamField) (len=1) {
+     (rdb.StreamField) {
+      Name: (string) (len=1) "b",
+      Value: (string) (len=1) "2"
+     }
+    }
+   },
+   (rdb.StreamValue) {
+    ID: (rdb.StreamID) 3-18446744073709551615,
+    Fields: ([]rdb.StreamField) (len=1) {
+     (rdb.StreamField) {
+      Name: (string) (len=1) "c",
+      Value: (string) (len=1) "3"
+     }
+    }
+   }
+  },
+  LastID: (rdb.StreamID) 3-18446744073709551615,
+  FirstID: (rdb.StreamID) 1-1,
+  MaxDeletedID: (rdb.StreamID) 0-0,
+  EntriesAdded: (uint64) 3,
+  Groups: ([]rdb.StreamGroup) (len=2) {
+   (rdb.StreamGroup) {
+    Name: (string) (len=6) "group1",
+    LastID: (rdb.StreamID) 3-18446744073709551615,
+    EntriesRead: (int64) 3,
+    Pending: ([]rdb.StreamPendingEntry) (len=3) {
+     (rdb.StreamPendingEntry) {
+      ID: (rdb.StreamID) 1-1,
+      DeliveryTime: (time.Time) 2026-12-01 09:01:44.11 +0000 UTC,
+      DeliveryCount: (uint64) 1
+     },
+     (rdb.StreamPendingEntry) {
+      ID: (rdb.StreamID) 2-1,
+      DeliveryTime: (time.Time) 2026-12-01 09:01:44.11 +0000 UTC,
+      DeliveryCount: (uint64) 1
+     },
+     (rdb.StreamPendingEntry) {
+      ID: (rdb.StreamID) 3-18446744073709551615,
+      DeliveryTime: (time.Time) 2026-12-01 09:01:44.11 +0000 UTC,
+      DeliveryCount: (uint64) 1
+     }
+    },
+    Consumers: ([]rdb.StreamConsumer) (len=2) {
+     (rdb.StreamConsumer) {
+      Name: (string) (len=9) "consumer1",
+      SeenTime: (time.Time) 2026-12-01 09:01:44.11 +0000 UTC,
+      ActiveTime: (*time.Time)(2026-12-01 09:01:44.11 +0000 UTC),
+      Pending: ([]rdb.StreamID) (len=1) {
+       (rdb.StreamID) 1-1
+      }
+     },
+     (rdb.StreamConsumer) {
+      Name: (string) (len=9) "consumer2",
+      SeenTime: (time.Time) 2026-12-01 09:01:44.11 +0000 UTC,
+      ActiveTime: (*time.Time)(2026-12-01 09:01:44.11 +0000 UTC),
+      Pending: ([]rdb.StreamID) (len=2) {
+       (rdb.StreamID) 2-1,
+       (rdb.StreamID) 3-18446744073709551615
+      }
+     }
+    },
+    Released: ([]rdb.StreamID) <nil>
+   },
+   (rdb.StreamGroup) {
+    Name: (string) (len=6) "group2",
+    LastID: (rdb.StreamID) 3-18446744073709551615,
+    EntriesRead: (int64) -1,
+    Pending: ([]rdb.StreamPendingEntry) <nil>,
+    Consumers: ([]rdb.StreamConsumer) <nil>,
+    Released: ([]rdb.StreamID) <nil>
+   }
+  }
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 1,
+   Key: (string) (len=8) "sentinel",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=2) "ok"
+ })
+}

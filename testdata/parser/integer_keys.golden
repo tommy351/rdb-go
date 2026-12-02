@@ -1,0 +1,50 @@
+([]interface {}) (len=6) {
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "183358245",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=23) "Positive 32 bit integer"
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=3) "125",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=22) "Positive 8 bit integer"
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=6) "-29477",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=23) "Negative 16 bit integer"
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=4) "-123",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=22) "Negative 8 bit integer"
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=5) "43947",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=23) "Positive 16 bit integer"
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=10) "-183358245",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=23) "Negative 32 bit integer"
+ })
+}

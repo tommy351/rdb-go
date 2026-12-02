@@ -1,0 +1,18 @@
+([]interface {}) (len=2) {
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=22) "key_in_zeroth_database",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=4) "zero"
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 2,
+   Key: (string) (len=22) "key_in_second_database",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=6) "second"
+ })
+}

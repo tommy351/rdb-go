@@ -1,0 +1,268 @@
+([]interface {}) (len=28) {
+ (*rdb.Aux)({
+  Key: (string) (len=9) "redis-ver",
+  Value: (string) (len=6) "8.10.0"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=10) "redis-bits",
+  Value: (string) (len=2) "64"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=5) "ctime",
+  Value: (string) (len=10) "1796117654"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "used-mem",
+  Value: (string) (len=7) "1706960"
+ }),
+ (*rdb.Aux)({
+  Key: (string) (len=8) "aof-base",
+  Value: (string) (len=1) "0"
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 5,
+  Expire: (int) 0
+ }),
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=5) "array",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=5) "array",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "a",
+   Value: (string) (len=1) "1",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=5) "array",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "b",
+   Value: (string) (len=100) "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=5) "array",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=2) {
+   (string) (len=1) "a": (string) (len=1) "1",
+   (string) (len=1) "b": (string) (len=100) "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  FieldExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "c",
+   Value: (string) (len=1) "3",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "d",
+   Value: (string) (len=1) "4",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=2) "10",
+   Value: (string) (len=1) "5",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 3
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack3",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=3) {
+   (string) (len=2) "10": (string) (len=1) "5",
+   (string) (len=1) "c": (string) (len=1) "3",
+   (string) (len=1) "d": (string) (len=1) "4"
+  },
+  FieldExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack1",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack1",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "a",
+   Value: (string) (len=1) "1",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack1",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "b",
+   Value: (string) (len=1) "x",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack1",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=2) {
+   (string) (len=1) "a": (string) (len=1) "1",
+   (string) (len=1) "b": (string) (len=1) "x"
+  },
+  FieldExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack2",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack2",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "a",
+   Value: (string) (len=1) "2",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack2",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "b",
+   Value: (string) (len=1) "y",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 2
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=9) "listpack2",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=2) {
+   (string) (len=1) "a": (string) (len=1) "2",
+   (string) (len=1) "b": (string) (len=1) "y"
+  },
+  FieldExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.HashHead)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=7) "regular",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 1
+ }),
+ (*rdb.HashEntry)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=7) "regular",
+   Expiry: (*time.Time)(<nil>)
+  },
+  HashValue: (rdb.HashValue) {
+   Index: (string) (len=1) "a",
+   Value: (string) (len=1) "1",
+   FieldExpiry: (*time.Time)(<nil>)
+  },
+  Length: (int) 1
+ }),
+ (*rdb.HashData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 0,
+   Key: (string) (len=7) "regular",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (map[string]string) (len=1) {
+   (string) (len=1) "a": (string) (len=1) "1"
+  },
+  FieldExpiry: (map[string]time.Time) <nil>
+ }),
+ (*rdb.DatabaseSize)({
+  Size: (int) 1,
+  Expire: (int) 0
+ }),
+ (*rdb.StringData)({
+  DataKey: (rdb.DataKey) {
+   Database: (int) 1,
+   Key: (string) (len=8) "sentinel",
+   Expiry: (*time.Time)(<nil>)
+  },
+  Value: (string) (len=2) "ok"
+ })
+}
