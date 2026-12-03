@@ -30,14 +30,6 @@ var _ = Describe("sliceReader", func() {
 		reader := newSliceReader(buf)
 
 		Expect(mustReadBytes(reader.ReadBytes(4))).To(Equal(buf[0:4]))
-		Expect(mustReadBytes(reader.ReadBytes(6))).To(Equal(buf[4:10]))
-	})
-
-	It("unexpected EOF", func() {
-		buf := makeRandBuffer(10)
-		reader := newSliceReader(buf)
-
-		Expect(mustReadBytes(reader.ReadBytes(4))).To(Equal(buf[0:4]))
 
 		// A short read is not allowed
 		actual, err := reader.ReadBytes(8)

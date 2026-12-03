@@ -14,10 +14,10 @@ const (
 
 // byteReader reads data from a dump file or a part of it.
 //
-// ReadBytes returns io.ErrUnexpectedEOF instead of io.EOF when the data ends,
-// because the end of a dump file is marked by the EOF opcode. Parser handles
-// io.EOF as the end of a collection or the dump file, so the truncated data
-// would be ignored silently.
+// ReadBytes returns io.ErrUnexpectedEOF instead of io.EOF or a short read when
+// the data ends, because the end of a dump file is marked by the EOF opcode.
+// Iterators return io.EOF at the end of a collection, so truncated data must not
+// be reported with it.
 type byteReader interface {
 	ReadBytes(n int) ([]byte, error)
 	MakeByteSlice(n int) []byte

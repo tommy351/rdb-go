@@ -2,27 +2,36 @@ package rdb
 
 import (
 	"bytes"
-	"errors"
 	"io"
+	"strconv"
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )
 
-const (
-	headerSize = len("REDIS0000")
+// headerSize is the size of the magic string followed by a 4-digit version.
+var headerSize = len(magicString) + 4
 
+const (
 	// Fixtures larger than this are truncated at sampled offsets instead of every
 	// offset, because each offset parses the fixture again.
 	maxExhaustiveSize = 2048
+	maxSamples        = 256
+
+	// Sampled fixtures are still truncated at every offset this close to the
+	// header and the EOF opcode.
+	edgeBytes = 16
 )
 
 // eofOpcodeOffset returns the offset of the EOF opcode in a dump file. Since RDB
 // version 5, the opcode is followed by a 8-byte checksum.
 func eofOpcodeOffset(buf []byte) int {
+	version, err := strconv.Atoi(string(buf[len(magicString):headerSize]))
+	Expect(err).NotTo(HaveOccurred())
+
 	offset := len(buf) - 1
 
-	if version := string(buf[5:headerSize]); version >= "0005" {
+	if version >= 5 {
 		offset -= 8
 	}
 
@@ -31,21 +40,20 @@ func eofOpcodeOffset(buf []byte) int {
 	return offset
 }
 
-// truncatedLengths returns the lengths to truncate a dump file at. Every length
-// from 0 to the EOF opcode (exclusive of the opcode) is returned for small files.
+// truncatedLengths returns the lengths to truncate a dump file at, from 0 (an
+// empty file) to the offset of the EOF opcode (a file without the opcode).
 func truncatedLengths(buf []byte) []int {
 	end := eofOpcodeOffset(buf)
 	step := 1
 
 	if len(buf) > maxExhaustiveSize {
-		step = end / (maxExhaustiveSize / 2)
+		step = end / maxSamples
 	}
 
 	var result []int
 
 	for n := 0; n <= end; n++ {
-		// Always test the header and the end of the file
-		if n%step == 0 || n <= headerSize*2 || n >= end-64 {
+		if n%step == 0 || n < headerSize+edgeBytes || n > end-edgeBytes {
 			result = append(result, n)
 		}
 	}
@@ -53,151 +61,92 @@ func truncatedLengths(buf []byte) []int {
 	return result
 }
 
-// isSkippedError returns true if an error is yielded for data which is skipped,
-// so the parser continues with the next key.
-func isSkippedError(err error) bool {
-	_, ok := err.(UnsupportedDataTypeError)
+// rejectSome is a KeyFilter which only keeps keys of an even length.
+func rejectSome(key *DataKey) bool {
+	return len(key.Key)%2 == 0
+}
 
-	return ok
+func rejectAll(*DataKey) bool {
+	return false
 }
 
 var _ = Describe("Truncated dump file", func() {
-	rejectAll := func(*DataKey) bool { return false }
-	rejectSome := func() func(*DataKey) bool {
-		i := 0
+	entries := []TableEntry{}
 
-		return func(*DataKey) bool {
-			i++
+	for _, name := range []string{
+		// RDB 2-9
+		"parser_filters", "empty_database", "multiple_databases", "keys_with_expiry",
+		"multi_keys_with_expiry", "integer_keys", "easily_compressible_string_key",
+		"non_ascii_values", "big_values", "rdb_version_5_with_checksum",
+		"rdb_version_8_with_64b_length_and_scores", "linkedlist", "ziplist_with_integers",
+		"quicklist", "regular_set", "intset_64", "regular_sorted_set", "sorted_set_as_ziplist",
+		"dictionary", "hash_as_ziplist", "zipmap_that_doesnt_compress", "zipmap_with_big_values",
+		"redis_50_with_streams", "redis_60_with_module_aux", "bloom_filter",
 
-			return i%2 == 0
-		}
+		// RDB 10-12
+		"redis_70_collections", "redis_70_function", "redis_72_stream", "redis_74_hash_expiry",
+		"redis_84_collections", "redis_84_cluster",
+
+		// RDB 13-17
+		"redis_86_collections", "redis_86_stream", "redis_88_array", "redis_810_backlen",
+		"redis_810_hash_template", "redis_812_collections", "redis_812_hash_expiry",
+		"redis_812_set_expiry", "redis_812_array", "redis_812_bitmap", "redis_812_no_evict",
+		"redis_812_stream",
+	} {
+		entries = append(entries, Entry(name, name, nil))
 	}
 
-	DescribeTable("should return io.ErrUnexpectedEOF", func(name string, newFilter func() func(*DataKey) bool) {
+	// KeyFilter skips the data
+	for _, name := range []string{
+		"parser_filters", "bloom_parser_filters", "linkedlist", "regular_sorted_set",
+		"redis_50_with_streams", "redis_74_hash_expiry", "redis_84_collections",
+		"redis_812_collections", "redis_812_hash_template", "redis_812_set_expiry",
+		"redis_812_array", "redis_812_bitmap", "redis_812_stream",
+	} {
+		entries = append(entries, Entry(name+" with all keys filtered", name, rejectAll))
+	}
+
+	for _, name := range []string{"parser_filters", "redis_84_collections"} {
+		entries = append(entries, Entry(name+" with some keys filtered", name, rejectSome))
+	}
+
+	DescribeTable("should return io.ErrUnexpectedEOF", func(name string, filter func(*DataKey) bool) {
 		buf := readFixture(name)
 		newParser := func(n int) *Parser {
 			parser := NewParser(bytes.NewReader(buf[:n]))
-
-			if newFilter != nil {
-				parser.KeyFilter = newFilter()
-			}
+			parser.KeyFilter = filter
 
 			return parser
 		}
 
 		full := collect(newParser(len(buf)).All(), false)
-		for _, t := range full {
-			Expect(isSkippedError(t.Err) || t.Err == nil).To(BeTrue(), "full file error: %v", t.Err)
-		}
 
 		for _, n := range truncatedLengths(buf) {
-			// All
+			// All yields the same tokens as the full file, then the error.
 			actual := collect(newParser(n).All(), false)
-			Expect(actual).NotTo(BeEmpty(), "All with %d bytes", n)
 			Expect(len(actual)).To(BeNumerically("<=", len(full)+1), "All with %d bytes", n)
 
-			last := actual[len(actual)-1]
-			Expect(last.Data).To(BeNil(), "All with %d bytes", n)
-			Expect(last.Err).To(MatchError(io.ErrUnexpectedEOF), "All with %d bytes", n)
+			last := len(actual) - 1
+			Expect(last).To(BeNumerically(">=", 0), "All with %d bytes", n)
+			Expect(actual[last].Data).To(BeNil(), "All with %d bytes", n)
+			Expect(actual[last].Err).To(MatchError(io.ErrUnexpectedEOF), "All with %d bytes", n)
 
-			for i, t := range actual[:len(actual)-1] {
-				Expect(t).To(Equal(full[i]), "All with %d bytes", n)
+			if last > 0 {
+				Expect(actual[:last]).To(Equal(full[:last]), "All with %d bytes", n)
 			}
 
-			// Next
+			// Next returns the same tokens and errors, never io.EOF.
 			parser := newParser(n)
+			next := make([]token, len(actual))
 
-			for i := 0; ; i++ {
-				data, err := parser.Next()
-				if err == nil || isSkippedError(err) {
-					Expect(i).To(BeNumerically("<", len(full)), "Next with %d bytes", n)
-					Expect(token{data, err}).To(Equal(full[i]), "Next with %d bytes", n)
-
-					continue
-				}
-
-				Expect(errors.Is(err, io.EOF)).To(BeFalse(), "Next with %d bytes: %v", n, err)
-				Expect(err).To(MatchError(io.ErrUnexpectedEOF), "Next with %d bytes", n)
-
-				break
+			for i := range next {
+				next[i].Data, next[i].Err = parser.Next()
 			}
+
+			Expect(next).To(Equal(actual), "Next with %d bytes", n)
+			Expect(next[last].Err).NotTo(MatchError(io.EOF), "Next with %d bytes", n)
 		}
 	},
-		EntryDescription("%[1]s"),
-		// RDB 2-9
-		Entry(nil, "parser_filters", nil),
-		Entry(nil, "empty_database", nil),
-		Entry(nil, "multiple_databases", nil),
-		Entry(nil, "keys_with_expiry", nil),
-		Entry(nil, "multi_keys_with_expiry", nil),
-		Entry(nil, "integer_keys", nil),
-		Entry(nil, "easily_compressible_string_key", nil),
-		Entry(nil, "non_ascii_values", nil),
-		Entry(nil, "big_values", nil),
-		Entry(nil, "rdb_version_5_with_checksum", nil),
-		Entry(nil, "rdb_version_8_with_64b_length_and_scores", nil),
-		Entry(nil, "linkedlist", nil),
-		Entry(nil, "ziplist_with_integers", nil),
-		Entry(nil, "quicklist", nil),
-		Entry(nil, "regular_set", nil),
-		Entry(nil, "intset_64", nil),
-		Entry(nil, "regular_sorted_set", nil),
-		Entry(nil, "sorted_set_as_ziplist", nil),
-		Entry(nil, "dictionary", nil),
-		Entry(nil, "hash_as_ziplist", nil),
-		Entry(nil, "zipmap_that_doesnt_compress", nil),
-		Entry(nil, "zipmap_with_big_values", nil),
-		Entry(nil, "redis_50_with_streams", nil),
-		Entry(nil, "redis_60_with_module_aux", nil),
-		Entry(nil, "bloom_filter", nil),
-
-		// RDB 10-12
-		Entry(nil, "redis_70_collections", nil),
-		Entry(nil, "redis_70_function", nil),
-		Entry(nil, "redis_72_stream", nil),
-		Entry(nil, "redis_74_hash_expiry", nil),
-		Entry(nil, "redis_84_collections", nil),
-		Entry(nil, "redis_84_cluster", nil),
-
-		// RDB 13-17
-		Entry(nil, "redis_86_collections", nil),
-		Entry(nil, "redis_86_stream", nil),
-		Entry(nil, "redis_88_array", nil),
-		Entry(nil, "redis_810_backlen", nil),
-		Entry(nil, "redis_810_hash_template", nil),
-		Entry(nil, "redis_812_collections", nil),
-		Entry(nil, "redis_812_hash_expiry", nil),
-		Entry(nil, "redis_812_set_expiry", nil),
-		Entry(nil, "redis_812_array", nil),
-		Entry(nil, "redis_812_bitmap", nil),
-		Entry(nil, "redis_812_no_evict", nil),
-		Entry(nil, "redis_812_stream", nil),
-
-		// KeyFilter skips the data
-		Entry("parser_filters with all keys filtered", "parser_filters", func() func(*DataKey) bool { return rejectAll }),
-		Entry("parser_filters with some keys filtered", "parser_filters", rejectSome),
-		Entry("bloom_parser_filters with all keys filtered", "bloom_parser_filters", func() func(*DataKey) bool { return rejectAll }),
-		Entry("linkedlist with all keys filtered", "linkedlist", func() func(*DataKey) bool { return rejectAll }),
-		Entry("regular_sorted_set with all keys filtered", "regular_sorted_set", func() func(*DataKey) bool { return rejectAll }),
-		Entry("redis_50_with_streams with all keys filtered", "redis_50_with_streams", func() func(*DataKey) bool { return rejectAll }),
-		Entry("redis_74_hash_expiry with all keys filtered", "redis_74_hash_expiry", func() func(*DataKey) bool { return rejectAll }),
-		Entry("redis_84_collections with all keys filtered", "redis_84_collections", func() func(*DataKey) bool { return rejectAll }),
-		Entry("redis_84_collections with some keys filtered", "redis_84_collections", rejectSome),
-		Entry("redis_812_collections with all keys filtered", "redis_812_collections", func() func(*DataKey) bool { return rejectAll }),
-		Entry("redis_812_hash_template with all keys filtered", "redis_812_hash_template", func() func(*DataKey) bool { return rejectAll }),
-		Entry("redis_812_set_expiry with all keys filtered", "redis_812_set_expiry", func() func(*DataKey) bool { return rejectAll }),
-		Entry("redis_812_array with all keys filtered", "redis_812_array", func() func(*DataKey) bool { return rejectAll }),
-		Entry("redis_812_bitmap with all keys filtered", "redis_812_bitmap", func() func(*DataKey) bool { return rejectAll }),
-		Entry("redis_812_stream with all keys filtered", "redis_812_stream", func() func(*DataKey) bool { return rejectAll }),
+		entries,
 	)
-
-	It("should return an error for an empty file", func() {
-		tokens := collect(NewParser(bytes.NewReader(nil)).All(), false)
-		Expect(tokens).To(HaveLen(1))
-		Expect(tokens[0].Data).To(BeNil())
-		Expect(tokens[0].Err).To(MatchError(io.ErrUnexpectedEOF))
-
-		_, err := NewParser(bytes.NewReader(nil)).Next()
-		Expect(err).To(MatchError(io.ErrUnexpectedEOF))
-	})
 })

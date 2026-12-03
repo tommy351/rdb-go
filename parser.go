@@ -107,6 +107,10 @@ var (
 	// different from io.EOF, so the end of the reader can't be mistaken for the
 	// end of the dump file.
 	errEOFOpcode = errors.New("EOF opcode")
+
+	// errZipMapEnd is returned by zipMapIterator.readLength when the end of a
+	// zipmap is read.
+	errZipMapEnd = errors.New("end of zipmap")
 )
 
 // Parser parses a RDB dump file.
@@ -481,7 +485,10 @@ func (p *Parser) readData() (interface{}, error) {
 	if p.iterator != nil {
 		value, err := p.iterator.Next()
 
-		if errors.Is(err, io.EOF) {
+		// Iterators return io.EOF unwrapped. It is compared directly, so io.EOF
+		// wrapped in a read error can't end the collection.
+		if err == io.EOF {
+
 			p.dataType = nil
 			p.expiry = nil
 			p.iterator = nil

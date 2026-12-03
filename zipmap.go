@@ -45,7 +45,7 @@ func (z *zipMapIterator) Next() (interface{}, error) {
 	}
 
 	keyLength, err := z.readLength()
-	if errors.Is(err, io.EOF) {
+	if errors.Is(err, errZipMapEnd) {
 		z.done = true
 		z.buf = nil
 
@@ -67,7 +67,7 @@ func (z *zipMapIterator) Next() (interface{}, error) {
 
 	valueLength, err := z.readLength()
 
-	if errors.Is(err, io.EOF) {
+	if errors.Is(err, errZipMapEnd) {
 		return nil, UnexpectedZipMapEndError{Key: value.Index}
 	}
 
@@ -119,5 +119,5 @@ func (z *zipMapIterator) readLength() (int, error) {
 		return int(length), nil
 	}
 
-	return 0, io.EOF
+	return 0, errZipMapEnd
 }

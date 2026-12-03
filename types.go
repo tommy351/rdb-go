@@ -2,6 +2,8 @@ package rdb
 
 import "time"
 
+// iterator reads the tokens of a value. Next returns io.EOF, unwrapped, after
+// the last token.
 type iterator interface {
 	Next() (interface{}, error)
 }
