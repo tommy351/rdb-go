@@ -2,9 +2,7 @@ package rdb
 
 import (
 	"encoding/binary"
-	"errors"
 	"fmt"
-	"io"
 	"math"
 	"strconv"
 	"time"
@@ -384,12 +382,6 @@ func skipBytes(r byteReader, length int) error {
 		}
 
 		if _, err := r.ReadBytes(n); err != nil {
-			// The data is truncated. Don't return io.EOF because Parser handles it
-			// as the end of a dump file.
-			if skipped > 0 && errors.Is(err, io.EOF) {
-				err = io.ErrUnexpectedEOF
-			}
-
 			return fmt.Errorf("failed to skip %d bytes: %w", length, err)
 		}
 

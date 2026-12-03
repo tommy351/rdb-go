@@ -17,9 +17,9 @@ const (
 	listPackUnknownLength = 0xffff
 )
 
-// listPackReader reads entries from a listpack. Unlike sliceReader, it never
+// listPackReader reads entries from a listpack. Like other byteReaders, it never
 // returns io.EOF or a short read, because Parser handles io.EOF as the end of
-// a dump file and corrupted data would be ignored silently.
+// a collection and corrupted data would be ignored silently.
 type listPackReader struct {
 	data   []byte
 	offset int

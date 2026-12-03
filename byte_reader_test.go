@@ -30,10 +30,24 @@ var _ = Describe("sliceReader", func() {
 		reader := newSliceReader(buf)
 
 		Expect(mustReadBytes(reader.ReadBytes(4))).To(Equal(buf[0:4]))
-		Expect(mustReadBytes(reader.ReadBytes(8))).To(Equal(buf[4:10]))
+		Expect(mustReadBytes(reader.ReadBytes(6))).To(Equal(buf[4:10]))
+	})
 
-		_, err := reader.ReadBytes(1)
-		Expect(errors.Is(err, io.EOF)).To(BeTrue())
+	It("unexpected EOF", func() {
+		buf := makeRandBuffer(10)
+		reader := newSliceReader(buf)
+
+		Expect(mustReadBytes(reader.ReadBytes(4))).To(Equal(buf[0:4]))
+
+		// A short read is not allowed
+		actual, err := reader.ReadBytes(8)
+		Expect(actual).To(BeNil())
+		Expect(err).To(Equal(io.ErrUnexpectedEOF))
+
+		Expect(mustReadBytes(reader.ReadBytes(6))).To(Equal(buf[4:10]))
+
+		_, err = reader.ReadBytes(1)
+		Expect(err).To(Equal(io.ErrUnexpectedEOF))
 	})
 })
 
@@ -54,6 +68,21 @@ var _ = Describe("bufferReader", func() {
 		Expect(actual).To(BeNil())
 		Expect(errors.Is(err, io.ErrUnexpectedEOF)).To(BeTrue())
 	})
+
+	DescribeTable("should not return io.EOF at the end of the data", func(size, n int) {
+		buf := makeRandBuffer(size)
+		reader := newBufferReader(bytes.NewReader(buf))
+
+		Expect(mustReadBytes(reader.ReadBytes(size))).To(Equal(buf))
+
+		_, err := reader.ReadBytes(n)
+		Expect(errors.Is(err, io.EOF)).To(BeFalse())
+		Expect(errors.Is(err, io.ErrUnexpectedEOF)).To(BeTrue())
+	},
+		Entry("empty", 0, 1),
+		Entry("small read", 4, 1),
+		Entry("larger than max buffer size", 4, maxBufferSize+1),
+	)
 
 	It("larger than max buffer size", func() {
 		buf := makeRandBuffer(4100)

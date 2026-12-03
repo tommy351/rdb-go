@@ -102,6 +102,11 @@ const (
 var (
 	magicString     = []byte("REDIS")
 	errContinueLoop = errors.New("continue loop")
+
+	// errEOFOpcode is returned by nextLoop when the EOF opcode is read. It is
+	// different from io.EOF, so the end of the reader can't be mistaken for the
+	// end of the dump file.
+	errEOFOpcode = errors.New("EOF opcode")
 )
 
 // Parser parses a RDB dump file.
@@ -110,6 +115,7 @@ type Parser struct {
 
 	reader      byteReader
 	initialized bool
+	done        bool
 	version     int
 	templates   hashTemplates
 	db          int
@@ -150,9 +156,8 @@ func NewParser(r io.Reader) *Parser {
 // skipped: an UnsupportedDataTypeError is yielded and the iteration continues
 // with the next key unless the loop is stopped.
 //
-// Unlike a loop which stops when errors.Is(err, io.EOF) is true for an error
-// returned by Next, All yields an error when the file is empty or ends before
-// the version is read, because such a file is not a valid dump file.
+// When the file ends before the EOF token, including an empty file, an error
+// matching io.ErrUnexpectedEOF is yielded, because the file is truncated.
 //
 // The parser reads the dump file in a single pass, so tokens are consumed as they
 // are yielded. If the loop is stopped early, the next call to All or Next
@@ -183,7 +188,9 @@ func (p *Parser) All() iter.Seq2[interface{}, error] {
 // the data is skipped as described in All, Next can be called again to read the
 // next key.
 //
-// Next returns a io.EOF error when a EOF token is read.
+// Next returns a io.EOF error when a EOF token is read. When the file ends
+// before the EOF token, Next returns an error matching io.ErrUnexpectedEOF
+// instead.
 func (p *Parser) Next() (interface{}, error) {
 	data, result, err := p.next()
 	if result == readEOF {
@@ -219,6 +226,11 @@ type skippedDataError struct {
 
 // next reads the next token and returns the kind of the result.
 func (p *Parser) next() (interface{}, readResult, error) {
+	// Don't read the checksum or anything after the EOF token.
+	if p.done {
+		return nil, readEOF, nil
+	}
+
 	if !p.initialized {
 		if err := p.verifyMagicString(); err != nil {
 			return nil, readFailed, err
@@ -241,7 +253,9 @@ func (p *Parser) next() (interface{}, readResult, error) {
 			return data, readToken, nil
 		case errors.Is(err, errContinueLoop):
 			continue
-		case errors.Is(err, io.EOF):
+		case errors.Is(err, errEOFOpcode):
+			p.done = true
+
 			return nil, readEOF, nil
 		}
 
@@ -442,7 +456,7 @@ func (p *Parser) nextLoop() (interface{}, error) {
 
 	case opCodeEOF:
 		// TODO: verify checksum
-		return nil, io.EOF
+		return nil, errEOFOpcode
 	}
 
 	// Opcodes are not followed by a key, so this must be checked before reading
