@@ -51,6 +51,8 @@ for data, err := range parser.All() {
 
 `Parser.Next` is still available to read one token at a time. It returns `io.EOF` at the end of the file.
 
+A truncated file, which ends before the EOF opcode, is not read as a shorter dump: `Parser.All` yields an error matching `io.ErrUnexpectedEOF`, and `Parser.Next` returns it instead of `io.EOF`. The checksum at the end of the file is not verified.
+
 See examples in the [documentation](https://pkg.go.dev/github.com/tommy351/rdb-go) or [cmd/rdb/main.go](cmd/rdb/main.go) for more details.
 
 ## License

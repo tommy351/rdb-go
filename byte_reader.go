@@ -1,6 +1,7 @@
 package rdb
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"math/bits"
@@ -11,6 +12,12 @@ const (
 	minReadSize   = 512
 )
 
+// byteReader reads data from a dump file or a part of it.
+//
+// ReadBytes returns io.ErrUnexpectedEOF instead of io.EOF or a short read when
+// the data ends, because the end of a dump file is marked by the EOF opcode.
+// Iterators return io.EOF at the end of a collection, so truncated data must not
+// be reported with it.
 type byteReader interface {
 	ReadBytes(n int) ([]byte, error)
 	MakeByteSlice(n int) []byte
@@ -29,14 +36,9 @@ func newSliceReader(data []byte) *sliceReader {
 
 func (b *sliceReader) ReadBytes(n int) ([]byte, error) {
 	offset := b.offset
-	remaining := len(b.data) - offset
 
-	if remaining <= 0 {
-		return nil, io.EOF
-	}
-
-	if remaining < n {
-		n = remaining
+	if len(b.data)-offset < n {
+		return nil, io.ErrUnexpectedEOF
 	}
 
 	b.offset += n
@@ -97,7 +99,7 @@ func (b *bufferReader) readIntoNewBuffer(n int) ([]byte, error) {
 
 	// Read the data into the result
 	if _, err := io.ReadFull(b.r, buf[copied:]); err != nil {
-		return nil, fmt.Errorf("failed to read data into buffer: %w", err)
+		return nil, fmt.Errorf("failed to read data into buffer: %w", unexpectedEOF(err))
 	}
 
 	return buf, nil
@@ -134,12 +136,21 @@ func (b *bufferReader) fill(n int) error {
 	// Read the buffer to its capacity
 	read, err := io.ReadAtLeast(b.r, b.buf[b.length:], minRead)
 	if err != nil {
-		return fmt.Errorf("failed to read from buffer: %w", err)
+		return fmt.Errorf("failed to read from buffer: %w", unexpectedEOF(err))
 	}
 
 	b.length += read
 
 	return nil
+}
+
+// unexpectedEOF converts io.EOF to io.ErrUnexpectedEOF.
+func unexpectedEOF(err error) error {
+	if errors.Is(err, io.EOF) {
+		return io.ErrUnexpectedEOF
+	}
+
+	return err
 }
 
 func (b *bufferReader) MakeByteSlice(n int) []byte {

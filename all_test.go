@@ -69,14 +69,25 @@ var _ = Describe("Parser.All", func() {
 		}
 	})
 
-	It("should not yield io.EOF", func() {
-		expected := readAll(NewParser(bytes.NewReader(readFixture("keys_with_expiry"))))
+	DescribeTable("should not yield io.EOF", func(name string) {
+		expected := readAll(NewParser(bytes.NewReader(readFixture(name))))
 		Expect(expected).NotTo(BeEmpty())
 
-		parser := NewParser(openFixture("keys_with_expiry"))
+		parser := NewParser(openFixture(name))
 		Expect(collect(parser.All(), false)).To(HaveLen(len(expected)))
+
+		// The checksum after the EOF token must not be read as data.
 		Expect(collect(parser.All(), false)).To(BeEmpty())
-	})
+
+		_, err := parser.Next()
+		Expect(err).To(Equal(io.EOF))
+		Expect(collect(parser.All(), false)).To(BeEmpty())
+	},
+		EntryDescription("%s"),
+		Entry(nil, "keys_with_expiry"),
+		Entry(nil, "rdb_version_5_with_checksum"),
+		Entry(nil, "redis_812_collections"),
+	)
 
 	It("should continue from the next token after the loop is stopped", func() {
 		buf := readFixture("redis_72_collections")
